@@ -201,7 +201,7 @@ function Player() {
 				</div>
 
 				<div className="player-stats">
-					<h3>Statystyki</h3>
+					<h3>Statistics</h3>
 					{UPGRADEABLE_STATS.map((stat) => (
 						<div key={stat.key} className="player-stat-row">
 							<span className="stat-label">{stat.label}</span>
@@ -219,7 +219,7 @@ function Player() {
 
 				{/* Okno pojazdu */}
 				<div className="vehicle-slot">
-					<h3>Pojazd</h3>
+					<h3>Mount</h3>
 					{hero?.vehicleName ? (
 						<div className="active-vehicle-info">
 							<img
@@ -230,21 +230,21 @@ function Player() {
 							/>
 							<h4 className="active-vehicle-name">{hero.vehicleName}</h4>
 							<p className="active-vehicle-bonus">
-								Skraca czas o:{" "}
+								Time reduced by:{" "}
 								<strong>{hero.vehicleTimeReductionPercent}%</strong>
 							</p>
 							<p className="active-vehicle-expiry">
-								Wynajęte do: {formatExpiryDate(hero.vehicleExpiryTime)}
+								Leased till: {formatExpiryDate(hero.vehicleExpiryTime)}
 							</p>
 							<button
 								className="cancel-vehicle-btn"
 								onClick={handleCancelVehicle}
 							>
-								Zakończ wynajem
+								Terminate lease
 							</button>
 						</div>
 					) : (
-						<div className="vehicle-placeholder">Brak pojazdu</div>
+						<div className="vehicle-placeholder">No mount currently</div>
 					)}
 				</div>
 			</div>

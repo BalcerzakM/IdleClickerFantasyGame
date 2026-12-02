@@ -186,7 +186,7 @@ function Shop() {
 			>
 				<div className="shop-header">
 					<button onClick={handleRefresh} className="shop-refresh-btn">
-						Odśwież ofertę za 1
+						Refresh the offer for 1
 						<img
 							src={PremiumCurrencyImg}
 							alt="Premium currency"
@@ -198,7 +198,7 @@ function Shop() {
 				</div>
 
 				{items.length === 0 ? (
-					<p className="shop-empty">Brak dostępnych ofert.</p>
+					<p className="shop-empty">No offers available.</p>
 				) : (
 					<div className="shop-grid">
 						{items.map((item) => (
@@ -225,7 +225,7 @@ function Shop() {
 										disabled={buyingId === item.id}
 										className="shop-buy-btn"
 									>
-										{buyingId === item.id ? "Kupowanie..." : "Kup"}
+										{buyingId === item.id ? "Buying..." : "Buy"}
 									</button>
 								</div>
 							</div>

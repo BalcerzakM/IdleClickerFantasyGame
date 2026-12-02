@@ -96,7 +96,7 @@ function Security() {
 		// Blokada: jeśli aktywny quest, nie można rozpocząć ochrony
 		if (activeQuest) {
 			showError(
-				"Nie możesz rozpocząć ochrony, gdy masz aktywne zlecenie u barmana.",
+				"You can't start guard while active quest.",
 			);
 			return;
 		}
@@ -235,7 +235,7 @@ function Security() {
 		}
 	};
 
-	if (loading) return <div className="quest-loading">Ładowanie...</div>;
+	if (loading) return <div className="quest-loading">Loading...</div>;
 
 	// Widok aktywnej zmiany (bez zmian)
 	if (activeDuty) {
@@ -243,41 +243,41 @@ function Security() {
 			<div className="security-container">
 				<div className="security-active-background">
 					<div className="security-active-right-panel">
-						<h2 className="security-active-title">Ochrona klubu</h2>
+						<h2 className="security-active-title">Guarding the city</h2>
 
 						{isDutyFinished ? (
 							<div className="security-finished-box">
 								<p className="security-timer-hint">
-									Zmiana zakończona! Czas odpocząć.
+									Your shift is done! It's time to rest.
 								</p>
 								{!earlyFinish && (
 									<p className="security-reward">
-										Nagroda: 💰 {activeDuty.reward} monet
+										Reward: 💰 {activeDuty.reward} monet
 									</p>
 								)}
 								<button className="quest-btn" onClick={handleBackToSelection}>
-									WRÓĆ
+									BACK
 								</button>
 							</div>
 						) : (
 							<>
-								<p className="security-timer-label">Pozostało</p>
+								<p className="security-timer-label">Time left</p>
 								<p className="security-timer">{timeLeft}</p>
 								<p className="security-timer-hint">
-									Twoja zmiana dobiegnie końca automatycznie.
+									Your shift will finish automatically.
 								</p>
 								<p className="security-reward">
-									Nagroda: 💰 {activeDuty.reward} monet
+									Reward: 💰 {activeDuty.reward} coins
 								</p>
 								<button
 									className="quest-btn"
 									style={{ marginTop: "20px", fontSize: "14px" }}
 									onClick={handleFinishEarly}
 								>
-									ZAKOŃCZ WCZEŚNIEJ
+									FINISH NOW
 								</button>
 								<p className="security-timer-hint">
-									Jeśli zakończysz wcześniej, nie otrzymasz nagrody.
+									If you finish the shift before it's over, you won't receive the reward.
 								</p>
 							</>
 						)}
@@ -299,11 +299,11 @@ function Security() {
 		<div className="security-container">
 			<div className="security-left-image" />
 			<div className="security-right-panel">
-				<h2 className="security-panel-title">Stanie na bramkach</h2>
+				<h2 className="security-panel-title">Guarding the city</h2>
 
 				{lastReward !== null && (
 					<div className="security-last-reward">
-						Ostatnia zmiana: otrzymałeś 💰 {lastReward} monet!
+						Last shift: you received 💰 {lastReward} coins!
 					</div>
 				)}
 
@@ -313,18 +313,16 @@ function Security() {
 						className="security-last-reward"
 						style={{ backgroundColor: "#9e1d02", color: "white" }}
 					>
-						⚠️ Masz aktywne zlecenie u barmana! Zakończ je, zanim rozpoczniesz
-						ochronę.
+						⚠️ You have active quest! Finish it, before you start the guard.
 					</div>
 				)}
 
 				<p className="security-description">
-					Wybierz ile godzin chcesz przepracować jako bramkarz. Im dłużej, tym
-					więcej zarobisz!
+					Choose how long you want to work as a city guard. The longer, the more you will earn!
 				</p>
 				<div className="security-slider-container">
 					<label htmlFor="hours-slider" className="security-slider-label">
-						Liczba godzin: <span>{hours}</span>
+						Hours: <span>{hours}</span>
 					</label>
 					<input
 						id="hours-slider"
@@ -342,14 +340,14 @@ function Security() {
 					</div>
 				</div>
 				<div className="security-estimated-reward">
-					Szacowana nagroda: <span>💰 {estimateReward(hours)} monet</span>
+					Estimated reward: <span>💰 {estimateReward(hours)} monet</span>
 				</div>
 				<button
 					className="quest-btn security-start-btn"
 					onClick={handleStartDuty}
 					disabled={loading || !!activeQuest}
 				>
-					{activeQuest ? "Zlecenie u barmana aktywne" : "Zacznij zmianę"}
+					{activeQuest ? "You have active quest" : "Begin the shift"}
 				</button>
 			</div>
 		</div>

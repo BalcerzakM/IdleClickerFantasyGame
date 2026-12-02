@@ -36,7 +36,7 @@
 }
 
 .drink-shop-panel {
-    background: url("../assets/scenes/club_drinks.png") center/cover no-repeat;
+    background: url("../assets/scenes/tavern_bar.png") center/cover no-repeat;
     height: 850px;
     border: 2px solid var(--border-color);
     border-radius: 12px;

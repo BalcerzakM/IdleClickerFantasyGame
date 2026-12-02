@@ -3,7 +3,7 @@
 	position: relative;
 	width: 80%;
 	height: 100%;
-	background: url("../assets/scenes/security.png") left center / contain
+	background: url("../assets/scenes/city_guard.png") left center / contain
 		no-repeat;
 	border: 2px solid #1f1a24;
 	box-shadow:
@@ -122,7 +122,7 @@
 .security-active-background {
 	width: 100%;
 	height: 100%;
-	background: url("../assets/scenes/bouncer_duty.png") left center / contain
+	background: url("../assets/scenes/city_guard_duty.png") left center / contain
 		no-repeat;
 	background-color: #0b0b0f;
 	display: flex;

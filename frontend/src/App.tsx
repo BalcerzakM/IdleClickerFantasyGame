@@ -46,7 +46,7 @@ function AppContent() {
 	}, []);
 
 	useEffect(() => {
-		const cleanMusicViews = ["/", "/barman", "/shop", "/drink-shop"];
+		const cleanMusicViews = ["/", "/barman", "/armory", "/drink-shop"];
 		const clean = cleanMusicViews.includes(location.pathname);
 
 		audio.setMusicMultiplier(clean ? 1 : 0.4);
@@ -61,7 +61,7 @@ function AppContent() {
 						<NavBar />
 						<Routes>
 							<Route index element={<ClubMain />} />
-							<Route path="/shop" element={<Shop />} />
+							<Route path="/armory" element={<Shop />} />
 							<Route path="/barman" element={<Barman />} />
 							<Route path="/player" element={<Player />} />
 							<Route path="/outside" element={<Outside />} />

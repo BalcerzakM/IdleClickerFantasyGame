@@ -413,15 +413,15 @@ body::before {
 		inset 0 0 80px rgba(122, 29, 45, 0.08);
 }
 
-/*WEJSCIE DO KLUBU*/
-.outsideMain-entranceTextBox {
+/*WEJSCIE DO TAVERNY*/
+.outsideMain-tavernTextBox {
 	display: none;
 
 	font-size: 16px;
 
 	position: absolute;
-	top: 190px;
-	left: 662px;
+	top: 30px;
+	left: 362px;
 
 	width: auto;
 
@@ -443,19 +443,25 @@ body::before {
 	z-index: 2;
 }
 
-.outsideMain-entrance {
+.outsideMain-tavern {
 	position: absolute;
-	top: 229px;
-	left: 589px;
+	top: 70px;
+	left: 168px;
 
-	width: 190px;
-	height: 194px;
+	width: 445px;
+	height: 266px;
 
 	z-index: 2;
 }
 
-.outsideMain-entrance:hover .hover-image {
+
+.outsideMain-tavern:hover .hover-image {
 	display: block;
+}
+
+.outsideMain-tavern:hover + .outsideMain-tavernTextBox {
+	display: block;
+	opacity: 0.95;
 }
 
 .outsideMain-parking-sign {
@@ -511,15 +517,16 @@ body::before {
 	opacity: 0.95;
 }
 
-/*OUTSIDE BOXER*/
-.outsideMain-boxerTextBox {
+/*OUTSIDE ARMORY*/
+.outsideMain-armoryTextBox {
 	display: none;
+
 
 	font-size: 16px;
 
 	position: absolute;
-	top: 200px;
-	left: 1192px;
+	top: 370px;
+	left: 325px;
 
 	width: auto;
 
@@ -541,22 +548,23 @@ body::before {
 	z-index: 2;
 }
 
-.outsideMain-boxer {
+.outsideMain-armory {
 	position: absolute;
-	top: 234px;
-	left: 1128px;
+	bottom: 131px;
+	left: 122px;
 
-	width: 192px;
-	height: 211px;
+	width: 426px;
+	height: 291px;
 
 	z-index: 2;
+
 }
 
-.outsideMain-boxer:hover .hover-image {
+.outsideMain-armory:hover .hover-image {
 	display: block;
 }
 
-.outsideMain-boxer:hover + .outsideMain-boxerTextBox {
+.outsideMain-armory:hover + .outsideMain-armoryTextBox {
 	display: block;
 	opacity: 0.95;
 }

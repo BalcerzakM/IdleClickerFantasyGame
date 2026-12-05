@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import entranceHover from "../assets/scenes/hover/entrance_hover.png";
-import boxerHover from "../assets/scenes/hover/boxer_hover.png";
+import tavernHover from "../assets/scenes/hover/tavern_hover.png";
+import armoryHover from "../assets/scenes/hover/armory_hover.png";
 import securityHover from "../assets/scenes/hover/security_hover.png";
 import ParkingSign from "../assets/scenes/hover/parking_sign.png";
 import rankingHover from "../assets/scenes/hover/ranking_hover.png";
@@ -11,29 +11,29 @@ function Outside() {
 
 	return (
 		<div className="outsideMain">
-			<div className="outsideMain-entrance">
+			<div className="outsideMain-tavern">
 				<img
-					src={entranceHover}
-					alt="entrance_hover"
-					width={190}
-					height={194}
+					src={tavernHover}
+					alt="tavern_hover"
+					width={444}
+					height={264}
 					className="hover-image"
 					onClick={() => navigate("/")}
 				/>
 			</div>
-			<p className="outsideMain-entranceTextBox">Klub</p>
+			<p className="outsideMain-tavernTextBox">Taverna</p>
 
-			<div className="outsideMain-boxer">
+			<div className="outsideMain-armory">
 				<img
-					src={boxerHover}
-					alt="boxer_hover"
-					width={192}
-					height={212}
+					src={armoryHover}
+					alt="armory_hover"
+					width={426}
+					height={289}
 					className="hover-image"
-					onClick={() => navigate("/boxer")}
+					onClick={() => navigate("/armory")}
 				/>
 			</div>
-			<p className="outsideMain-boxerTextBox">Boxer</p>
+			<p className="outsideMain-armoryTextBox">Armory</p>
 			<img
 				src={ParkingSign}
 				alt="parking_sign"

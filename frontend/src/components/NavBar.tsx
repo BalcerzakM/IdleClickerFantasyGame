@@ -100,7 +100,7 @@ function NavBar() {
 							/>
 						</div>
 						<p className="navBar-character-aura-points">
-							Następny level: {character?.aura ?? 0}/
+							Next level: {character?.aura ?? 0}/
 							{character?.nextLevelAuraRequirement ?? 0} pkt aury
 						</p>
 					</div>
@@ -127,7 +127,7 @@ function NavBar() {
 					onMouseEnter={playHover}
 					onClick={() => navigateWithClick(navigate, "/outside")}
 				>
-					Palarnia
+					City
 				</button>
 				<button
 					type="button"
@@ -148,21 +148,21 @@ function NavBar() {
 					onMouseEnter={playHover}
 					onClick={() => navigateWithClick(navigate, "/security")}
 				>
-					Ochrona
+					City Guard
 				</button>
 				<button
 					type="button"
 					onMouseEnter={playHover}
 					onClick={() => navigateWithClick(navigate, "/toilet")}
 				>
-					Toaleta
+					Wicked Tavern
 				</button>
 				<button
 					type="button"
 					onMouseEnter={playHover}
 					onClick={() => navigateWithClick(navigate, "/gang-list")}
 				>
-					Gangi
+					Guilds
 				</button>
 			</nav>
 

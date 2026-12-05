@@ -144,7 +144,7 @@ function HeroPanel({
 			</div>
 
 			<div className="inventory">
-				<h3>Plecak</h3>
+				<h3>Inventory</h3>
 				<div id="inventory-grid">
 					{(hero.backpack ?? []).map((item) => (
 						<div

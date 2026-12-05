@@ -27,7 +27,7 @@ export function itemTooltip(item: ItemDto) {
             </div>
 
             <div className="tooltip-type">
-                Typ: {itemTypeLabels[item.itemType]}
+                Type: {itemTypeLabels[item.itemType]}
             </div>
 
             {item.slotType !== "NONE" && (

@@ -169,7 +169,7 @@ function NavBar() {
 			<div className="navBar-logout">
 				<form action="/logout" method="POST">
 					<button type="submit" onClick={() => playClick()}>
-						WYLOGUJ SIĘ
+						LOG OUT
 					</button>
 				</form>
 			</div>

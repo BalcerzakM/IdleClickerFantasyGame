@@ -54,9 +54,9 @@ export function AlertProvider({children}: {children: ReactNode}) {
                     <div className={`game-alert ${alert.type}`}>
                         <h2>
                             {{
-                                error: "BŁĄD",
-                                info: "KOMUNIKAT",
-                                levelUp: "AWANS!"
+                                error: "ERROR",
+                                info: "NOTICE",
+                                levelUp: "PROMOTION!"
                             }[alert.type]}
                         </h2>
 

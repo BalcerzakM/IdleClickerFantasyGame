@@ -187,7 +187,7 @@ function Barman() {
 				setTimeLeft("00:00:00");
 				setProgress(0);
 				setIsQuestFinished(true);
-				document.title = "QUEST ZAKOŃCZONY | Sruba Game"
+				document.title = "QUEST COMPLETE | Paladin’s Call"
 
 				if (timerRef.current) {
 					clearInterval(timerRef.current);
@@ -204,7 +204,7 @@ function Barman() {
 					.padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
 			setTimeLeft(formattedTime);
 
-			document.title = `(${formattedTime}) | Sruba Game`
+			document.title = `(${formattedTime}) | Paladin’s Call`
 
 			const percentLeft = (diff / totalDuration) * 100;
 			setProgress(Math.max(0, percentLeft));
@@ -223,7 +223,7 @@ function Barman() {
 	useEffect(() => {
 		return () => {
 			if (timerRef.current) clearInterval(timerRef.current);
-			document.title = "Sruba Game";
+			document.title = "Paladin’s Call";
 		};
 	}, [activeQuest]);
 
@@ -287,10 +287,10 @@ function Barman() {
 	// EKRAN WYBORU QUESTA
 	return (
 		<div className="quest-container">
-			<p className="quest-subtitle">Wybierz jedno zlecenie</p>
+			<p className="quest-subtitle">Select one contract</p>
 
 			{quests.length === 0 ? (
-				<p className="quest-empty">Brak dostępnych zleceń. Zajrzyj później.</p>
+				<p className="quest-empty">No contracts available. Check back later.</p>
 			) : (
 				<div className="quest-grid">
 					{quests.map((quest) => (
@@ -306,7 +306,7 @@ function Barman() {
 							<p className="quest-description">{quest.questDescription}</p>
 							{/* //trzeba dodać limit znaków dla opsiu questa,aby nie wychodził poza kartę questa we frontendzie */}
 							<div className="quest-opponent">
-								<span>Konkurent:</span>
+								<span>Enemy:</span>
 								<span className="opponent-name">{quest.opponentName}</span>
 							</div>
 							<div className="quest-rewards">
@@ -318,7 +318,7 @@ function Barman() {
 								disabled={hasActiveDuty}
 								onClick={() => handleSelectQuest(quest.questId)}
 							>
-								{hasActiveDuty ? "Aktywna zmiana (Ochrona)" : "Wybierz"}
+								{hasActiveDuty ? "Active shift (City Guard)" : "Select"}
 							</button>
 						</div>
 					))}

@@ -32,24 +32,24 @@ const SettingsModal = ({
 			<div className="modal-overlay" onClick={onClose}>
 				<div className="modal-content" onClick={(e) => e.stopPropagation()}>
 					<div className="modal-header">
-						<h2>⚙️ Ustawienia</h2>
+						<h2>⚙️ Settings</h2>
 						<button
 							className="modal-close-icon"
 							onClick={onClose}
-							aria-label="Zamknij"
+							aria-label="Close"
 						>
 							✕
 						</button>
 					</div>
 
 					<button onClick={onToggleMute}>
-						{muted ? "Odcisz 🔊" : "Wycisz 🔇"}
+						{muted ? "Unmute 🔊" : "Mute 🔇"}
 					</button>
 
 					{/* Suwak głośności muzyki */}
 					<div className="volume-control-wrapper">
 						<div className="volume-label">
-							Głośność Muzyki <span>{musicPercent}%</span>
+							Music Volume: <span>{musicPercent}%</span>
 						</div>
 						<input
 							type="range"
@@ -69,7 +69,7 @@ const SettingsModal = ({
 					{/* Suwak głośności efektów */}
 					<div className="volume-control-wrapper">
 						<div className="volume-label">
-							Głośność Efektów <span>{effectsPercent}%</span>
+							Effects Volume: <span>{effectsPercent}%</span>
 						</div>
 						<input
 							type="range"
@@ -90,11 +90,11 @@ const SettingsModal = ({
 						className="report-btn"
 						onClick={() => setShowReportModal(true)}
 					>
-						⚠️ Zgłoś usterkę
+						⚠️ Report a Bug
 					</button>
 
 					<button className="modal-close-btn" onClick={onClose}>
-						Zamknij
+						Close
 					</button>
 				</div>
 			</div>

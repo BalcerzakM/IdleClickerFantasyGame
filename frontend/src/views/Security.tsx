@@ -252,7 +252,7 @@ function Security() {
 								</p>
 								{!earlyFinish && (
 									<p className="security-reward">
-										Reward: 💰 {activeDuty.reward} monet
+										Reward: 💰 {activeDuty.reward} coins
 									</p>
 								)}
 								<button className="quest-btn" onClick={handleBackToSelection}>
@@ -340,7 +340,7 @@ function Security() {
 					</div>
 				</div>
 				<div className="security-estimated-reward">
-					Estimated reward: <span>💰 {estimateReward(hours)} monet</span>
+					Estimated reward: <span>💰 {estimateReward(hours)} coins</span>
 				</div>
 				<button
 					className="quest-btn security-start-btn"

@@ -187,7 +187,7 @@ function Barman() {
 				setTimeLeft("00:00:00");
 				setProgress(0);
 				setIsQuestFinished(true);
-				document.title = "QUEST COMPLETED | Sruba Game"
+				document.title = "QUEST COMPLETE | Paladin’s Call"
 
 				if (timerRef.current) {
 					clearInterval(timerRef.current);
@@ -204,7 +204,7 @@ function Barman() {
 					.padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
 			setTimeLeft(formattedTime);
 
-			document.title = `(${formattedTime}) | Sruba Game`
+			document.title = `(${formattedTime}) | Paladin’s Call`
 
 			const percentLeft = (diff / totalDuration) * 100;
 			setProgress(Math.max(0, percentLeft));
@@ -223,7 +223,7 @@ function Barman() {
 	useEffect(() => {
 		return () => {
 			if (timerRef.current) clearInterval(timerRef.current);
-			document.title = "Sruba Game";
+			document.title = "Paladin’s Call";
 		};
 	}, [activeQuest]);
 
@@ -318,7 +318,7 @@ function Barman() {
 								disabled={hasActiveDuty}
 								onClick={() => handleSelectQuest(quest.questId)}
 							>
-								{hasActiveDuty ? "Active duty (City guard)" : "Choose"}
+								{hasActiveDuty ? "Active shift (City Guard)" : "Select"}
 							</button>
 						</div>
 					))}

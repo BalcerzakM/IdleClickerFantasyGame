@@ -18,7 +18,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 
 		// Walidacja po stronie klienta (opcjonalna, backend też waliduje)
 		if (!title.trim() || !description.trim()) {
-			showError("Fill all the required fields.");
+			showError("Fill in all required fields.");
 			return;
 		}
 
@@ -36,7 +36,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 
 			if (!response.ok) {
 				const errorText = await response.text();
-				throw new Error(errorText || "Failed to send report");
+				throw new Error(errorText || "Failed to submit report");
 			}
 
 			showInfo("Report sent!");
@@ -45,7 +45,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 			onClose();
 		} catch (err: any) {
 			console.error(err);
-			showError(err.message || " No connection to server");
+			showError(err.message || "Server connection error");
 		} finally {
 			setLoading(false);
 		}
@@ -70,7 +70,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 				/>
 
 				<textarea
-					placeholder="Opisz szczegółowo swój problem..."
+					placeholder="Describe your problem..."
 					value={description}
 					onChange={(e) => setDescription(e.target.value)}
 					className="report-textarea"
@@ -78,7 +78,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 				/>
 
 				<button type="submit" disabled={loading} className="report-submit-btn">
-					{loading ? "Sending..." : "Send report"}
+					{loading ? "Sending..." : "Submit report"}
 				</button>
 			</form>
 		</div>

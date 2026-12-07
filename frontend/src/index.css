@@ -413,15 +413,15 @@ body::before {
 		inset 0 0 80px rgba(122, 29, 45, 0.08);
 }
 
-/*WEJSCIE DO KLUBU*/
-.outsideMain-entranceTextBox {
+/*WEJSCIE DO TAVERNY*/
+.outsideMain-tavernTextBox {
 	display: none;
 
 	font-size: 16px;
 
 	position: absolute;
-	top: 190px;
-	left: 662px;
+	top: 30px;
+	left: 362px;
 
 	width: auto;
 
@@ -443,57 +443,81 @@ body::before {
 	z-index: 2;
 }
 
-.outsideMain-entrance {
+.outsideMain-tavern {
 	position: absolute;
-	top: 229px;
-	left: 589px;
+	top: 70px;
+	left: 168px;
 
-	width: 190px;
-	height: 194px;
+	width: 445px;
+	height: 266px;
+	
+	border-top-left-radius: 50%;
+	border-top-right-radius: 150%;
+	border-bottom-left-radius: 190%;
+	border-bottom-right-radius: 50%;
 
 	z-index: 2;
 }
 
-.outsideMain-entrance:hover .hover-image {
+
+.outsideMain-tavern:hover .hover-image {
 	display: block;
 }
 
-.outsideMain-parking-sign {
-	position: absolute;
-	top: 220px;
-	height: 228px;
-	width: 108px;
-}
-
-.parking_sign_image {
-	position: absolute;
-	top: 220px;
-	width: 120px;
-	height: auto;
-	filter: brightness(30%);
-}
-
-.outsideMain-parking-sign .hover-image {
-	width: 120px;
-	height: auto;
-	filter: brightness(60%);
-}
-
-.outsideMain-parking-sign:hover .hover-image {
-	display: block;
-}
-
-.outsideMain-parking-sign:hover + .outsideMain-parkingTextBox {
+.outsideMain-tavern:hover + .outsideMain-tavernTextBox {
 	display: block;
 	opacity: 0.95;
 }
 
-.outsideMain-parkingTextBox {
+.outsideMain-stable {
+	position: absolute;
+	top: 293px;
+	right: 0px;
+
+	width: 453px;
+	height: 280px;
+
+	/* background-color: lime;
+	opacity: 0.7; */
+
+	
+clip-path: polygon(
+    200px 20px,     /* góra-środek */
+    350px 0px, 
+	450px 30px,  /* prawo-środek */
+    450px 190px, 
+	400px 220px,
+	350px 230px,
+	300px 240px,
+	200px 250px,
+	70px 200px,  /* dół-środek */
+    70px 100px      /* lewo-środek */
+  );
+
+  
+
+	z-index: 2;
+
+
+
+}
+
+
+.outsideMain-stable:hover .hover-image {
+	display: block;
+}
+
+.outsideMain-stable:hover + .outsideMain-stableTextBox {
+	display: block;
+	opacity: 0.95;
+}
+
+.outsideMain-stableTextBox {
 	display: none;
 	font-size: 16px;
 	position: absolute;
-	top: 200px;
-	left: 27px;
+	top: 270px;
+	right: 160px;
 	width: auto;
 	padding: 1px 6px;
 	border: 1px solid var(--neon-blue);
@@ -511,15 +535,16 @@ body::before {
 	opacity: 0.95;
 }
 
-/*OUTSIDE BOXER*/
-.outsideMain-boxerTextBox {
+/*OUTSIDE ARMORY*/
+.outsideMain-armoryTextBox {
 	display: none;
+
 
 	font-size: 16px;
 
 	position: absolute;
-	top: 200px;
-	left: 1192px;
+	top: 390px;
+	left: 325px;
 
 	width: auto;
 
@@ -541,35 +566,43 @@ body::before {
 	z-index: 2;
 }
 
-.outsideMain-boxer {
+.outsideMain-armory {
 	position: absolute;
-	top: 234px;
-	left: 1128px;
+	bottom: 131px;
+	left: 122px;
 
-	width: 192px;
-	height: 211px;
+	width: 426px;
+	height: 291px;
+
+	border-top-left-radius: 150%;
+	border-top-right-radius: 100%;
+	border-bottom-left-radius: 100%;
+	border-bottom-right-radius: 100%;
 
 	z-index: 2;
+
 }
 
-.outsideMain-boxer:hover .hover-image {
+.outsideMain-armory:hover .hover-image {
 	display: block;
 }
 
-.outsideMain-boxer:hover + .outsideMain-boxerTextBox {
+.outsideMain-armory:hover + .outsideMain-armoryTextBox {
 	display: block;
 	opacity: 0.95;
 }
 
-/*OUTSIDE SECURITY*/
-.outsideMain-securityTextBox {
+
+/*OUTSIDE WICKED TAVERN*/
+.outsideMain-wickedTavernTextBox {
 	display: none;
+
 
 	font-size: 16px;
 
 	position: absolute;
-	top: 275px;
-	left: 465px;
+	top: 205px;
+	left: 135px;
 
 	width: auto;
 
@@ -591,35 +624,112 @@ body::before {
 	z-index: 2;
 }
 
-.outsideMain-security {
+.outsideMain-wickedTavern {
 	position: absolute;
-	top: 301px;
-	left: 454px;
+	bottom: 344px;
+	
 
-	width: 105px;
-	height: 270px;
+	width: 435px;
+	height: 310px;
+
+	/* background-color: lime;
+	opacity: 0.7; */
+
+
+clip-path: polygon(
+    100px 0px,     /* góra-środek */
+    400px 100px, 
+	450px 180px,  /* prawo-środek */
+    300px 260px, 
+	0px 500px,  /* dół-środek */
+    0px 100px      /* lewo-środek */
+  );
+
+	z-index: 2;
+
+}
+
+.outsideMain-wickedTavern:hover .hover-image {
+	display: block;
+}
+
+.outsideMain-wickedTavern:hover + .outsideMain-wickedTavernTextBox {
+	display: block;
+	opacity: 0.95;
+}
+
+/*OUTSIDE CITY GUARD*/
+.outsideMain-cityGuardTextBox {
+	display: none;
+
+	font-size: 16px;
+
+	position: absolute;
+	top: 30px;
+	left: 622px;
+
+	width: auto;
+
+	padding: 1px 6px;
+
+	border: 1px solid var(--neon-blue);
+	border-radius: 20px;
+
+	background: rgba(10, 12, 18, 0.92);
+
+	color: #d2c1af;
+
+	text-shadow: 0 0 3px rgba(255, 255, 255, 0.15);
+
+	box-shadow: 0 0 12px rgba(77, 163, 255, 0.35);
+
+	backdrop-filter: blur(2px);
 
 	z-index: 2;
 }
 
-.outsideMain-security:hover .hover-image {
+.outsideMain-cityGuard {
+	position: absolute;
+	top: 2px;
+	left: 471px;
+
+	width: 388px;
+	height: 264px;
+
+	/* background-color: lime;
+	opacity: 0.7; */
+
+
+clip-path: polygon(
+    50px 0px,     /* góra-środek */
+    350px 0px, 
+	360px 100px,  /* prawo-środek */
+    330px 230px, 
+	120px 280px,  /* dół-środek */
+    10px 50px      /* lewo-środek */
+  );
+
+	z-index: 2;
+}
+
+.outsideMain-cityGuard:hover .hover-image {
 	display: block;
 }
 
-.outsideMain-security:hover + .outsideMain-securityTextBox {
+.outsideMain-cityGuard:hover + .outsideMain-cityGuardTextBox {
 	display: block;
 	opacity: 0.95;
 }
 
 /* RANKING */
-.outsideMain-rankingTextBox {
+.outsideMain-arenaTextBox {
 	display: none;
 
 	font-size: 16px;
 
 	position: absolute;
-	top: 160px;
-	left: 900px;
+	bottom: 364px;
+	right: 510px;
 
 	width: auto;
 
@@ -641,35 +751,55 @@ body::before {
 	z-index: 2;
 }
 
-.outsideMain-ranking {
+.outsideMain-arena {
 	position: absolute;
-	top: 194px;
-	left: 844px;
+	bottom: 1px;
+	right: 234px;
 
-	width: 198px;
-	height: 237px;
+	width: 612px;
+	height: 375px;
+
+	/* background-color: lime;
+	opacity: 0.7; */
+
+	
+clip-path: polygon(
+    200px 0px,
+	270px 0px,     /* góra-środek */
+    400px 20px, 
+	470px 30px,
+	500px 60px,
+	580px 95px,
+	690px 250px,
+	520px 360px,  /* prawo-środek */
+    280px 380px, 
+	30px 320px,
+	0px 220px,
+	30px 130px,  /* dół-środek */
+    60px 70px      /* lewo-środek */
+  );
 
 	z-index: 2;
 }
 
-.outsideMain-ranking:hover .hover-image {
+.outsideMain-arena:hover .hover-image {
 	display: block;
 }
 
-.outsideMain-ranking:hover + .outsideMain-rankingTextBox {
+.outsideMain-arena:hover + .outsideMain-arenaTextBox {
 	display: block;
 	opacity: 0.95;
 }
 
-/* GANG */
-.outsideMain-gangTextBox {
+/* CLANS */
+.outsideMain-clanTextBox {
 	display: none;
 
 	font-size: 16px;
 
 	position: absolute;
-	bottom: 425px;
-	left: 1030px;
+	top: 22px;
+	right: 365px;
 
 	width: auto;
 
@@ -691,22 +821,42 @@ body::before {
 	z-index: 2;
 }
 
-.outsideMain-gang {
+.outsideMain-clan {
 	position: absolute;
-	bottom: -42px;
-	left: 823px;
+	top: 48px;
+	right: 151px;
 
-	width: 520px;
-	height: 460px;
+	width: 482px;
+	height: 338px;
+
+	/* background-color: lime;
+	opacity: 0.7; */
+
+	
+clip-path: polygon(
+    200px 0px,
+	270px 0px,     /* góra-środek */
+    400px 80px, 
+	470px 180px,
+	490px 230px,
+	490px 250px,
+	420px 260px,  /* prawo-środek */
+    300px 330px, 
+	70px 320px,
+	0px 220px,  /* dół-środek */
+    77px 100px      /* lewo-środek */
+  );
+	
+
 
 	z-index: 2;
 }
 
-.outsideMain-gang:hover .hover-image {
+.outsideMain-clan:hover .hover-image {
 	display: block;
 }
 
-.outsideMain-gang:hover + .outsideMain-gangTextBox {
+.outsideMain-clan:hover + .outsideMain-clanTextBox {
 	display: block;
 	opacity: 0.95;
 }

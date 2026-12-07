@@ -1,89 +1,102 @@
 import { useNavigate } from "react-router-dom";
-import entranceHover from "../assets/scenes/hover/entrance_hover.png";
-import boxerHover from "../assets/scenes/hover/boxer_hover.png";
-import securityHover from "../assets/scenes/hover/security_hover.png";
-import ParkingSign from "../assets/scenes/hover/parking_sign.png";
-import rankingHover from "../assets/scenes/hover/ranking_hover.png";
-import gangHover from "../assets/scenes/hover/gang_hover.png";
+import tavernHover from "../assets/scenes/hover/tavern_hover.png";
+import armoryHover from "../assets/scenes/hover/armory_hover.png";
+import cityGuardHover from "../assets/scenes/hover/city_guard_hover.png";
+import stableHover from "../assets/scenes/hover/stable_hover.png";
+import arenaHover from "../assets/scenes/hover/arena_hover.png";
+import clanHover from "../assets/scenes/hover/clan_hover.png";
+import wickedTavernHover from "../assets/scenes/hover/wicked_hover.png";
+
 
 function Outside() {
 	const navigate = useNavigate();
 
 	return (
 		<div className="outsideMain">
-			<div className="outsideMain-entrance">
+			<div className="outsideMain-tavern">
 				<img
-					src={entranceHover}
-					alt="entrance_hover"
-					width={190}
-					height={194}
+					src={tavernHover}
+					alt="tavern_hover"
+					width={444}
+					height={264}
 					className="hover-image"
 					onClick={() => navigate("/")}
 				/>
 			</div>
-			<p className="outsideMain-entranceTextBox">Tavern</p>
+			<p className="outsideMain-tavernTextBox">Tavern</p>
 
-			<div className="outsideMain-boxer">
+			<div className="outsideMain-armory">
 				<img
-					src={boxerHover}
-					alt="boxer_hover"
-					width={192}
-					height={212}
+					src={armoryHover}
+					alt="armory_hover"
+					width={426}
+					height={289}
 					className="hover-image"
-					onClick={() => navigate("/boxer")}
+					onClick={() => navigate("/armory")}
 				/>
 			</div>
-			<p className="outsideMain-boxerTextBox">Wizard</p>
-			<img
-				src={ParkingSign}
-				alt="parking_sign"
-				className="parking_sign_image"
-			/>
-			<div className="outsideMain-parking-sign">
+			<p className="outsideMain-armoryTextBox">Armory</p>
+
+			<div className="outsideMain-wickedTavern">
 				<img
-					src={ParkingSign}
-					alt="parking_sign_hover"
+					src={wickedTavernHover}
+					alt="wicked_tavern_hover"
+					width={434}
+					height={308}
 					className="hover-image"
-					onClick={() => navigate("/parking")}
+					onClick={() => navigate("/wicked")}
 				/>
 			</div>
-			<p className="outsideMain-parkingTextBox">Stable</p>
+			<p className="outsideMain-wickedTavernTextBox">Wicked Tavern</p>
 
-			<div className="outsideMain-security">
+		
+			<div className="outsideMain-stable">
 				<img
-					src={securityHover}
-					alt="security_hover"
-					width={105}
-					height={270}
+					src={stableHover}
+					alt="stable_hover"
+					width={453}
+					height={280}
 					className="hover-image"
-					onClick={() => navigate("/security")}
+					onClick={() => navigate("/stable")}
 				/>
 			</div>
-			<p className="outsideMain-securityTextBox">City guard</p>
+			<p className="outsideMain-stableTextBox">Stable</p>
 
-			<div className="outsideMain-ranking">
+			<div className="outsideMain-cityGuard">
 				<img
-					src={rankingHover}
-					alt="ranking_hover"
-					width={198}
-					height={237}
+					src={cityGuardHover}
+					alt="city_guard_hover"
+					width={388}
+					height={264}
+					className="hover-image"
+					onClick={() => navigate("/city-guard")}
+				/>
+			</div>
+			<p className="outsideMain-cityGuardTextBox">City Guard</p>
+
+			<div className="outsideMain-arena">
+				<img
+					src={arenaHover}
+					alt="arena_hover"
+					width={615}
+					height={375}
 					className="hover-image"
 					onClick={() => navigate("/ranking")}
 				/>
 			</div>
-			<p className="outsideMain-rankingTextBox">Ranking</p>
+			<p className="outsideMain-arenaTextBox">Ranking</p>
 
-			<div className="outsideMain-gang">
+			<div className="outsideMain-clan">
 				<img
-					src={gangHover}
-					alt="gang_hover"
-					width={508}
-					height={415}
+					src={clanHover}
+					alt="clan_hover"
+					width={482}
+					height={338}
 					className="hover-image"
-					onClick={() => navigate("/gang-list")}
+					onClick={() => navigate("/clans")}
 				/>
 			</div>
-			<p className="outsideMain-gangTextBox">Guild</p>
+			<p className="outsideMain-clanTextBox">Clans</p>
 		</div>
 	);
 }

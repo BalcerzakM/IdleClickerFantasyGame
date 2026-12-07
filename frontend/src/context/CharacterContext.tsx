@@ -48,7 +48,7 @@ export function CharacterProvider({ children }: { children: ReactNode }) {
 					previousAuraLevelRef.current !== null &&
 					data.auraLevel > previousAuraLevelRef.current
 				) {
-					showLevelUp(`You reached level ${data.auraLevel}!`);
+					showLevelUp(`You reached level ${data.auraLevel} of aura!`);
 				}
 
 				previousAuraLevelRef.current = data.auraLevel;

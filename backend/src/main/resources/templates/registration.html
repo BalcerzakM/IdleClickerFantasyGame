@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<html lang="eng" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" th:href="@{/thymeleaf/favicon.png}">
     <link rel="stylesheet" th:href="@{/thymeleaf/style.css}">
-    <title>Rejestracja</title>
+    <title>Registration</title>
 </head>
 <body>
     <header>
-        <a th:href="@{/}"><img id="logo" th:src="@{/thymeleaf/images/logo.png}" alt="SRUBA Logo"></a>
+        <a th:href="@{/}"><img id="logo" th:src="@{/thymeleaf/images/logo.png}" alt="Game Logo"></a>
     </header>
     <hr class="content-divider"/>
     <main>
         <div class="form-container">
 
-            <h1>Utwórz konto </h1>
+            <h1>Create account</h1>
             <p>Dołącz do aplikacji już teraz</p>
 
             <div th:if="${error}" class="alert alert-error" th:text="${error}">
-                Wystąpił błąd
+                An error occurred
             </div>
 
 
             <div th:if="${success}" class="alert alert-success" th:text="${success}">
-                Konto zostało utworzone
+                Account created
             </div>
 
             <form th:action="@{/mvc/register}" method="post" th:object="${registrationDto}">
@@ -35,7 +35,7 @@
                             type="text"
                             id="username"
                             th:field="*{username}"
-                            placeholder="Wpisz login"
+                            placeholder="Enter login"
                             required>
                     <p class="alert alert-error"
                        th:if="${#fields.hasErrors('username')}"
@@ -49,7 +49,7 @@
                             type="email"
                             id="email"
                             th:field="*{email}"
-                            placeholder="Wpisz email"
+                            placeholder="Enter email"
                             required>
 
                     <p class="alert alert-error"
@@ -59,12 +59,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Hasło</label>
+                    <label for="password">Password</label>
                     <input
                             type="password"
                             id="password"
                             th:field="*{password}"
-                            placeholder="Wpisz hasło"
+                            placeholder="Enter password"
                             required>
                     <p class="alert alert-error"
                        th:if="${#fields.hasErrors('password')}"
@@ -73,12 +73,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="confirmPassword">Powtórz hasło</label>
+                    <label for="confirmPassword">Confirm password</label>
                     <input
                             type="password"
                             id="confirmPassword"
                             th:field="*{confirmPassword}"
-                            placeholder="Powtórz hasło"
+                            placeholder="Confirm password"
                             required>
                     <p class="alert alert-error"
                        th:if="${#fields.hasErrors('confirmPassword')}"
@@ -87,15 +87,15 @@
                 </div>
 
                 <button type="submit" class="form-btn">
-                    Zarejestruj się
+                    Register
                 </button>
 
             </form>
 
             <div class="extra-links">
                 <p>
-                Masz już konto?
-                <a th:href="@{/mvc/login}">Zaloguj się</a>
+                Already have an account?
+                <a th:href="@{/mvc/login}">Log in</a>
                 </p>
             </div>
 
@@ -103,7 +103,7 @@
     </main>
     <hr class="content-divider"/>
     <footer>
-        <p>&copy; 2026 SRUBA Inc. Wszelkie prawa zastrzeżone.</p>
+        <p>&copy; 2026 SRUBA Inc. All rights reserved.</p>
     </footer>
 </body>
 </html>

@@ -317,7 +317,7 @@ const RankingView = () => {
 			<div className="ranking-header-section">
 				<h2 className="ranking-title">🏆 HALL OF FAME 🏆</h2>
 				<p className="ranking-subtitle">
-					Greatest warriors by XP level
+					Greatest warriors by Aura level
 				</p>
 			</div>
 			<div className="ranking-search">
@@ -344,7 +344,7 @@ const RankingView = () => {
 							<div className="name-col">NAME</div>
 							<div className="class-col">CLASS</div>
 							<div className="gang-col">GUILD</div> {/* nowa kolumna */}
-							<div className="aura-col">XP LEVEL ✨</div>
+							<div className="aura-col">AURA LEVEL ✨</div>
 						</div>
 
 						<div className="ranking-table-body">

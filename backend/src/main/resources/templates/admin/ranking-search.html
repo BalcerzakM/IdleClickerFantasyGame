@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" th:href="@{/thymeleaf/favicon.png}">
   <link rel="stylesheet" th:href="@{/thymeleaf/style.css}">
-  <title>Wynik wyszukiwania</title>
+  <title>Search results</title>
 
   <style>
     .title {
@@ -63,37 +63,37 @@
 
 <body>
 <header>
-  <a th:href="@{/}"><img id="logo" th:src="@{/thymeleaf/images/logo.png}" alt="SRUBA Logo"></a>
+  <a th:href="@{/}"><img id="logo" th:src="@{/thymeleaf/images/logo.png}" alt="Game Logo"></a>
 </header>
 <hr class="content-divider"/>
 <main>
   <div class="form-container" style="max-width: 1800px;">
 
-  <div class="title">Wynik wyszukiwania</div>
+  <div class="title">Search result</div>
 
   <div class="info">
-    Id Użytkownika: <span class="value" th:text="${userId}">Id usera</span>
+    User ID: <span class="value" th:text="${userId}">user ID</span>
   </div>
 
   <div class="info">
-    Nazwa Użytkownika: <span class="value" th:text="${userName}">nazwa usera</span>
+    Username: <span class="value" th:text="${userName}">username</span>
   </div>
 
   <div class="info">
-    Adres Email: <span class="value" th:text="${userEmail}">email usera</span>
+    Email address: <span class="value" th:text="${userEmail}">user email</span>
   </div>
 
 
   <div class="info">
-    Rola: <span class="value" th:text="${userRole}">Rola usera</span>
+    Role: <span class="value" th:text="${userRole}">user role</span>
   </div>
 
   <div class="info">
-    Id Postaci: <span class="value" th:text="${characterId}">id postaci</span>
+    Character ID: <span class="value" th:text="${characterId}">character ID</span>
   </div>
 
   <div class="info">
-    Nazwa Postaci: <span class="value" th:text="${name}">nazwa postaci</span>
+    Character name: <span class="value" th:text="${name}">character name</span>
   </div>
 
   <div class="info">
@@ -101,11 +101,11 @@
   </div>
 
   <div class="info">
-    Klasa: <span class="value" th:text="${class}">klasa</span>
+    Class: <span class="value" th:text="${class}">class</span>
   </div>
 
   <div class="info">
-    Ilość kryształów: <span class="value" th:text="${cristals}">0</span>
+    Soul amount: <span class="value" th:text="${cristals}">0</span>
   </div>
 
   <div class="info">
@@ -117,17 +117,17 @@
     <button type="submit"
             class="ban-btn"
             onclick="return confirm('Czy na pewno zbanować tego gracza?')">
-      🚫 ZBANUJ GRACZA
+      🚫 BAN PLAYER
     </button>
   </form>
 
-  <a th:href="@{/mvc/admin/ranking/view}" class="back">← Powrót do rankingu</a>
+  <a th:href="@{/mvc/admin/ranking/view}" class="back">← Return to ranking</a>
 
 </div>
 </main>
 <hr class="content-divider"/>
 <footer>
-  <p>&copy; 2026 SRUBA Inc. Wszelkie prawa zastrzeżone.</p>
+  <p>&copy; 2026 SRUBA Inc. All rights reserved.</p>
 </footer>
 </body>
 </html>

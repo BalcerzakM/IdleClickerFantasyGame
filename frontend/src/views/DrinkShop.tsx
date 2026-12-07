@@ -31,14 +31,14 @@ function DrinkShop() {
             const res = await fetch("http://localhost:8080/api/drinks");
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || "Nie udało się wczytać ofert");
+                showError(error.message || " Failed to load the offers.");
                 return;
             }
             const data: ItemDto[] = await res.json();
             setItems(data);
         } catch (err: any) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No server connection.");
         } finally {
             setLoading(false);
         }
@@ -67,7 +67,7 @@ function DrinkShop() {
             await refreshCharacter();
         } catch (err: any) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No server connection.");
         } finally {
             setBuyingId(null);
         }
@@ -79,7 +79,7 @@ function DrinkShop() {
     );
 
     if (loading && !hero) {
-        return <div className="shop-loading">Ładowanie...</div>;
+        return <div className="shop-loading">Loading...</div>;
     }
 
     return (
@@ -95,7 +95,7 @@ function DrinkShop() {
 
             <div className="drink-shop-panel">
                 {visibleItems.length === 0 ? (
-                    <p className="drink-shop-empty">Brak dostępnych ofert.</p>
+                    <p className="drink-shop-empty">No available offers.</p>
                 ) : (
                     <div className="drink-shop-list">
                         {visibleItems.map((item) => (
@@ -119,19 +119,19 @@ function DrinkShop() {
                                     </p>
 
                                     <p className="drink-effect">
-                                        {item.totalRizz > 0 && `+${item.totalRizz} do Rizzu✨ `}
-                                        {item.totalStrength > 0 && `+${item.totalStrength} do Siły💪 `}
-                                        {item.totalAgility > 0 && `+${item.totalAgility} do Zwinności🏃 `}
-                                        {item.totalEndurance > 0 && `+${item.totalEndurance} do Wytrzymałości🛡️ `}
-                                        {item.totalLuck > 0 && `+${item.totalLuck} do Szczęścia🍀 `}
-                                        {item.effectType === "AURA_MULTIPLIER" && `+${item.effectValue}% do Aury `}
-                                        {item.effectType === "MONEY_MULTIPLIER" && `+${item.effectValue}% do Monet `}
-                                        {item.effectType === "RIZZ_MULTIPLIER" && `+${item.effectValue}% do Rizzu✨ `}
-                                        {item.effectType === "STRENGTH_MULTIPLIER" && `+${item.effectValue}% do Siły💪 `}
-                                        {item.effectType === "LUCK_MULTIPLIER" && `+${item.effectValue}% do Szczęścia🍀 `}
+                                        {item.totalRizz > 0 && `+${item.totalRizz} to Magic✨ `}
+                                        {item.totalStrength > 0 && `+${item.totalStrength} to Strength💪 `}
+                                        {item.totalAgility > 0 && `+${item.totalAgility} to Agility🏃 `}
+                                        {item.totalEndurance > 0 && `+${item.totalEndurance} to Endurance🛡️ `}
+                                        {item.totalLuck > 0 && `+${item.totalLuck} to Luck🍀 `}
+                                        {item.effectType === "AURA_MULTIPLIER" && `+${item.effectValue}% Aura `}
+                                        {item.effectType === "MONEY_MULTIPLIER" && `+${item.effectValue}% Money `}
+                                        {item.effectType === "RIZZ_MULTIPLIER" && `+${item.effectValue}% Magic✨ `}
+                                        {item.effectType === "STRENGTH_MULTIPLIER" && `+${item.effectValue}% Strength💪 `}
+                                        {item.effectType === "LUCK_MULTIPLIER" && `+${item.effectValue}% Luck🍀 `}
 
                                         <span className="drink-duration">
-                                            na {item.durationInSeconds/60} minut
+                                            for {item.durationInSeconds/60} minutes
                                         </span>
                                     </p>
                                 </div>
@@ -156,14 +156,14 @@ function DrinkShop() {
                                         disabled={buyingId === item.id}
                                         className="drink-shop-buy-btn"
                                     >
-                                        {buyingId === item.id ? "Kupowanie..." : "Kup"}
+                                        {buyingId === item.id ? "Buying..." : "Buy"}
                                     </button>
                                 </div>
                             </div>
                         ))}
                         <div className="drink-pagination">
                             <button onClick={() => setPage((p) => (p + 1)%2)}>
-                                ODWRÓĆ KARTĘ
+                                TURN OVER
                             </button>
                         </div>
                     </div>

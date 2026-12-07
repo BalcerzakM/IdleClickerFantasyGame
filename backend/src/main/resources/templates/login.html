@@ -1,33 +1,33 @@
 <!DOCTYPE html>
-<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<html lang="eng" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" th:href="@{/thymeleaf/favicon.png}">
     <link rel="stylesheet" th:href="@{/thymeleaf/style.css}">
-    <title>Logowanie</title>
+    <title>Log In</title>
 </head>
 <body>
     <header>
-        <a th:href="@{/}"><img id="logo" th:src="@{/thymeleaf/images/logo.png}" alt="SRUBA Logo"></a>
+        <a th:href="@{/}"><img id="logo" th:src="@{/thymeleaf/images/logo.png}" alt="Game Logo"></a>
     </header>
     <hr class="content-divider"/>
     <main>
         <div class="form-container">
 
-            <h1>Witaj</h1>
-            <p>Zaloguj się do swojego konta</p>
+            <h1>Welcome</h1>
+            <p>Log in to your account</p>
 
             <div th:if="${param.error}" class="alert alert-error">
-                Nieprawidłowy login lub hasło
+                Invalid username or password
             </div>
 
             <div th:if="${param.logout}" class="alert alert-success">
-                Zostałeś wylogowany
+                You have been logged out
             </div>
 
             <div th:if="${param.registered}" class="alert alert-success">
-                Rejestracja przebiegła pomyślnie. Zaloguj się!
+                Registration successful. Log in now!
             </div>
 
             <form th:action="@{/mvc/login}" method="post">
@@ -38,17 +38,17 @@
                             type="text"
                             id="username"
                             name="username"
-                            placeholder="Wpisz login"
+                            placeholder="Enter login"
                             required>
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Hasło</label>
+                    <label for="password">Password</label>
                     <input
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="Wpisz hasło"
+                            placeholder="Enter password"
                             required>
                 </div>
                 <div id="rememberMe-container">
@@ -56,19 +56,19 @@
                            id="rememberMe"
                            name="rememberMe"
                            value="true"/>
-                    <label for="rememberMe">Nie wylogowuj mnie</label>
+                    <label for="rememberMe">Remember me</label>
                 </div>
 
                 <button type="submit" class="form-btn">
-                    Zaloguj się
+                    Log in
                 </button>
 
             </form>
 
             <div class="extra-links">
                 <p>
-                    Nie masz konta?
-                    <a th:href="@{/mvc/register}">Zarejestruj się</a>
+                    Don't have an account?
+                    <a th:href="@{/mvc/register}">Register</a>
                 </p>
             </div>
 
@@ -76,7 +76,7 @@
     </main>
     <hr class="content-divider"/>
     <footer>
-        <p>&copy; 2026 SRUBA Inc. Wszelkie prawa zastrzeżone.</p>
+        <p>&copy; 2026 SRUBA Inc. All rights reserved.</p>
     </footer>
 </body>
 </html>

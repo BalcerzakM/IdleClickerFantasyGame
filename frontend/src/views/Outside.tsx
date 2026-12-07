@@ -21,7 +21,7 @@ function Outside() {
 					onClick={() => navigate("/")}
 				/>
 			</div>
-			<p className="outsideMain-entranceTextBox">Klub</p>
+			<p className="outsideMain-entranceTextBox">Tavern</p>
 
 			<div className="outsideMain-boxer">
 				<img
@@ -33,7 +33,7 @@ function Outside() {
 					onClick={() => navigate("/boxer")}
 				/>
 			</div>
-			<p className="outsideMain-boxerTextBox">Boxer</p>
+			<p className="outsideMain-boxerTextBox">Wizard</p>
 			<img
 				src={ParkingSign}
 				alt="parking_sign"
@@ -47,7 +47,7 @@ function Outside() {
 					onClick={() => navigate("/parking")}
 				/>
 			</div>
-			<p className="outsideMain-parkingTextBox">Parking</p>
+			<p className="outsideMain-parkingTextBox">Stable</p>
 
 			<div className="outsideMain-security">
 				<img
@@ -59,7 +59,7 @@ function Outside() {
 					onClick={() => navigate("/security")}
 				/>
 			</div>
-			<p className="outsideMain-securityTextBox">Ochrona</p>
+			<p className="outsideMain-securityTextBox">City guard</p>
 
 			<div className="outsideMain-ranking">
 				<img
@@ -83,7 +83,7 @@ function Outside() {
 					onClick={() => navigate("/gang-list")}
 				/>
 			</div>
-			<p className="outsideMain-gangTextBox">Gang</p>
+			<p className="outsideMain-gangTextBox">Guild</p>
 		</div>
 	);
 }

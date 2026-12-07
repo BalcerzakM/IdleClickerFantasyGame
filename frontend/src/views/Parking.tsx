@@ -16,7 +16,7 @@ function Parking() {
 					onClick={() => navigate("/car-dealer")}
 				/>
 			</div>
-            <p className="parking-carDealerTextBox">Dealer Kluczyków</p>
+            <p className="parking-carDealerTextBox">Stableman</p>
 
             <div className="parking-leaveParking">
                 <img
@@ -26,7 +26,7 @@ function Parking() {
                     onClick={() => navigate("/outside")}
                 />
             </div>
-			<p className="parking-leaveParkingTextBox">Palarnia</p>
+			<p className="parking-leaveParkingTextBox">City</p>
 		</div>
 	);
 }

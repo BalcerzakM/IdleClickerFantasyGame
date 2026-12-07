@@ -83,7 +83,7 @@ function Boxer() {
             });
         } catch (e) {
             console.error(e);
-            showError("Brak połączenia z serwerem")
+            showError("No server connection")
             setPlaying(false);
         }
     }
@@ -131,7 +131,7 @@ function Boxer() {
 
             {finalResult && !playing && (
                 <div className="boxer-info-display">
-                    Wygrana: {finalResult.winAmount}💰
+                    Prize: {finalResult.winAmount}💰
                     {finalResult.lucky && (
                         <div className="lucky-hit">
                             LUCKY PUNCH!

@@ -48,15 +48,15 @@ export function CharacterProvider({ children }: { children: ReactNode }) {
 					previousAuraLevelRef.current !== null &&
 					data.auraLevel > previousAuraLevelRef.current
 				) {
-					showLevelUp(`Twoja aura osiągnęła level ${data.auraLevel}!`);
+					showLevelUp(`You reached level ${data.auraLevel} of aura!`);
 				}
 
 				previousAuraLevelRef.current = data.auraLevel;
 				setCharacter(data);
 			}
 		} catch (err) {
-			console.error("Błąd pobierania danych użytkownika:", err);
-			showError("Nie udało się odświeżyć danych postaci");
+			console.error("Failed to load user data:", err);
+			showError("Failed to refresh character data.");
 		}
 	}, [showError, showLevelUp]);
 
@@ -76,7 +76,7 @@ export function CharacterProvider({ children }: { children: ReactNode }) {
 export function useCharacter() {
 	const context = useContext(CharacterContext);
 	if (!context) {
-		throw new Error("useCharacter musi być użyty wewnątrz CharacterProvider");
+		throw new Error("useCharacter has to be used within CharacterProvider");
 	}
 	return context;
 }

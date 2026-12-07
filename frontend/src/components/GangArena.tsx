@@ -346,7 +346,7 @@ function GangArena({ combatData, onClose }: GangArenaProps) {
 			<div className="combat-container">
 				{/* DRUŻYNA A */}
 				<div className="character-box">
-					<h3>Twój gang</h3>
+					<h3>Your guild</h3>
 					{currentA && (
 						<>
 							<img
@@ -389,7 +389,7 @@ function GangArena({ combatData, onClose }: GangArenaProps) {
 						<motion.img
 							key={state.currentLogIdx}
 							src={activeProjectile}
-							alt={projectileType === "fist" ? "Pięść" : "Buziak"}
+							alt={projectileType === "fist" ? "Fist" : "Magic"}
 							className="flying-fist"
 							variants={activeVariants}
 							initial="idle"
@@ -401,7 +401,7 @@ function GangArena({ combatData, onClose }: GangArenaProps) {
 
 				{/* DRUŻYNA B */}
 				<div className="character-box">
-					<h3>Gang przeciwny</h3>
+					<h3>Opponent guild</h3>
 					{currentB && (
 						<>
 							<img
@@ -432,21 +432,21 @@ function GangArena({ combatData, onClose }: GangArenaProps) {
 				<div className="arena-results">
 					{combatData.teamAWon ? (
 						<>
-							<h2 className="victory-text">ZWYCIĘSTWO!</h2>
+							<h2 className="victory-text">VICTORY!</h2>
 							<div className="rewards-box">
 								<p>
-									Złoto: <span>+{combatData.moneyReward}</span>
+									Money: <span>+{combatData.moneyReward}</span>
 								</p>
 								<p>
 									Aura: <span>+{combatData.auraReward}</span>
 								</p>
 								{combatData.itemReward && (
 									<div className="reward-item">
-										<p>Zdobywasz łup!</p>
+										<p>Loot acquired!</p>
 										<div className="reward-item-icon">
 											<img
 												src={`/items/${combatData.itemReward.imagePath}`}
-												alt="Łup"
+												alt="Loot"
 												className="item-icon"
 											/>
 											<span className="tooltip">
@@ -458,10 +458,10 @@ function GangArena({ combatData, onClose }: GangArenaProps) {
 							</div>
 						</>
 					) : (
-						<h2 className="defeat-text">PORAŻKA!</h2>
+						<h2 className="defeat-text">DEFEAT!</h2>
 					)}
 					<button className="quest-btn" onClick={onClose}>
-						Wróć do gangu
+						Back to Guild
 					</button>
 				</div>
 			)}

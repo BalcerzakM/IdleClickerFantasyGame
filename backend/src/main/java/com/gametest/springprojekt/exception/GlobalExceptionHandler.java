@@ -15,7 +15,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "BACKPACK_ALREADY_FULL",
-                        "Twój plecak jest już pełny!"
+                        "Your backpack is already full!"
                 ));
     }
 
@@ -25,7 +25,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorDto(
                         "BACKPACK_ITEM_NOT_FOUND",
-                        "Błąd wewnętrzny serwera!"
+                        "Internal server error!"
                 ));
     }
 
@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorDto(
                         "CHARACTER_NOT_FOUND",
-                        "Błąd wewnętrzny serwera!"
+                        "Internal server error!"
                 ));
     }
 
@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorDto(
                         "EQUIPMENT_ITEM_NOT_FOUND",
-                        "Błąd wewnętrzny serwera"
+                        "Internal server error"
                 ));
     }
 
@@ -55,7 +55,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "INSUFFICIENT_MONEY",
-                        "Masz za mało pieniędzy!"
+                        "Not enough money!"
                 ));
     }
 
@@ -65,7 +65,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "INSUFFICIENT_VOTES",
-                        "Oddano za mało głosów!"
+                        "Not enough votes cast!"
                 ));
     }
 
@@ -75,7 +75,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "VOTING_ALREADY_ACTIVE",
-                        "Trwa aktywne głosowanie."
+                        "A vote is already in progress"
                 ));
     }
 
@@ -85,7 +85,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "INVALID_INPUT_VALUE",
-                        "Nieprawidłowa wartość: " + e.getMessage()
+                        "Invalid value: " + e.getMessage()
                 ));
     }
 
@@ -95,7 +95,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "INVALID_ITEM_TYPE",
-                        "Przedmiot ma nieprawidłowy typ!"
+                        "Invalid item type!"
                 ));
     }
 
@@ -105,7 +105,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "INVALID_SLOT",
-                        "Nieprawidłowe miejsce na przedmiot!"
+                        "Invalid item slot!"
                 ));
     }
 
@@ -115,7 +115,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorDto(
                         "ITEM_NOT_FOUND",
-                        "Błąd wewnętrzny serwera!"
+                        "Internal server error!"
                 ));
     }
 
@@ -125,7 +125,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "NO_ACTIVE_QUEST",
-                        "Nie masz aktywnego questa!"
+                        "You have no active quest!"
                 ));
     }
 
@@ -135,7 +135,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorDto(
                         "NOT_ENOUGH_AVAILABLE_BASE_ITEMS",
-                        "Błąd wewnętrzny serwera!"
+                        "Internal server error!"
                 ));
     }
 
@@ -145,7 +145,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "QUEST_STILL_ACTIVE",
-                        "Twój quest jest wciąż aktywny!"
+                        "Your quest is still active!"
                 ));
     }
 
@@ -155,7 +155,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "SLOT_ALREADY_OCCUPIED",
-                        "To miejsce jest już zajęte!"
+                        "This spot is already occupied!"
                 ));
     }
 
@@ -165,7 +165,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(new ErrorDto(
                         "QUEST_NOT_FOUND",
-                        "Błąd wewnętrzny serwera!"
+                        "Internal server error!"
                 ));
     }
 
@@ -175,7 +175,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.PAYMENT_REQUIRED)
                 .body(new ErrorDto(
                         "PAYMENT_FAILED",
-                        "Nie udało się wykonać płatności"
+                        "Failed to process payment"
                 ));
     }
 
@@ -186,7 +186,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.METHOD_NOT_ALLOWED)
                 .body(new ErrorDto(
                         "VEHICLE_IS_ALREADY_RENTED",
-                        "Masz już aktywny pojazd! Najpierw anuluj posiadany pojazd w panelu postaci."
+                        "You already have an active vehicle! Cancel your current vehicle in the character panel first."
                 ));
     }
 
@@ -196,7 +196,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "USER_IS_BANNED",
-                        "Twoje konto zostało zablokowane!"
+                        "Your account is banned!"
                 ));
     }
 
@@ -206,7 +206,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "TOO_MANY_EFFECTS",
-                        "Masz już maksymalną ilość efektów!"
+                        "You already have the maximum number of effects!"
                 ));
     }
 
@@ -216,7 +216,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "EFFECT_ALREADY_ACTIVE",
-                        "Jesteś już pod wpływem tego efektu!"
+                        "This effect is already active!"
                 ));
     }
 
@@ -226,7 +226,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "CHARACTER_ALREADY_IN_GANG",
-                        "Już jesteś członkiem gangu!"
+                        "You are already a guild member!"
                 ));
     }
 
@@ -236,7 +236,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "GANG_NAME_TAKEN",
-                        "Gang o tej nazwie już istnieje!"
+                        "A guild with this name already exists!"
                 ));
     }
 
@@ -246,7 +246,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "PERMISSION_DENIED",
-                        "Nie masz uprawnień aby wykonać tę operację!"
+                        "You have no permission to perform this operation!"
                 ));
     }
 
@@ -256,7 +256,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "CANNOT_SELF_ATTACK",
-                        "Nie można zaatakować samego siebie."
+                        "You cannot attack yourself!"
                 ));
     }
 
@@ -266,7 +266,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ErrorDto(
                         "GANG_ALREADY_FULL",
-                        "Limit miejsc tego gangu został osiągnięty."
+                        "This guild is already full."
                 ));
     }
 }

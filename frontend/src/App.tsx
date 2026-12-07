@@ -7,15 +7,15 @@ import Barman from "./views/Barman";
 import Player from "./views/Player";
 import Outside from "./views/Outside";
 import Boxer from "./views/Boxer";
-import Parking from "./views/Parking";
-import Security from "./views/Security";
-import Toilet from "./views/Toilet";
+import Stable from "./views/Parking";
+import CityGuard from "./views/Security";
+import Wicked from "./views/Toilet";
 import Premium from "./views/Premium";
 import CarDealer from "./views/CarDealer";
 import RankingView from "./views/RankingView";
 import Boss from "./views/Boss";
 import DrinkShop from "./views/DrinkShop";
-import GangList from "./views/GangList";
+import Clans from "./views/GangList";
 import MyGang from "./views/MyGang";
 import { HelpProvider } from "./context/HelpContext";
 import HelpModal from "./components/HelpModal";
@@ -66,15 +66,15 @@ function AppContent() {
 							<Route path="/player" element={<Player />} />
 							<Route path="/outside" element={<Outside />} />
 							<Route path="/boxer" element={<Boxer />} />
-							<Route path="/parking" element={<Parking />} />
-							<Route path="/security" element={<Security />} />
-							<Route path="/toilet" element={<Toilet />} />
+							<Route path="/stable" element={<Stable />} />
+							<Route path="/city-guard" element={<CityGuard />} />
+							<Route path="/wicked" element={<Wicked />} />
 							<Route path="/premium" element={<Premium />} />
 							<Route path="/car-dealer" element={<CarDealer />} />
 							<Route path="/ranking" element={<RankingView />} />
 							<Route path="/boss" element={<Boss />} />
 							<Route path="/drink-shop" element={<DrinkShop />} />
-							<Route path="/gang-list" element={<GangList />} />
+							<Route path="/clans" element={<Clans />} />
 							<Route path="/my-gang" element={<MyGang />} />
 						</Routes>
 						<HelpModal />

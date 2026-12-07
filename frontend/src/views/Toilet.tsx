@@ -19,7 +19,7 @@ function Toilet() {
                     onClick={() => navigate("/premium")}
                 />
             </div>
-            <p className="toilet-premiumTextBox">Podejrzany typ</p>
+            <p className="toilet-premiumTextBox">Soul merchant</p>
 
             <div className="toilet-leaveToilet">
                 <img
@@ -31,7 +31,7 @@ function Toilet() {
                     onClick={() => navigate("/")}
                 />
             </div>
-            <p className="toilet-leaveToiletTextBox">Klub</p>
+            <p className="toilet-leaveToiletTextBox">Tavern</p>
 
             <div className="toilet-boss">
                 <img
@@ -43,7 +43,7 @@ function Toilet() {
                     onClick={() => navigate("/boss")}
                 />
             </div>
-            <p className="toilet-bossTextBox">Agent</p>
+            <p className="toilet-bossTextBox">The Boss</p>
         </div>
     );
 }

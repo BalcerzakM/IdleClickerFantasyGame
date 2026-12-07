@@ -86,7 +86,7 @@ export function itemTooltip(item: ItemDto) {
 
             {item.effectType === "MONEY_MULTIPLIER" && (
                 <div className="tooltip-stat">
-                    Monety +{item.effectValue}%
+                    Money +{item.effectValue}%
                 </div>
             )}
 

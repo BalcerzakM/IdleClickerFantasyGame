@@ -30,14 +30,14 @@ function Shop() {
 			const res = await fetch("http://localhost:8080/api/shop");
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się wczytać ofert");
+				showError(error.message || " Failed to load the offers.");
 				return;
 			}
 			const data: ItemDto[] = await res.json();
 			setItems(data);
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		} finally {
 			setLoading(false);
 		}
@@ -67,7 +67,7 @@ function Shop() {
 			await refreshCharacter();
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		} finally {
 			setBuyingId(null);
 		}
@@ -80,14 +80,14 @@ function Shop() {
 			});
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się odświeżyć ofert");
+				showError(error.message || " Failed to refresh the offers.");
 				return;
 			}
 			await fetchShopItems();
 			await refreshCharacter();
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		}
 	};
 
@@ -101,14 +101,14 @@ function Shop() {
 			});
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się sprzedać przedmiotu");
+				showError(error.message || "Failed to sell item.");
 				return;
 			}
 			await fetchCharacterData();
 			await refreshCharacter();
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		}
 	};
 
@@ -123,7 +123,7 @@ function Shop() {
 
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się wymienić numerka");
+				showError(error.message || "Failed to open the chest.");
 				return;
 			}
 
@@ -131,7 +131,7 @@ function Shop() {
 			await refreshCharacter();
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		}
 	};
 
@@ -165,7 +165,7 @@ function Shop() {
 	};
 
 	if (loading && !hero) {
-		return <div className="shop-loading">Ładowanie...</div>;
+		return <div className="shop-loading">Loading...</div>;
 	}
 
 	return (

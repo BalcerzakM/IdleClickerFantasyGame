@@ -18,7 +18,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 
 		// Walidacja po stronie klienta (opcjonalna, backend też waliduje)
 		if (!title.trim() || !description.trim()) {
-			showError("Wypełnij wszystkie wymagane pola.");
+			showError("Fill all the required fields.");
 			return;
 		}
 
@@ -36,16 +36,16 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 
 			if (!response.ok) {
 				const errorText = await response.text();
-				throw new Error(errorText || "Nie udało się wysłać zgłoszenia");
+				throw new Error(errorText || "Failed to send report");
 			}
 
-			showInfo("Zgłoszenie zostało wysłane!");
+			showInfo("Report sent!");
 			setTitle("");
 			setDescription("");
 			onClose();
 		} catch (err: any) {
 			console.error(err);
-			showError(err.message || "Błąd połączenia z serwerem");
+			showError(err.message || " No connection to server");
 		} finally {
 			setLoading(false);
 		}
@@ -54,15 +54,15 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 	return (
 		<div className="report-form-container">
 			<div className="report-form-header">
-				<h2 className="report-form-title">📜 ZGŁOŚ USTERKĘ</h2>
-				<button className="close-button" onClick={onClose} aria-label="Zamknij">
+				<h2 className="report-form-title">📜 REPORT ISSUE</h2>
+				<button className="close-button" onClick={onClose} aria-label="Close">
 					✖
 				</button>
 			</div>
 			<form onSubmit={handleSubmit} className="report-form">
 				<input
 					type="text"
-					placeholder="Tytuł zgłoszenia"
+					placeholder="Report title"
 					value={title}
 					onChange={(e) => setTitle(e.target.value)}
 					className="report-input"
@@ -78,7 +78,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 				/>
 
 				<button type="submit" disabled={loading} className="report-submit-btn">
-					{loading ? "Wysyłanie..." : "Wyślij zgłoszenie"}
+					{loading ? "Sending..." : "Send report"}
 				</button>
 			</form>
 		</div>

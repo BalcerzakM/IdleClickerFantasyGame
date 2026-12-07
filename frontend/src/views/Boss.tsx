@@ -46,7 +46,7 @@ function Boss() {
 					setNoBoss(true);
 					return;
 				}
-				showError(error.message || "Nie udało się pobrać bossa");
+				showError(error.message || " Failed to load the boss.");
 				return;
 			}
 
@@ -54,7 +54,7 @@ function Boss() {
 			setBossQuest(data);
 		} catch (err) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection");
 		} finally {
 			setLoading(false);
 		}
@@ -109,12 +109,12 @@ function Boss() {
 
 	const handleStartBossCombat = async () => {
 		if (hasActiveDuty) {
-			showError("Nie możesz walczyć z bossem podczas aktywnej zmiany.");
+			showError("You cannot fight a boss while on an active duty.");
 			return;
 		}
 
 		if (activeQuest) {
-			showError("Nie możesz walczyć z bossem podczas aktywnego questa.");
+			showError("You cannot fight a boss while on an active quest.");
 			return;
 		}
 
@@ -130,7 +130,7 @@ function Boss() {
 
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się rozpocząć walki");
+				showError(error.message || " Failed to start combat.");
 				return;
 			}
 
@@ -138,14 +138,14 @@ function Boss() {
 			setCombatResult(data);
 		} catch (err) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection");
 		} finally {
 			setStartingCombat(false);
 		}
 	};
 
 	if (loading) {
-		return <div className="boss-loading">Ładowanie...</div>;
+		return <div className="boss-loading">Loading...</div>;
 	}
 
 	if (combatResult) {
@@ -174,8 +174,8 @@ function Boss() {
 				{noBoss && (
 					<div className="boss-card-content boss-card-empty">
 						<div className="boss-info">
-							<h2>Brak zleceń specjalnych</h2>
-							<p className="boss-description">Wróć później</p>
+							<h2>No special quests available</h2>
+							<p className="boss-description">Come back later</p>
 						</div>
 					</div>
 				)}
@@ -189,7 +189,7 @@ function Boss() {
 								className="boss-opponent-img"
 							/>
 							<p className="boss-opponent-name">
-								Cel: <span>{bossQuest.opponentName}</span>
+								Target: <span>{bossQuest.opponentName}</span>
 							</p>
 						</div>
 
@@ -199,7 +199,7 @@ function Boss() {
 							<p className="boss-description">{bossQuest.questDescription}</p>
 
 							<p className="boss-type">
-								Typ walki: <span>{questTypeLabels[bossQuest.questType].toUpperCase()}</span>
+								Combat type: <span>{questTypeLabels[bossQuest.questType].toUpperCase()}</span>
 							</p>
 							<button
 								className="boss-fight-btn"
@@ -207,12 +207,12 @@ function Boss() {
 								disabled={startingCombat || hasActiveDuty || !!activeQuest}
 							>
 								{hasActiveDuty
-									? "AKTYWNA ZMIANA (OCHRONA)"
+									? "ACTIVE DUTY (CITY GUARD)"
 									: activeQuest
-										? "AKTYWNY QUEST (BARMAN)"
+										? "ACTIVE QUEST (TAVERN)"
 										: startingCombat
 											? "Start..."
-											: "PRZYJMIJ ZLECENIE"}
+											: "ACCEPT QUEST"}
 							</button>
 						</div>
 					</div>

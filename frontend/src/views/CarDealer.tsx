@@ -28,14 +28,14 @@ const VehicleShop = () => {
             const res = await fetch("http://localhost:8080/api/vehicles");
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || "Nie udało się wczytać pojazdów na parkingu");
+                showError(error.message || "Failed to load the mounts in the stable");
                 return;
             }
             const data: BaseVehicleDto[] = await res.json();
             setVehicles(data);
         } catch (err: any) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No server connection");
         } finally {
             setLoading(false);
         }
@@ -67,11 +67,11 @@ const VehicleShop = () => {
 
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || "Wystąpił błąd podczas wynajmu.");
+                showError(error.message || " An error occurred while renting.");
                 return;
             }
 
-            showInfo("Pojazd pomyślnie wynajęty!");
+            showInfo("Mount rented successfully!");
 
             if (refreshCharacter) {
                 await refreshCharacter();
@@ -79,18 +79,18 @@ const VehicleShop = () => {
 
         } catch (err: any) {
             console.error(err);
-            showError("Brak połączenia z serwerem podczas transakcji");
+            showError("No server connection during transaction");
         } finally {
             setIsRenting(false);
         }
     };
 
     if (loading) {
-        return <div className="loading-screen">Ładowanie parkingu...</div>;
+        return <div className="loading-screen">Loading the stable...</div>;
     }
 
     if (vehicles.length === 0) {
-        return <div className="loading-screen">Brak pojazdów na parkingu!</div>;
+        return <div className="loading-screen">No mounts in the stable!</div>;
     }
 
     const currentVehicle = vehicles[currentIndex];
@@ -121,10 +121,10 @@ const VehicleShop = () => {
 
             <div className="info-panel">
                 <h2>{currentVehicle.name}</h2>
-                <p>Skraca czas misji o: <strong>{currentVehicle.timeReductionPercent}%</strong></p>
+                <p>Reduces quests time by: <strong>{currentVehicle.timeReductionPercent}%</strong></p>
                 
                 <div className="slider-container">
-                    <label>Czas wynajmu: {rentDays} {rentDays === 1 ? 'dzień' : 'dni'}</label>
+                    <label>Rent duration: {rentDays} {rentDays === 1 ? 'day' : 'days'}</label>
                     <input 
                         type="range" 
                         min="1" 
@@ -135,7 +135,7 @@ const VehicleShop = () => {
                 </div>
 
                 <div className="price-display">
-                    Koszt: <strong>{totalPrice} Kryształów</strong>
+                    Price: <strong>{totalPrice} souls</strong>
                 </div>
 
                 <button 
@@ -143,7 +143,7 @@ const VehicleShop = () => {
                     onClick={handleRent}
                     disabled={isRenting}
                 >
-                    {isRenting ? "Przetwarzanie..." : "Wynajmij"}
+                    {isRenting ? "Processing..." : "Rent"}
                 </button>
             </div>
         </div>

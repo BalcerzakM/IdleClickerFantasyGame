@@ -57,7 +57,7 @@ const MyGang = () => {
 	const [currentCharName, setCurrentCharName] = useState<string>("");
 	const [depositMoneyAmount, setDepositMoneyAmount] = useState<number>(0);
 	// const [depositCristalAmount, setDepositCristalAmount] = useState<number>(0); // do wpłacania kryształów w przyszłości
-	const [depositing, setDepositing] = useState<"money" | "cristals" | null>(
+	const [depositing, setDepositing] = useState<"money" | "souls" | null>(
 		null,
 	);
 	const [processingRequest, setProcessingRequest] = useState<string | null>(
@@ -106,7 +106,7 @@ const MyGang = () => {
 
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Nie udało się pobrać danych gangu");
+				throw new Error(error.message || "Failed to load guild info.");
 			}
 
 			const data: FullGangInfoDto = await res.json();
@@ -127,7 +127,7 @@ const MyGang = () => {
 	// ----- WPŁATA PIENIĘDZY -----
 	const handleDepositMoney = async () => {
 		if (depositMoneyAmount <= 0) {
-			showError("Podaj kwotę większą od 0");
+			showError("Amount must be greater than 0");
 			return;
 		}
 		try {
@@ -138,12 +138,12 @@ const MyGang = () => {
 			);
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Błąd wpłaty");
+				throw new Error(error.message || "Deposit failed");
 			}
 			setDepositMoneyAmount(0);
 			refreshCharacter();
 			fetchGangInfo();
-			showInfo("Wpłacono pieniądze!");
+			showInfo("Money deposited!");
 		} catch (err: any) {
 			showError(err.message);
 		} finally {
@@ -211,7 +211,7 @@ const MyGang = () => {
 			);
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Błąd akceptacji");
+				throw new Error(error.message || " Failed to accept.");
 			}
 			fetchGangInfo();
 		} catch (err: any) {
@@ -231,7 +231,7 @@ const MyGang = () => {
 			);
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Błąd odrzucenia");
+				throw new Error(error.message || " Failed to reject.");
 			}
 			fetchGangInfo();
 		} catch (err: any) {
@@ -243,7 +243,7 @@ const MyGang = () => {
 
 	// ----- USUWANIE CZŁONKA -----
 	const handleRemoveMember = async (charName: string) => {
-		if (!window.confirm(`Czy na pewno usunąć ${charName} z gangu?`)) return;
+		if (!window.confirm(`Remove ${charName} from the gang?`)) return;
 		try {
 			setRemovingMember(charName);
 			const res = await fetch(
@@ -252,7 +252,7 @@ const MyGang = () => {
 			);
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Błąd usuwania");
+				throw new Error(error.message || " Failed to remove.");
 			}
 			fetchGangInfo();
 		} catch (err: any) {
@@ -272,7 +272,7 @@ const MyGang = () => {
 			});
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Błąd opuszczania");
+				throw new Error(error.message || " Failed to leave.");
 			}
 			refreshCharacter();
 			navigate("/gang-list");
@@ -291,7 +291,7 @@ const MyGang = () => {
 			);
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Błąd dodawania");
+				throw new Error(error.message || " Failed to add.");
 			}
 			setNewMemberName("");
 			fetchGangInfo();
@@ -310,7 +310,7 @@ const MyGang = () => {
 			});
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Błąd oddania głosu");
+				throw new Error(error.message || " Failed to vote.");
 			}
 			fetchGangInfo();
 		} catch (err: any) {
@@ -329,9 +329,9 @@ const MyGang = () => {
 			});
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Nie udało się rozpocząć walki");
+				throw new Error(error.message || "Failed to start combat");
 			}
-			showInfo("Walka rozpoczęta!");
+			showInfo("Combat started!");
 			// Ewentualnie: nawiguj do widoku bitwy
 			fetchGangInfo();
 		} catch (err: any) {
@@ -347,7 +347,7 @@ const MyGang = () => {
 	if (loading) {
 		return (
 			<div className="gang-container">
-				<div className="gang-loading-overlay">Ładowanie danych gangu...</div>
+				<div className="gang-loading-overlay">Loading guild info...</div>
 			</div>
 		);
 	}
@@ -356,15 +356,15 @@ const MyGang = () => {
 		return (
 			<div className="gang-container">
 				<div className="gang-header-section">
-					<h2 className="gang-title">⚔️ MÓJ GANG ⚔️</h2>
+					<h2 className="gang-title">⚔️ MY GUILD ⚔️</h2>
 				</div>
 				<div className="gang-empty">
-					<p>Nie należysz do żadnego gangu.</p>
+					<p>You are not in any guild yet.</p>
 					<button
 						className="gang-my-gang-btn"
 						onClick={() => navigate("/gang-list")}
 					>
-						PRZEGLĄDAJ GANGI
+						BROWSE GUILDS
 					</button>
 				</div>
 			</div>
@@ -403,14 +403,14 @@ const MyGang = () => {
 					<h2 className="gang-my-name">{gangInfo.gangName}</h2>
 					<p className="gang-my-desc">{gangInfo.gangDesc}</p>
 					<p className="gang-my-leader">
-						👑 Lider: <strong>{gangInfo.gangLeader}</strong>
+						👑 Leader: <strong>{gangInfo.gangLeader}</strong>
 					</p>
 					<p className="gang-my-count">
-						👥 Członkowie: <strong>{gangInfo.membersCount}</strong>
+						👥 Members: <strong>{gangInfo.membersCount}</strong>
 					</p>
 				</div>
 				<button className="gang-quit-btn" onClick={handleQuitGang}>
-					🚪 OPUŚĆ GANG
+					🚪 LEAVE GUILD
 				</button>
 			</div>
 
@@ -418,7 +418,7 @@ const MyGang = () => {
 			<div className="gang-my-content">
 				{/* ----- LEWA KOLUMNA: CZŁONKOWIE ----- */}
 				<div className="gang-my-section gang-my-members">
-					<h3 className="gang-section-title">👥 CZŁONKOWIE GANGU</h3>
+					<h3 className="gang-section-title">👥 GUILD MEMBERS</h3>
 					<div className="gang-members-list">
 						{gangInfo.members.map((member) => (
 							<div
@@ -455,7 +455,7 @@ const MyGang = () => {
 						<div className="gang-add-member">
 							<input
 								type="text"
-								placeholder="Nazwa postaci..."
+								placeholder="Character name..."
 								value={newMemberName}
 								onChange={(e) => setNewMemberName(e.target.value)}
 								className="gang-input"
@@ -464,7 +464,7 @@ const MyGang = () => {
 								className="gang-action-btn gang-action-btn--join"
 								onClick={handleAddMember}
 							>
-								DODAJ
+								ADD
 							</button>
 						</div>
 					)}
@@ -474,10 +474,10 @@ const MyGang = () => {
 				<div className="gang-my-right">
 					{/* ----- SKARBIEC ----- */}
 					<div className="gang-my-section gang-my-treasury">
-						<h3 className="gang-section-title">💰 SKARBIEC</h3>
+						<h3 className="gang-section-title">💰 TREASURY</h3>
 						<div className="gang-treasury-row">
 							<div className="gang-treasury-item">
-								<span className="gang-treasury-label">💵 PIENIĄDZE</span>
+								<span className="gang-treasury-label">💵 MONEY</span>
 								<span className="gang-treasury-value">
 									<span className="gang-cost1">
 										{gangInfo.moneyBank.toLocaleString()}{" "}
@@ -497,14 +497,14 @@ const MyGang = () => {
 											setDepositMoneyAmount(Number(e.target.value))
 										}
 										className="gang-input gang-input--small"
-										placeholder="Kwota"
+										placeholder="Amount"
 									/>
 									<button
 										className="gang-action-btn gang-action-btn--deposit"
 										onClick={handleDepositMoney}
 										disabled={depositing === "money"}
 									>
-										{depositing === "money" ? "..." : "WPŁAĆ"}
+										{depositing === "money" ? "..." : "DONATE"}
 									</button>
 								</div>
 							</div>
@@ -538,9 +538,9 @@ const MyGang = () => {
 
 					{/* ----- PROŚBY O DOŁĄCZENIE ----- */}
 					<div className="gang-my-section gang-my-requests">
-						<h3 className="gang-section-title">📩 PROŚBY O DOŁĄCZENIE</h3>
+						<h3 className="gang-section-title">📩 JOIN REQUESTS</h3>
 						{gangInfo.requests.length === 0 ? (
-							<p className="gang-no-requests">Brak oczekujących próśb</p>
+							<p className="gang-no-requests">No pending requests</p>
 						) : (
 							<div className="gang-requests-list">
 								{gangInfo.requests.map((reqName) => (
@@ -572,17 +572,17 @@ const MyGang = () => {
 
 					{/* ----- GŁOSOWANIE O WALKĘ ----- */}
 					<div className="gang-my-section gang-my-voting">
-						<h3 className="gang-section-title">⚔️ GŁOSOWANIE O WALKĘ</h3>
+						<h3 className="gang-section-title">⚔️ FIGHT VOTE</h3>
 
 						{/* Jeśli trwa aktywne głosowanie */}
 						{gangInfo.gangToAttackName ? (
 							<div className="gang-vote-active">
 								<p className="gang-vote-target">
-									🎯 Cel: <strong>{gangInfo.gangToAttackName}</strong>
+									🎯 Target: <strong>{gangInfo.gangToAttackName}</strong>
 								</p>
 								<div className="gang-vote-counter">
 									<span className="gang-vote-count">
-										🗳️ Głosy: {gangInfo.votes} / {requiredVotes}
+										🗳️ Votes: {gangInfo.votes} / {requiredVotes}
 									</span>
 									<div className="gang-vote-bar">
 										<div
@@ -600,14 +600,14 @@ const MyGang = () => {
 								{voteReached ? (
 									<div className="gang-vote-actions">
 										<span className="gang-vote-success">
-											✅ Wymagana liczba głosów osiągnięta!
+											✅ Requiered votes reached!
 										</span>
 										{isLeader && (
 											<button
 												className="gang-action-btn gang-action-btn--attack"
 												onClick={handleStartBattle}
 											>
-												⚔️ ZAATAKUJ (koszt:{" "}
+												⚔️ ATTACK (price:{" "}
 												<span className="gang-cost">
 													300
 													<img
@@ -627,31 +627,31 @@ const MyGang = () => {
 											onClick={handleVote}
 											disabled={voteProcessing}
 										>
-											{voteProcessing ? "..." : "🗳️ ZAGŁOSUJ"}
+											{voteProcessing ? "..." : "🗳️ VOTE"}
 										</button>
 									</div>
 								)}
 							</div>
 						) : (
 							<div className="gang-no-vote">
-								<p className="gang-no-requests">Brak aktywnego głosowania</p>
+								<p className="gang-no-requests">No active vote.</p>
 							</div>
 						)}
 					</div>
 					<div className="gang-my-section gang-my-last-war">
-						<h3 className="gang-section-title">⚔️ OSTATNIA WOJNA GANGU</h3>
+						<h3 className="gang-section-title">⚔️ LAST GUILD COMBAT</h3>
 						{gangCombat ? (
 							<div className="gang-last-war-info">
-								<p>Dostępna jest powtórka ostatniej walki!</p>
+								<p>Replay of the last combat is available!</p>
 								<button
 									className="gang-action-btn gang-action-btn--watch"
 									onClick={() => setWatchingCombat(true)}
 								>
-									🎥 OBEJRZYJ WALKĘ
+									🎥 WATCH COMBAT
 								</button>
 							</div>
 						) : (
-							<p className="gang-no-requests">Brak nagranych walk</p>
+							<p className="gang-no-requests">No recorded combats</p>
 						)}
 					</div>
 				</div>
@@ -663,7 +663,7 @@ const MyGang = () => {
 					className="gang-pagination-btn"
 					onClick={() => navigate("/gang-list")}
 				>
-					◀ POWRÓT DO LISTY
+					◀ RETURN TO THE LIST
 				</button>
 			</div>
 		</div>

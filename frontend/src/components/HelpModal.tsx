@@ -35,11 +35,11 @@ export default function HelpModal() {
                         ✖
                     </button>
                     <div className="help-text-wrapper">
-                        <h2>{help?.title ?? "Instrukcja"}</h2>
+                        <h2>{help?.title ?? "Guide"}</h2>
                         <hr/>
 
                         <p style={{ whiteSpace: "pre-line" }}>
-                            {help?.text ?? "Brak instrukcji dla tego widoku."}
+                            {help?.text ?? "No guide for this view."}
                         </p>
                     </div>
                 </div>

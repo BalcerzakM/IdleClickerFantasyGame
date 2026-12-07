@@ -101,7 +101,7 @@ function NavBar() {
 						</div>
 						<p className="navBar-character-aura-points">
 							Next level: {character?.aura ?? 0}/
-							{character?.nextLevelAuraRequirement ?? 0} pkt aury
+							{character?.nextLevelAuraRequirement ?? 0} aura points
 						</p>
 					</div>
 				</div>
@@ -169,7 +169,7 @@ function NavBar() {
 			<div className="navBar-logout">
 				<form action="/logout" method="POST">
 					<button type="submit" onClick={() => playClick()}>
-						WYLOGUJ SIĘ
+						LOG OUT
 					</button>
 				</form>
 			</div>

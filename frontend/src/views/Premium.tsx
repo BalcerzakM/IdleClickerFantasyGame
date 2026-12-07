@@ -42,7 +42,7 @@ function Premium() {
 
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || "Nie udało się wczytać ofert premium");
+                showError(error.message || " Failed to load premium offers.");
                 return;
             }
 
@@ -50,7 +50,7 @@ function Premium() {
             setOffers(data);
         } catch (err) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No server connection.");
         } finally {
             setLoading(false);
         }
@@ -72,15 +72,15 @@ function Premium() {
 
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || "Nie udało się kupić kryształów");
+                showError(error.message || " Failed to purchase souls.");
                 return;
             }
 
-            showInfo("Dziękujemy z zakup!")
+            showInfo("Thank you for your purchase!")
             await refreshCharacter();
         } catch (err) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No server connection.");
         } finally {
             setBuyingCode(null);
         }
@@ -97,19 +97,19 @@ function Premium() {
             });
 
             if (!res.ok) {
-                showError("Nie udało się przyznać nagrody");
+                showError("Failed to grant reward");
                 setWaiting(false);
                 return;
             }
 
             await refreshCharacter();
 
-            showInfo("Przyznano nagrodę!");
+            showInfo("Reward granted!");
             setWaiting(false);
 
         } catch (err) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No server connection.");
             setWaiting(false);
         }
     }
@@ -118,14 +118,14 @@ function Premium() {
         `${(priceInGrosze / 100).toFixed(2)} zł`;
 
     if (loading) {
-        return <div className="premium-loading">Ładowanie...</div>;
+        return <div className="premium-loading">Loading...</div>;
     }
 
     return (
         <div className="premium-container">
             <div className="premium-panel">
                 <div className="premium-header">
-                    <h1>Sklep Premium</h1>
+                    <h1>Premium store</h1>
                 </div>
 
                 <div className="premium-grid">
@@ -133,12 +133,12 @@ function Premium() {
                         <div key={offer.packageCode} className="premium-card">
                             <img
                                 src={packageImages[offer.packageCode]}
-                                alt="Pakiet kryształów"
+                                alt="souls package"
                                 className="premium-package-img"
                             />
 
                             <div className="premium-crystals">
-                                {offer.cristals} kryształów
+                                {offer.cristals} souls
                             </div>
 
                             <div className="premium-price">
@@ -150,16 +150,16 @@ function Premium() {
                                 onClick={() => handleBuy(offer.packageCode)}
                                 disabled={buyingCode === offer.packageCode || waiting}
                             >
-                                {buyingCode === offer.packageCode ? "Kupowanie..." : "Kup"}
+                                {buyingCode === offer.packageCode ? "Buying..." : "Buy"}
                             </button>
                         </div>
                     ))}
                     <div className="premium-ad-card">
                         <div className="premium-ad-card-text">
-                            <p>Obejrzyj reklamę by otrzymać </p>
+                            <p>Watch ad to recieve </p>
 
                             <div className="premium-ad-crystals">
-                                3 kryształy
+                                3 souls
                             </div>
                         </div>
 
@@ -168,7 +168,7 @@ function Premium() {
                             onClick={handleWatchAdd}
                             disabled={waiting}
                         >
-                            Obejrzyj
+                            Watch
                         </button>
                     </div>
                 </div>

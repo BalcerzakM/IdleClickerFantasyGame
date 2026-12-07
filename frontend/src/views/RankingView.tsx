@@ -121,7 +121,7 @@ const RankingView = () => {
 			);
 
 			if (!response.ok) {
-				throw new Error("Nie udało się pobrać danych gracza");
+				throw new Error("Failed to load character data.");
 			}
 
 			const data: RankingPlayerDto = await response.json();
@@ -147,12 +147,12 @@ const RankingView = () => {
 
 	const handleStartPvpCombat = async (playerName: string) => {
 		if (hasActiveDuty) {
-			showError("Nie możesz walczyć podczas aktywnej zmiany.");
+			showError("You cannot fight during active duty.");
 			return;
 		}
 
 		if (activeQuest) {
-			showError("Nie możesz walczyć podczas aktywnego questa.");
+			showError("You cannot fight during active quest");
 			return;
 		}
 
@@ -170,7 +170,7 @@ const RankingView = () => {
 
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się rozpocząć walki");
+				showError(error.message || " Failed to start combat.");
 				return;
 			}
 
@@ -179,7 +179,7 @@ const RankingView = () => {
 			setCombatResult(data);
 		} catch (err) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		} finally {
 			setStartingCombat(false);
 		}
@@ -212,7 +212,7 @@ const RankingView = () => {
 
 			if (!response.ok) {
 				const errorData = await response.json();
-				throw new Error(errorData.message || "Nie udało się pobrać rankingu");
+				throw new Error(errorData.message || " Failed to load ranking.");
 			}
 
 			const data: PageResponse<CharacterDto> = await response.json();
@@ -221,7 +221,7 @@ const RankingView = () => {
 			setTotalElements(data.totalElements);
 		} catch (err: any) {
 			console.error(err);
-			showError(err.message || "Błąd połączenia z serwerem");
+			showError(err.message || " No connection to server.");
 			setRanking([]);
 			setTotalPages(0);
 			setTotalElements(0);
@@ -312,19 +312,19 @@ const RankingView = () => {
 	return (
 		<div className="ranking-container">
 			{loading && (
-				<div className="ranking-loading-overlay">Aktualizacja rankingu...</div>
+				<div className="ranking-loading-overlay">Updating rankings...</div>
 			)}
 			<div className="ranking-header-section">
-				<h2 className="ranking-title">🏆 TABLICA SŁAWY 🏆</h2>
+				<h2 className="ranking-title">🏆 HALL OF FAME 🏆</h2>
 				<p className="ranking-subtitle">
-					Najwięksi wojownicy według poziomu Aury
+					Greatest warriors by XP level
 				</p>
 			</div>
 			<div className="ranking-search">
 				<span className="search-icon">🔍</span>
 				<input
 					type="text"
-					placeholder="Szukaj postaci..."
+					placeholder="Search character..."
 					value={search}
 					onChange={(e) => {
 						setSearch(e.target.value);
@@ -334,17 +334,17 @@ const RankingView = () => {
 
 			{ranking.length === 0 ? (
 				<div className="ranking-empty">
-					<p>Brak postaci w rankingu.</p>
+					<p>No characters in the ranking.</p>
 				</div>
 			) : (
 				<>
 					<div className="ranking-table">
 						<div className="ranking-table-header">
 							<div className="rank-col">#</div>
-							<div className="name-col">NAZWA</div>
-							<div className="class-col">KLASA</div>
-							<div className="gang-col">GANG</div> {/* nowa kolumna */}
-							<div className="aura-col">POZIOM AURY ✨</div>
+							<div className="name-col">NAME</div>
+							<div className="class-col">CLASS</div>
+							<div className="gang-col">GUILD</div> {/* nowa kolumna */}
+							<div className="aura-col">XP LEVEL ✨</div>
 						</div>
 
 						<div className="ranking-table-body">
@@ -363,8 +363,8 @@ const RankingView = () => {
 									<div key={`${character.name}-${globalRank}`}>
 										<div
 											className={`ranking-row
-            ${isTop3 ? "ranking-row--top" : ""}
-            ${isSearched ? "ranking-row--searched" : ""}`}
+												${isTop3 ? "ranking-row--top" : ""}
+												${isSearched ? "ranking-row--searched" : ""}`}
 											onClick={() => handleRowClick(character.name)}
 										>
 											<div className="rank-col">
@@ -448,12 +448,12 @@ const RankingView = () => {
 														}
 													>
 														{hasActiveDuty
-															? "AKTYWNA ZMIANA"
+															? "ACTIVE CITY GUARD"
 															: activeQuest
-																? "AKTYWNY QUEST"
+																? "ACTIVE QUEST"
 																: startingCombat
 																	? "Start..."
-																	: "⚔ ZAATAKUJ"}
+																	: "⚔ ATTACK"}
 													</button>
 												</div>
 											</div>

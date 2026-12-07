@@ -54,9 +54,9 @@ export function AlertProvider({children}: {children: ReactNode}) {
                     <div className={`game-alert ${alert.type}`}>
                         <h2>
                             {{
-                                error: "BŁĄD",
-                                info: "KOMUNIKAT",
-                                levelUp: "AWANS!"
+                                error: "ERROR",
+                                info: "INFO",
+                                levelUp: "LEVEL UP!"
                             }[alert.type]}
                         </h2>
 
@@ -79,7 +79,7 @@ export function useAlert() {
     const context = useContext(AlertContext);
 
     if (!context) {
-        throw new Error("useAlert musi byc uzyty wewnatrz AlertProvider!");
+        throw new Error("useAlert has to be used within AlertProvider!");
     }
 
     return context;

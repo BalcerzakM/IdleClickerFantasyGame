@@ -29,7 +29,7 @@ function ClubMain() {
 					// onClick={() => navigate("/barman")}
 				/>
 			</div>
-			<p className="clubMain-barmanTextBox">Barman</p>
+			<p className="clubMain-barmanTextBox">Quests</p>
 
 			<div
 				className="clubMain-szatniarz"
@@ -44,7 +44,7 @@ function ClubMain() {
 					className="hover-image"
 				/>
 			</div>
-			<p className="clubMain-szatniarzTextBox">Szatniarz</p>
+			<p className="clubMain-szatniarzTextBox">Armorer</p>
 
 			<div className="clubMain-outside">
 				<img
@@ -56,7 +56,7 @@ function ClubMain() {
 					onClick={() => navigate("/outside")}
 				/>
 			</div>
-			<p className="clubMain-outsideTextBox">Palarnia</p>
+			<p className="clubMain-outsideTextBox">City</p>
 
 			<div
 				className="clubMain-toilet"
@@ -71,7 +71,7 @@ function ClubMain() {
 					className="hover-image"
 				/>
 			</div>
-			<p className="clubMain-toiletTextBox">Toaleta</p>
+			<p className="clubMain-toiletTextBox">Wicked tavern</p>
 
             <div className="clubMain-drinks">
                 <img
@@ -87,7 +87,7 @@ function ClubMain() {
                     onClick={() => navigate("/drink-shop")}
                 />
             </div>
-            <p className="clubMain-drinksTextBox">Bar</p>
+            <p className="clubMain-drinksTextBox">Bartender</p>
 		</div>
 	);
 }

@@ -15,15 +15,15 @@ export type FullCharacterInfoDto = ItemsAndStatsDto & {
 };
 
 const UPGRADEABLE_STATS = [
-	{ key: "RIZZ", label: "✨ Rizz", field: "totalRizz" as const },
-	{ key: "STRENGTH", label: "💪 Siła", field: "totalStrength" as const },
-	{ key: "AGILITY", label: "🏃 Zwinność", field: "totalAgility" as const },
+	{ key: "RIZZ", label: "✨ Magic", field: "totalRizz" as const },
+	{ key: "STRENGTH", label: "💪 Strength", field: "totalStrength" as const },
+	{ key: "AGILITY", label: "🏃 Agility", field: "totalAgility" as const },
 	{
 		key: "ENDURANCE",
-		label: "🛡️ Wytrzymałość",
+		label: "🛡️ Endurance",
 		field: "totalEndurance" as const,
 	},
-	{ key: "LUCK", label: "🍀 Szczęście", field: "totalLuck" as const },
+	{ key: "LUCK", label: "🍀 Luck", field: "totalLuck" as const },
 ];
 
 function Player() {
@@ -49,13 +49,13 @@ function Player() {
             console.log("FULL INFO", res);
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się pobrać danych");
+				showError(error.message || " Failed to load the data.");
 				return;
 			}
 			setHero(await res.json());
 		} catch (err) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection.");
 		} finally {
 			setLoading(false);
 		}
@@ -75,48 +75,21 @@ function Player() {
 			);
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się zwiększyć statystyki");
+				showError(error.message || " Failed to increase stat.");
 				return;
 			}
 			await fetchPlayerDetails();
 			await refreshCharacter();
 		} catch (err) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection.");
 		}
 	};
-
-	/** Equip (drag & drop) */
-	// const handleEquip = async (backpackItemId: number) => {
-	// 	if (!hero) return;
-	// 	const item = hero.backpack.find((i) => i.id === backpackItemId);
-	// 	if (!item) return;
-    //
-	// 	const equippedId =
-	// 		hero.equipment.find((e) => e.slotType === item.slotType)?.id ?? null;
-    //
-	// 	try {
-	// 		const res = await fetch("http://localhost:8080/api/character/equip", {
-	// 			method: "POST",
-	// 			headers: { "Content-Type": "application/json" },
-	// 			body: JSON.stringify({ equipmentItemId: equippedId, backpackItemId }),
-	// 		});
-	// 		if (!res.ok) {
-	// 			const error = await res.json();
-	// 			showError(error.message || "Nie udało się założyć przedmiotu");
-	// 			return;
-	// 		}
-	// 		await fetchPlayerDetails();
-	// 	} catch (err) {
-	// 		console.error(err);
-	// 		showError("Brak połączenia z serwerem");
-	// 	}
-	// };
 
 	const handleCancelVehicle = async () => {
 		if (
 			!window.confirm(
-				"Czy na pewno chcesz zakończyć wynajem pojazdu? Kryształy nie zostaną zwrócone!",
+				"Are you sure you want to end the vehicle rental? Crystals will not be refunded!",
 			)
 		)
 			return;
@@ -127,14 +100,14 @@ function Player() {
 			});
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się anulować wynajmu");
+				showError(error.message || " Failed to cancel the rent.");
 				return;
 			}
 			// Odświeżamy dane postaci po udanym usunięciu
 			await fetchPlayerDetails();
 		} catch (err) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection");
 		}
 	};
 
@@ -162,7 +135,7 @@ function Player() {
     }, [hero, now, fetchPlayerDetails]);
 
 	if (loading && !hero) {
-		return <div className="player-loading">Ładowanie...</div>;
+		return <div className="player-loading">Loading...</div>;
 	}
 
 	const formatExpiryDate = (dateString: string | null) => {
@@ -234,13 +207,13 @@ function Player() {
 								<strong>{hero.vehicleTimeReductionPercent}%</strong>
 							</p>
 							<p className="active-vehicle-expiry">
-								Leased till: {formatExpiryDate(hero.vehicleExpiryTime)}
+								Rented until: {formatExpiryDate(hero.vehicleExpiryTime)}
 							</p>
 							<button
 								className="cancel-vehicle-btn"
 								onClick={handleCancelVehicle}
 							>
-								Terminate lease
+								End rental
 							</button>
 						</div>
 					) : (

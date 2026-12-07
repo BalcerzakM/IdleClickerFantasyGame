@@ -88,7 +88,7 @@ const GangList = () => {
 			if (!response.ok) {
 				const errorData = await response.json();
 				throw new Error(
-					errorData.message || "Nie udało się pobrać listy gangów",
+					errorData.message || "Failed to load guilds list",
 				);
 			}
 
@@ -97,7 +97,7 @@ const GangList = () => {
 			setTotalPages(data.totalPages);
 			setTotalElements(data.totalElements);
 		} catch (err: any) {
-			showError(err.message || "Błąd połączenia z serwerem");
+			showError(err.message || "No server connection.");
 			setGangs([]);
 			setTotalPages(0);
 			setTotalElements(0);
@@ -124,10 +124,10 @@ const GangList = () => {
 
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Nie udało się wysłać prośby");
+				throw new Error(error.message || "Failed to send the request");
 			}
 
-			showInfo("Wysłano prośbę o dołączenie!");
+			showInfo("Join request sent!");
 		} catch (err: any) {
 			showError(err.message);
 		} finally {
@@ -154,7 +154,7 @@ const GangList = () => {
 
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Nie udało się rozpocząć głosowania");
+				throw new Error(error.message || "Failed to start a vote");
 			}
 
 			const message = await res.text();
@@ -175,15 +175,15 @@ const GangList = () => {
 		const trimmedDesc = newGangDesc.trim();
 
 		if (!trimmedName) {
-			showError("Nazwa gangu nie może być pusta.");
+			showError("Guild name cannot be empty.");
 			return;
 		}
 		if (trimmedName.length < 3) {
-			showError("Nazwa gangu musi mieć co najmniej 3 znaki.");
+			showError("Guild name must be at least 3 characters long.");
 			return;
 		}
 		if (!trimmedDesc) {
-			showError("Opis gangu nie może być pusty.");
+			showError("Guild description cannot be empty.");
 			return;
 		}
 
@@ -206,11 +206,11 @@ const GangList = () => {
 
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || "Nie udało się utworzyć gangu");
+				throw new Error(error.message || " Failed to create a guild.");
 			}
 
 			const message = await res.text();
-			showInfo(message || "Gang został utworzony!");
+			showInfo(message || "Guild created!");
 
 			// Zamknij modal i wyczyść formularz
 			setShowCreateModal(false);
@@ -248,14 +248,14 @@ const GangList = () => {
 	return (
 		<div className="gang-container">
 			{loading && (
-				<div className="gang-loading-overlay">Ładowanie gangów...</div>
+				<div className="gang-loading-overlay">Loading the guilds...</div>
 			)}
 
 			{/* ----- NAGŁÓWEK ----- */}
 			<div className="gang-header-section">
-				<h2 className="gang-title">⚔️ BRACTWA I GANGI ⚔️</h2>
+				<h2 className="gang-title">⚔️ BROTHERHOODS & GUILDS ⚔️</h2>
 				<p className="gang-subtitle">
-					Dołącz do gangu i wspólnie rządźcie światem!
+					JOIN THE GUILD AND RULE THE WORLD TOGETHER!
 				</p>
 			</div>
 
@@ -271,15 +271,15 @@ const GangList = () => {
 						}
 					}}
 				>
-					{myGangName ? `🏠 MÓJ GANG: ${myGangName}` : "🏠 MÓJ GANG"}
+					{myGangName ? `🏠 MY GUILD: ${myGangName}` : "🏠 MY GUILD"}
 				</button>
 				{!myGangName && (
 					<>
 						<span className="gang-no-gang-hint">
-							Nie należysz jeszcze do żadnego gangu
+							You are not in any guild yet.
 						</span>
 						<button className="gang-my-gang-btn" onClick={openCreateModal}>
-							✨ STWÓRZ WŁASNY GANG
+							✨ CREATE YOUR OWN GUILD
 						</button>
 					</>
 				)}
@@ -288,19 +288,19 @@ const GangList = () => {
 			{/* ----- TABELA GANGÓW ----- */}
 			{gangs.length === 0 && !loading ? (
 				<div className="gang-empty">
-					<p>Brak gangów do wyświetlenia.</p>
+					<p>No guilds to display.</p>
 				</div>
 			) : (
 				<>
 					<div className="gang-table">
 						<div className="gang-table-header">
 							<div className="gang-rank-col">#</div>
-							<div className="gang-emblem-col">EMBLEMAT</div>
-							<div className="gang-name-col">NAZWA</div>
-							<div className="gang-desc-col">OPIS</div>
-							<div className="gang-leader-col">LIDER</div>
-							<div className="gang-count-col">CZŁONKOWIE</div>
-							<div className="gang-action-col">AKCJA</div>
+							<div className="gang-emblem-col">EMBLEM</div>
+							<div className="gang-name-col">NAME</div>
+							<div className="gang-desc-col">DESCRIPTION</div>
+							<div className="gang-leader-col">LEADER</div>
+							<div className="gang-count-col">MEMBERS</div>
+							<div className="gang-action-col">ACTION</div>
 						</div>
 
 						<div className="gang-table-body">
@@ -350,7 +350,7 @@ const GangList = () => {
 														)
 													}
 												>
-													ZARZĄDZAJ
+													MANAGE
 												</button>
 											) : myGangName ? (
 												<button
@@ -358,7 +358,7 @@ const GangList = () => {
 													onClick={() => handleAttackGang(gang.gangName)}
 													disabled={joiningGang === gang.gangName}
 												>
-													{joiningGang === gang.gangName ? "..." : "ZAATAKUJ"}
+													{joiningGang === gang.gangName ? "..." : "ATTACK"}
 												</button>
 											) : (
 												<button
@@ -367,8 +367,8 @@ const GangList = () => {
 													disabled={joiningGang === gang.gangName}
 												>
 													{joiningGang === gang.gangName
-														? "Wysyłanie..."
-														: "DOŁĄCZ"}
+														? "Sending..."
+														: "JOIN"}
 												</button>
 											)}
 										</div>
@@ -381,8 +381,8 @@ const GangList = () => {
 					{/* ----- PAGINACJA ----- */}
 					<div className="gang-pagination">
 						<div className="gang-pagination-info">
-							Pokazuje {gangs.length} z {totalElements} gangów &nbsp; (strona{" "}
-							{page + 1} z {totalPages})
+							Showing {gangs.length} of {totalElements} guilds &nbsp; (page{" "}
+							{page + 1} of {totalPages})
 						</div>
 						<div className="gang-pagination-controls">
 							<button
@@ -390,14 +390,14 @@ const GangList = () => {
 								onClick={goToPreviousPage}
 								disabled={page === 0}
 							>
-								◀ Poprzednia
+								◀ Previous
 							</button>
 							<button
 								className="gang-pagination-btn"
 								onClick={goToNextPage}
 								disabled={page + 1 >= totalPages}
 							>
-								Następna ▶
+								Next ▶
 							</button>
 						</div>
 					</div>
@@ -413,7 +413,7 @@ const GangList = () => {
 					<div className="gang-modal" onClick={(e) => e.stopPropagation()}>
 						{/* Nagłówek modala */}
 						<div className="gang-modal-header">
-							<h3>✨ Stwórz własny gang</h3>
+							<h3>✨ Create your own guild</h3>
 							<button
 								className="gang-modal-close"
 								onClick={() => setShowCreateModal(false)}
@@ -427,12 +427,12 @@ const GangList = () => {
 							<div className="gang-modal-body">
 								{/* Nazwa gangu */}
 								<div className="gang-modal-field">
-									<label htmlFor="gang-name-input">Nazwa gangu</label>
+									<label htmlFor="gang-name-input">Guild name</label>
 									<input
 										id="gang-name-input"
 										type="text"
 										className="gang-modal-input"
-										placeholder="Wpisz nazwę gangu..."
+										placeholder="Enter guild name..."
 										value={newGangName}
 										onChange={(e) => setNewGangName(e.target.value)}
 										maxLength={30}
@@ -445,11 +445,11 @@ const GangList = () => {
 
 								{/* Opis gangu */}
 								<div className="gang-modal-field">
-									<label htmlFor="gang-desc-input">Opis gangu</label>
+									<label htmlFor="gang-desc-input">Guild description</label>
 									<textarea
 										id="gang-desc-input"
 										className="gang-modal-textarea"
-										placeholder="Opisz swój gang..."
+										placeholder="Describe your guild..."
 										value={newGangDesc}
 										onChange={(e) => setNewGangDesc(e.target.value)}
 										maxLength={200}
@@ -462,7 +462,7 @@ const GangList = () => {
 
 								{/* Wybór emblematu */}
 								<div className="gang-modal-field">
-									<label>Wybierz emblemat</label>
+									<label>Choose emblem</label>
 									<div className="gang-modal-emblems">
 										{EMBLEM_LIST.map((emblem) => (
 											<div
@@ -496,7 +496,7 @@ const GangList = () => {
 									onClick={() => setShowCreateModal(false)}
 									disabled={creating}
 								>
-									Anuluj
+									Cancel
 								</button>
 								<button
 									type="submit"
@@ -504,10 +504,10 @@ const GangList = () => {
 									disabled={creating}
 								>
 									{creating ? (
-										"Tworzenie..."
+										"Creating..."
 									) : (
 										<>
-											Utwórz gang (koszt:{" "}
+											Create guild (price:{" "}
 											<span className="gang-cost-create">
 												3
 												<img

@@ -150,7 +150,7 @@ function Arena({ combatData, onClose }: ArenaProps) {
 					<h3>Ty</h3>
 					<img
 						src={`/avatars/${character?.avatarPicture}`}
-						alt="Gracz"
+						alt="Player"
 						className="arena-avatar"
 					/>
 					<div className="hp-bar">
@@ -180,7 +180,7 @@ function Arena({ combatData, onClose }: ArenaProps) {
 					<motion.img
 						key={currentStep}
 						src={activeProjectile}
-						alt={projectileForThisStep === "fist" ? "Pięść" : "Buziak"}
+						alt={projectileForThisStep === "fist" ? "Fist" : "Magic"}
 						className="flying-fist"
 						variants={activeVariants}
 						initial="idle"
@@ -193,7 +193,7 @@ function Arena({ combatData, onClose }: ArenaProps) {
 					<h3>{combatData.enemyName}</h3>
 					<img
 						src={`/${combatData.enemyImageFolder}/${combatData.enemyImagePath}`}
-						alt="Wróg"
+						alt="Enemy"
 						className="arena-avatar"
 					/>
 					<div className="hp-bar">
@@ -212,21 +212,21 @@ function Arena({ combatData, onClose }: ArenaProps) {
 				<div className="arena-results">
 					{combatData.playerWon ? (
 						<>
-							<h2 className="victory-text">ZWYCIĘSTWO!</h2>
+							<h2 className="victory-text">VICTORY!</h2>
 							<div className="rewards-box">
 								<p>
-									Złoto: <span>+{combatData.moneyReward}</span>
+									Money: <span>+{combatData.moneyReward}</span>
 								</p>
 								<p>
 									Aura: <span>+{combatData.auraReward}</span>
 								</p>
 								{combatData.itemReward && (
 									<div className="reward-item">
-										<p>Zdobywasz łup!</p>
+										<p>Loot acquired!</p>
 										<div className="reward-item-icon">
 											<img
 												src={`/items/${combatData.itemReward.imagePath}`}
-												alt="Łup"
+												alt="Loot"
 												className="item-icon"
 											/>
 											<span className="tooltip">
@@ -238,10 +238,10 @@ function Arena({ combatData, onClose }: ArenaProps) {
 							</div>
 						</>
 					) : (
-						<h2 className="defeat-text">PORAŻKA!</h2>
+						<h2 className="defeat-text">DEFEAT!</h2>
 					)}
 					<button className="quest-btn" onClick={onClose}>
-						Wróć do Baru
+						Back to Tavern
 					</button>
 				</div>
 			)}

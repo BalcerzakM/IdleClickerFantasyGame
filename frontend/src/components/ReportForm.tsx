@@ -39,7 +39,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 				throw new Error(errorText || "Failed to submit report");
 			}
 
-			showInfo("Zgłoszenie zostało wysłane!");
+			showInfo("Report sent!");
 			setTitle("");
 			setDescription("");
 			onClose();
@@ -54,7 +54,7 @@ const ReportForm = ({ onClose }: ReportFormProps) => {
 	return (
 		<div className="report-form-container">
 			<div className="report-form-header">
-				<h2 className="report-form-title">📜 REPORT A BUG</h2>
+				<h2 className="report-form-title">📜 REPORT ISSUE</h2>
 				<button className="close-button" onClick={onClose} aria-label="Close">
 					✖
 				</button>

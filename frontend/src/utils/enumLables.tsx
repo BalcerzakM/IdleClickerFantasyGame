@@ -10,13 +10,13 @@ export const slotTypeLabels: Record<string, string> = {
 
 export const itemTypeLabels: Record<string, string> = {
     EQUIPMENT: "Equipment",
-    ITEM_TOKEN: "Numerek",
+    ITEM_TOKEN: "Chest",
     DRINK: "Drink"
 }
 
 export const questTypeLabels: Record<string, string> = {
-    RIZZ_FIGHT: "Walka na Rizz",
-    STRENGTH_FIGHT: "Walka na Siłę"
+    RIZZ_FIGHT: "Magic fight",
+    STRENGTH_FIGHT: "Strength fight"
 }
 
 export const questTierLabels: Record<string, string> = {

@@ -49,7 +49,7 @@ function Security() {
 			}
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Błąd sprawdzania aktywnego zlecenia");
+				showError(error.message || " Failed to check active quest.");
 				setActiveQuest(null);
 				return;
 			}
@@ -72,7 +72,7 @@ function Security() {
 			}
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Błąd pobierania zmiany");
+				showError(error.message || " Faild to load active duty.");
 				return;
 			}
 			const data: BouncerDutyDto = await res.json();
@@ -81,7 +81,7 @@ function Security() {
 			const endMs = new Date(data.dutyEndTime).getTime();
 			setTotalDuration(endMs - startMs);
 		} catch {
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		} finally {
 			setLoading(false);
 		}
@@ -120,7 +120,7 @@ function Security() {
 			setTotalDuration(endMs - startMs);
 			setEarlyFinish(false);
 		} catch {
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		} finally {
 			setLoading(false);
 		}
@@ -177,7 +177,7 @@ function Security() {
 				method: "PATCH",
 			});
 			if (!res.ok) {
-				showError("Nie udało się zakończyć zmiany");
+				showError("Failed to complete the duty.");
 				return;
 			}
 			setIsDutyFinished(true);
@@ -188,7 +188,7 @@ function Security() {
 				clearInterval(timerRef.current);
 			}
 		} catch {
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		}
 	};
 
@@ -215,14 +215,14 @@ function Security() {
 			});
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Błąd odbierania nagrody");
+				showError(error.message || " Failed to claim reward.");
 				completingRef.current = false;
 				return;
 			}
 			const data = await res.json();
 			setLastReward(data.reward);
 		} catch {
-			showError("Brak połączenia z serwerem");
+			showError("No connection to server.");
 		} finally {
 			await refreshCharacter();
 			setActiveDuty(null);

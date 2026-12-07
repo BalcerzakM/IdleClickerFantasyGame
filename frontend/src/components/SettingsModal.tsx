@@ -49,7 +49,7 @@ const SettingsModal = ({
 					{/* Suwak głośności muzyki */}
 					<div className="volume-control-wrapper">
 						<div className="volume-label">
-							Music Volume: <span>{musicPercent}%</span>
+							Music Volume <span>{musicPercent}%</span>
 						</div>
 						<input
 							type="range"
@@ -69,7 +69,7 @@ const SettingsModal = ({
 					{/* Suwak głośności efektów */}
 					<div className="volume-control-wrapper">
 						<div className="volume-label">
-							Effects Volume: <span>{effectsPercent}%</span>
+							Effect Volume <span>{effectsPercent}%</span>
 						</div>
 						<input
 							type="range"
@@ -90,7 +90,7 @@ const SettingsModal = ({
 						className="report-btn"
 						onClick={() => setShowReportModal(true)}
 					>
-						⚠️ Report a Bug
+						⚠️ Report Issue
 					</button>
 
 					<button className="modal-close-btn" onClick={onClose}>

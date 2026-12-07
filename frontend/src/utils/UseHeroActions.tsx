@@ -16,7 +16,7 @@ export function useHeroActions() {
 
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || "Nie udało się wczytać danych postaci");
+                showError(error.message || " Failed to load character data.");
                 return;
             }
 
@@ -24,7 +24,7 @@ export function useHeroActions() {
             setHero(heroData);
         } catch (err: any) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No connection to server.");
         }
     }, [showError]);
 
@@ -50,14 +50,14 @@ export function useHeroActions() {
 
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || "Nie udało się założyć przedmiotu");
+                showError(error.message || " Failed to equip item.");
                 return;
             }
 
             await fetchCharacterData();
         } catch (err: any) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No connection to server.");
         }
     };
 
@@ -81,7 +81,7 @@ export function useHeroActions() {
             await refreshCharacter();
         } catch (err: any) {
             console.error(err);
-            showError("Brak połączenia z serwerem");
+            showError("No connection to server.");
         }
     }
 

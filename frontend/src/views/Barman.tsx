@@ -47,7 +47,7 @@ function Barman() {
 
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się pobrać questów");
+				showError(error.message || " Failed to load quests.");
 				return;
 			}
 
@@ -55,7 +55,7 @@ function Barman() {
 			setQuests(data);
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection");
 		} finally {
 			setLoading(false);
 		}
@@ -77,7 +77,7 @@ function Barman() {
 					return;
 				}
 
-				showError(error.message || "Nie udało się sprawdzić aktywnego questa");
+				showError(error.message || " Failed to check active quest.");
 				return;
 			}
 
@@ -85,7 +85,7 @@ function Barman() {
 			setActiveQuest(data);
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection");
 		} finally {
 			setLoading(false);
 		}
@@ -117,7 +117,7 @@ function Barman() {
 
 	const handleSelectQuest = async (questId: number) => {
 		if (hasActiveDuty) {
-			showError("Nie możesz wykonywać questa podczas aktywnej warty.");
+			showError("You cannot start a quest while active duty.");
 			return;
 		}
 
@@ -130,7 +130,7 @@ function Barman() {
 
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Nie udało się wybrać questa");
+				showError(error.message || " Failed to select quest.");
 				return;
 			}
 
@@ -140,7 +140,7 @@ function Barman() {
 			setActiveQuest(data);
 		} catch (err) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection");
 		}
 	};
 
@@ -154,7 +154,7 @@ function Barman() {
 
 			if (!res.ok) {
 				const error = await res.json();
-				showError(error.message || "Błąd podczas rozpoczynania walki!");
+				showError(error.message || " Failed to start combat.");
 				return;
 			}
 
@@ -164,7 +164,7 @@ function Barman() {
 			setIsQuestFinished(false);
 		} catch (err: any) {
 			console.error(err);
-			showError("Brak połączenia z serwerem");
+			showError("No server connection");
 		} finally {
 			setLoading(false);
 		}
@@ -257,18 +257,18 @@ function Barman() {
 						{isQuestFinished ? (
 							<div className="quest-end-btn">
 								<p className="quest-timer-hint">
-									Zlecenie ukończone! Przeciwnik czeka.
+									Quest completed! The opponent waits.
 								</p>
 								<button className="quest-btn" onClick={handleStartCombat}>
-									ROZPOCZNIJ WALKĘ
+									START COMBAT
 								</button>
 							</div>
 						) : (
 							<>
-								<p className="quest-timer-label">Czas pozostały</p>
+								<p className="quest-timer-label">Remaining time</p>
 								<p className="quest-timer">{timeLeft}</p>
 								<p className="quest-timer-hint">
-									Zlecenie zakończy się automatycznie – sprawdź później nagrody!
+									Quest will complete automatically – check back later for rewards!
 								</p>
 							</>
 						)}
@@ -287,10 +287,10 @@ function Barman() {
 	// EKRAN WYBORU QUESTA
 	return (
 		<div className="quest-container">
-			<p className="quest-subtitle">Select one contract</p>
+			<p className="quest-subtitle">Select one quest</p>
 
 			{quests.length === 0 ? (
-				<p className="quest-empty">No contracts available. Check back later.</p>
+				<p className="quest-empty">No quests available. Check back later.</p>
 			) : (
 				<div className="quest-grid">
 					{quests.map((quest) => (
@@ -306,7 +306,7 @@ function Barman() {
 							<p className="quest-description">{quest.questDescription}</p>
 							{/* //trzeba dodać limit znaków dla opsiu questa,aby nie wychodził poza kartę questa we frontendzie */}
 							<div className="quest-opponent">
-								<span>Enemy:</span>
+								<span>Opponent:</span>
 								<span className="opponent-name">{quest.opponentName}</span>
 							</div>
 							<div className="quest-rewards">

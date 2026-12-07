@@ -101,7 +101,7 @@ function NavBar() {
 						</div>
 						<p className="navBar-character-aura-points">
 							Next level: {character?.aura ?? 0}/
-							{character?.nextLevelAuraRequirement ?? 0} pkt aury
+							{character?.nextLevelAuraRequirement ?? 0} aura points
 						</p>
 					</div>
 				</div>

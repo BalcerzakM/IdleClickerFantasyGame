@@ -29,7 +29,7 @@ export function useHelp() {
 	const context = useContext(HelpContext);
 
 	if (!context) {
-		throw new Error("useHelp musi być użyty wewnątrz HelpProvider");
+		throw new Error("useHelp has to be used within HelpProvider");
 	}
 
 	return context;

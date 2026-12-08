@@ -28,10 +28,10 @@ function Toilet() {
                     width={725}
                     height={204}
                     className="hover-image"
-                    onClick={() => navigate("/")}
+                    onClick={() => navigate("/city")}
                 />
             </div>
-            <p className="toilet-leaveToiletTextBox">Tavern</p>
+            <p className="toilet-leaveToiletTextBox">City</p>
 
             <div className="toilet-boss">
                 <img

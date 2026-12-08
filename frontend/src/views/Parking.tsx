@@ -23,7 +23,7 @@ function Parking() {
                     src={leaveParkingHover}
                     alt="parking-leave-hover"
                     className="hover-image"
-                    onClick={() => navigate("/outside")}
+                    onClick={() => navigate("/city")}
                 />
             </div>
 			<p className="parking-leaveParkingTextBox">City</p>

@@ -125,7 +125,7 @@ function NavBar() {
 				<button
 					type="button"
 					onMouseEnter={playHover}
-					onClick={() => navigateWithClick(navigate, "/outside")}
+					onClick={() => navigateWithClick(navigate, "/city")}
 				>
 					City
 				</button>
@@ -146,23 +146,23 @@ function NavBar() {
 				<button
 					type="button"
 					onMouseEnter={playHover}
-					onClick={() => navigateWithClick(navigate, "/security")}
+					onClick={() => navigateWithClick(navigate, "/city-guard")}
 				>
 					City Guard
 				</button>
 				<button
 					type="button"
 					onMouseEnter={playHover}
-					onClick={() => navigateWithClick(navigate, "/toilet")}
+					onClick={() => navigateWithClick(navigate, "/wicked-tavern")}
 				>
 					Wicked Tavern
 				</button>
 				<button
 					type="button"
 					onMouseEnter={playHover}
-					onClick={() => navigateWithClick(navigate, "/gang-list")}
+					onClick={() => navigateWithClick(navigate, "/clans")}
 				>
-					Guilds
+					Clans
 				</button>
 			</nav>
 

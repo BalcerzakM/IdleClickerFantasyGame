@@ -44,7 +44,7 @@ function Outside() {
 					width={434}
 					height={308}
 					className="hover-image"
-					onClick={() => navigate("/wicked")}
+					onClick={() => navigate("/wicked-tavern")}
 				/>
 			</div>
 			<p className="outsideMain-wickedTavernTextBox">Wicked Tavern</p>

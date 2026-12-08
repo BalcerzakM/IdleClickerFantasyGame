@@ -40,7 +40,7 @@
 }
 
 .player-panel {
-	background: url(/mission_backgrounds/default2.png) center/cover no-repeat;
+	background: url(../assets/scenes/player_bg.png) left/cover no-repeat;
 	border: 2px solid var(--border-color);
 	border-radius: 12px;
 	padding: 16px;

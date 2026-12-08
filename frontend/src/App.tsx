@@ -64,13 +64,13 @@ function AppContent() {
 							<Route path="/armory" element={<Shop />} />
 							<Route path="/barman" element={<Barman />} />
 							<Route path="/player" element={<Player />} />
-							<Route path="/outside" element={<Outside />} />
+							<Route path="/city" element={<Outside />} />
 							<Route path="/boxer" element={<Boxer />} />
 							<Route path="/stable" element={<Stable />} />
 							<Route path="/city-guard" element={<CityGuard />} />
-							<Route path="/wicked" element={<Wicked />} />
+							<Route path="/wicked-tavern" element={<Wicked />} />
 							<Route path="/premium" element={<Premium />} />
-							<Route path="/car-dealer" element={<CarDealer />} />
+							<Route path="/stable" element={<CarDealer />} />
 							<Route path="/ranking" element={<RankingView />} />
 							<Route path="/boss" element={<Boss />} />
 							<Route path="/drink-shop" element={<DrinkShop />} />

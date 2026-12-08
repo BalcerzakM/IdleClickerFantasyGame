@@ -53,7 +53,7 @@ function ClubMain() {
 					width={725}
 					height={204}
 					className="hover-image"
-					onClick={() => navigate("/outside")}
+					onClick={() => navigate("/city")}
 				/>
 			</div>
 			<p className="clubMain-outsideTextBox">City</p>

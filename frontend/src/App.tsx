@@ -62,7 +62,7 @@ function AppContent() {
 						<Routes>
 							<Route index element={<ClubMain />} />
 							<Route path="/armory" element={<Shop />} />
-							<Route path="/barman" element={<Barman />} />
+							<Route path="/quests" element={<Barman />} />
 							<Route path="/player" element={<Player />} />
 							<Route path="/city" element={<Outside />} />
 							<Route path="/boxer" element={<Boxer />} />
@@ -73,7 +73,7 @@ function AppContent() {
 							<Route path="/stable" element={<CarDealer />} />
 							<Route path="/ranking" element={<RankingView />} />
 							<Route path="/boss" element={<Boss />} />
-							<Route path="/drink-shop" element={<DrinkShop />} />
+							<Route path="/tavernkeeper" element={<DrinkShop />} />
 							<Route path="/clans" element={<Clans />} />
 							<Route path="/my-gang" element={<MyGang />} />
 						</Routes>

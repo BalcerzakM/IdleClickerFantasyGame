@@ -1,12 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import barmanHover from "../assets/scenes/hover/barman_hover.png";
-import szatniarzHover from "../assets/scenes/hover/szatniarz_hover.png";
+import barmanHover from "../assets/scenes/hover/quests_hover.png";
 import outsideHover from "../assets/scenes/hover/outside_hover.png";
-import toiletHover from "../assets/scenes/hover/toilet_hover.png";
 import useAudio from "../audio/useAudio";
 import { createAudioHandlers } from "../utils/AudioHelpers";
-import drinksHover from "../assets/scenes/hover/drinks_hover.png";
-import drinks from "../assets/scenes/other/drinks.png";
+import drinksHover from "../assets/scenes/hover/Tavernkeeper_hover.png";
+
 
 function ClubMain() {
 	const navigate = useNavigate();
@@ -16,35 +14,22 @@ function ClubMain() {
 	return (
 		<div className="clubMain">
 			<div
-				className="clubMain-barman"
+				className="clubMain-quests"
 				onMouseEnter={playHover}
-				onClick={() => navigateWithClick(navigate, "/barman")}
+				onClick={() => navigateWithClick(navigate, "/quests")}
 			>
 				<img
 					src={barmanHover}
-					alt="barman_hover"
-					width={141}
-					height={152}
+					alt="quests_hover"
+					width={325}
+					height={346}
 					className="hover-image"
-					// onClick={() => navigate("/barman")}
+					
 				/>
 			</div>
-			<p className="clubMain-barmanTextBox">Quests</p>
+			<p className="clubMain-questsTextBox">Quests</p>
 
-			<div
-				className="clubMain-szatniarz"
-				onMouseEnter={playHover}
-				onClick={() => navigateWithClick(navigate, "/shop")}
-			>
-				<img
-					src={szatniarzHover}
-					alt="szatniarz_hover"
-					width={149}
-					height={269}
-					className="hover-image"
-				/>
-			</div>
-			<p className="clubMain-szatniarzTextBox">Armorer</p>
+			
 
 			<div className="clubMain-outside">
 				<img
@@ -58,33 +43,15 @@ function ClubMain() {
 			</div>
 			<p className="clubMain-outsideTextBox">City</p>
 
-			<div
-				className="clubMain-toilet"
-				onMouseEnter={playHover}
-				onClick={() => navigateWithClick(navigate, "/toilet")}
-			>
-				<img
-					src={toiletHover}
-					alt="toilet_hover"
-					width={108}
-					height={217}
-					className="hover-image"
-				/>
-			</div>
-			<p className="clubMain-toiletTextBox">Wicked tavern</p>
 
             <div className="clubMain-drinks">
                 <img
-                    src={drinks}
-                    alt="drinks"
-                    className="drinks-idle"
-                    onClick={() => navigate("/drink-shop")}
-                />
-                <img
                     src={drinksHover}
                     alt="drinks_hover"
+					width={250}
+					height={191}
                     className="drinks-hover-image"
-                    onClick={() => navigate("/drink-shop")}
+                    onClick={() => navigate("/tavernkeeper")}
                 />
             </div>
             <p className="clubMain-drinksTextBox">Bartender</p>

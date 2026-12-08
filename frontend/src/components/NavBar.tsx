@@ -132,7 +132,7 @@ function NavBar() {
 				<button
 					type="button"
 					onMouseEnter={playHover}
-					onClick={() => navigateWithClick(navigate, "/drink-shop")}
+					onClick={() => navigateWithClick(navigate, "/tavernkeeper")}
 				>
 					Bar
 				</button>

@@ -1,8 +1,8 @@
 export const slotTypeLabels: Record<string, string> = {
     HEAD: "Head",
     NECK: "Neck",
-    UPPER_BODY: "Upper body",
-    LOWER_BODY: "Lower body",
+    UPPER_BODY: "Armor",
+    LOWER_BODY: "Shield",
     FEET: "Feet",
     WRIST: "Hands",
     EMBLEM: "Weapon"//jakos to nazwac trzeba sensownie

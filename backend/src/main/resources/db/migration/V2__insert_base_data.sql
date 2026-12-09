@@ -44,18 +44,12 @@ VALUES ('Iron Visor of the Watch', 'EQUIPMENT', 'HEAD', 0, 0, 7, 10, 5, 40, 'ite
        ('Crimson Cleaver', 'EQUIPMENT', 'EMBLEM', 2, 15, 0, 0, 5, 50, 'item-axe.png', 'Bears the mark of a northern warlord.'),
        ('Apprentice''s Maul', 'EQUIPMENT', 'EMBLEM', 6, 12, 1, 1, 5, 40, 'item-hammer.png', 'Confiscated from a careless novice.'),
         -- ######################### NUMERKI DO SZATNI #########################
-       ('Numerek do szatni 03', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-03.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 12', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-12.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 13', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-13.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 21', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-21.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 34', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-34.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 55', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-55.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 58', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-58.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 67', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 7, 0, 'item-token-67.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 77', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-77.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 89', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-89.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 99', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-token-99.png', 'Wymień go u szatniarza.'),
-       ('Numerek do szatni 420', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 7, 0, 'item-token-420.png', 'Wymień go u szatniarza.')
+       ('Mystery chest 1', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-chest-1.png', 'Armorer will help you open it.'),
+       ('Mystery chest 2', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-chest-1.png', 'Armorer will help you open it.'),
+       ('Mystery chest 3', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-chest-1.png', 'Armorer will help you open it.'),
+       ('Mystery chest 4', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-chest-1.png', 'Armorer will help you open it.'),
+       ('Mystery chest 5', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-chest-1.png', 'Armorer will help you open it.'),
+       ('Mystery chest 6', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 10, 0, 'item-chest-2.png', 'Armorer will help you open it.')
 ;
 
 -- ######################### DRINKI #########################
@@ -75,24 +69,24 @@ INSERT INTO base_item_entity (name,
                               is_premium,
                               description
 )
-    -- ######################### 1 STRONA #########################
-VALUES  ('Gajerbomba',          'DRINK', 'NONE', 0, 0, 30, 0, 0, 120, 1200, 'STAT_BONUS', 0, 'item-drink-gajerbomb.png', FALSE, 'Gajermaister z colą i kostkami lodu.'),
-        ('Bóbr',                    'DRINK', 'NONE', 0, 30, 0, 0, 0, 170,1500,  'STAT_BONUS', 0, 'item-drink-bubr.png',FALSE, 'Jasne piwo 6% dla prawdziwych koneserów.'),
-        ('Aramena',                 'DRINK', 'NONE', 0, 0, 0, 35, 0, 160,1800,  'STAT_BONUS', 0, 'item-drink-aramena.png',FALSE, 'Wiśniowy trunek 12% dla zawodowców.'),
-        ('Shot czystej',            'DRINK', 'NONE', 35, 0, 0, 0, 0, 140,900,   'STAT_BONUS', 0, 'item-drink-vodka.png', FALSE,'50 ml czystej wódki 40%.'),
-        ('Kamikadze',               'DRINK', 'NONE', 0, 0, 70, 0, 0, 200,600,   'STAT_BONUS', 0, 'item-drink-kamikaze.png',FALSE, 'Orzeźwiający drink w 50 ml kieliszku.'),
-        ('Spirytus',                'DRINK', 'NONE', 0, 0, 0, 0, 40, 150,1500,  'STAT_BONUS', 0, 'item-drink-spirit.png',FALSE, '95% alkoholu tylko dla profesjonalistów.'),
-        ('Despacito',               'DRINK', 'NONE', 20, 0, 0, 0, 0, 130,1200,  'STAT_BONUS', 0, 'item-drink-despacito.png',FALSE, 'Lekki soczek 3% o smaku tequili dla amatorów.'),
-        ('Śrubowe Mocne',           'DRINK', 'NONE', 0, 20, 0, 0, 0, 100,2400,  'STAT_BONUS', 0, 'item-drink-club-beer.png',FALSE, 'Klubowy specjał, jasne mocne piwo 7%.'),
-    -- ######################### 2 STRONA #########################
-        ('Modżajto',                'DRINK', 'NONE', 0, 0, 65, 0, 0, 220,1080,  'STAT_BONUS', 0, 'item-drink-mojihto.png',FALSE, 'Orzeźwiający klasyk z limonką i miętą'),
-        ('Cola pinada',             'DRINK', 'NONE', 0, 0, 0, 0, 55, 250,1260,  'STAT_BONUS', 0, 'item-drink-cola-pinada.png',FALSE, 'Egzotyczny drink o kokosowo-ananasowym smaku.'),
-        ('Walk on the beach',       'DRINK', 'NONE', 0, 0, 0, 0, 0, 280,1500,  'RIZZ_MULTIPLIER', 50, 'item-drink-walk-beach.png',FALSE, ''),
-        ('Krwawy Marian',           'DRINK', 'NONE', 0, 0, 0, 0, 0, 240,1500,  'STRENGTH_MULTIPLIER', 75, 'item-drink-bloody-marian.png',FALSE, ''),
-        ('Short Island Hot Coffee', 'DRINK', 'NONE', 0, 0, 0, 45, 0, 230,1500,  'STAT_BONUS', 0, 'item-drink-short-island.png',FALSE, ''),
-        ('Vino tinto',              'DRINK', 'NONE', 0, 0, 0, 0, 0, 200,1200,  'LUCK_MULTIPLIER', 100, 'item-drink-vino-tinto.png',FALSE, 'Specjał z hiszpanskiej półki.'),
-        ('Czech Zero',              'DRINK', 'NONE', 0, 0, 0, 0, 0, 25,2700,    'MONEY_MULTIPLIER', 100, 'item-drink-czech-zero.png', TRUE,'Rześki jasny lager bez alkoholu.'),
-        ('Woda niegazowana',        'DRINK', 'NONE', 0, 0, 0, 0, 0, 25,2700,    'AURA_MULTIPLIER', 100, 'item-drink-water.png', TRUE, 'Zwykła woda w plastikowej butelce. Kaucyjnej.')
+-- ######################### 1 STRONA #########################
+VALUES  ('Draught of Swiftness',       'DRINK', 'NONE', 0, 0, 30, 0, 0, 120, 1200, 'STAT_BONUS', 0, 'item-drink-1.png', FALSE, 'Chilled dark herbal infusion that sharpens your reflexes.'),
+        ('Ironbark Brew',              'DRINK', 'NONE', 0, 30, 0, 0, 0, 170, 1500, 'STAT_BONUS', 0, 'item-drink-2.png', FALSE, 'A hearty golden ale brewed for seasoned frontline defenders.'),
+        ('Crimson Elixir of Insight',  'DRINK', 'NONE', 0, 0, 0, 35, 0, 160, 1800, 'STAT_BONUS', 0, 'item-drink-3.png', FALSE, 'Potent blood-cherry tonic favored by order scholars.'),
+        ('Vial of Pure Might',         'DRINK', 'NONE', 35, 0, 0, 0, 0, 140, 900,  'STAT_BONUS', 0, 'item-drink-4.png', FALSE, 'Clear, fiery distillate that surges raw power through your veins.'),
+        ('Quicksilver Shot',           'DRINK', 'NONE', 0, 0, 70, 0, 0, 200, 600,  'STAT_BONUS', 0, 'item-drink-5.png', FALSE, 'A small, volatile draught granting blinding speed.'),
+        ('Alchemist''s Spirit',        'DRINK', 'NONE', 0, 0, 0, 0, 40, 150, 1500, 'STAT_BONUS', 0, 'item-drink-6.png', FALSE, 'Ninety-five proof arcane essence—only for true veterans.'),
+        ('Nectar of Mild Vigor',       'DRINK', 'NONE', 20, 0, 0, 0, 0, 130, 1200, 'STAT_BONUS', 0, 'item-drink-7.png', FALSE, 'A light, citrus-infused tonic for aspiring squires.'),
+        ('Paladin''s Stout',           'DRINK', 'NONE', 0, 20, 0, 0, 0, 100, 2400, 'STAT_BONUS', 0, 'item-drink-8.png', FALSE, 'A heavy tavern specialty that bolsters stamina.'),
+        -- ######################### 2 STRONA #########################
+        ('Emerald Wind Tonic',         'DRINK', 'NONE', 0, 0, 65, 0, 0, 220, 1080, 'STAT_BONUS', 0, 'item-drink-9.png', FALSE, 'Refreshing infusion of crushed mint and wild lime.'),
+        ('Sunfire Nectar',             'DRINK', 'NONE', 0, 0, 0, 0, 55, 250, 1260, 'STAT_BONUS', 0, 'item-drink-10.png', FALSE, 'Exotic golden elixir with a sweet, radiant aroma.'),
+        ('Elixir of Sovereign Grace',  'DRINK', 'NONE', 0, 0, 0, 0, 0, 280, 1500, 'RIZZ_MULTIPLIER', 50, 'item-drink-11.png', FALSE, ''),
+        ('Bloodfury Concoction',       'DRINK', 'NONE', 0, 0, 0, 0, 0, 240, 1500, 'STRENGTH_MULTIPLIER', 75, 'item-drink-12.png', FALSE, ''),
+        ('Arcane Roast Infusion',      'DRINK', 'NONE', 0, 0, 0, 45, 0, 230, 1500, 'STAT_BONUS', 0, 'item-drink-13.png', FALSE, ''),
+        ('Blessed Vintage of Fortune', 'DRINK', 'NONE', 0, 0, 0, 0, 0, 200, 1200, 'LUCK_MULTIPLIER', 100, 'item-drink-14.png', FALSE, 'A rare, aged reserve from the southern vineyards.'),
+        ('Beer',                       'DRINK', 'NONE', 0, 0, 0, 0, 0, 25,2700,    'MONEY_MULTIPLIER', 100, 'item-drink-beer.png', TRUE,'A mug of really good local beer.'),
+        ('Wine',                       'DRINK', 'NONE', 0, 0, 0, 0, 0, 25,2700,    'AURA_MULTIPLIER', 100, 'item-drink-wine.png', TRUE, 'A cup of old, local wine.')
 ;
 
 -- ######################### OPONENCI #########################

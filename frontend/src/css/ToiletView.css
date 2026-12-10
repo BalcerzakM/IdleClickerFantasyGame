@@ -17,8 +17,8 @@
 	font-size: 16px;
 
 	position: absolute;
-	top: 110px;
-	left: 240px;
+	top: 240px;
+	right: 80px;
 
 	width: auto;
 
@@ -42,13 +42,25 @@
 
 .toilet-premium {
 	position: absolute;
-	top: 120px;
-	left: 172px;
+	top: 125px;
+	left: 1025px;
 
-	width: 207px;
-	height: 313px;
+	width: 332px;
+	height: 501px;
 
 	z-index: 2;
+
+		mask-image: radial-gradient(
+    ellipse ,
+    black 70%,
+    transparent 80%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 25%,
+    transparent 80%
+  );
 }
 
 .toilet-premium:hover .hover-image {
@@ -117,8 +129,8 @@
     font-size: 16px;
 
     position: absolute;
-    top: 95px;
-    left: 932px;
+    top: 265px;
+    left: 710px;
 
     width: auto;
 
@@ -142,13 +154,26 @@
 
 .toilet-boss {
     position: absolute;
-    top: 123px;
-    left: 857px;
+    top: 265px;
+    left: 441px;
 
-    width: 200px;
-    height: 312px;
+    width: 592px;
+    height: 446px;
 
     z-index: 2;
+
+	
+		mask-image: radial-gradient(
+    ellipse ,
+    black 100%,
+    transparent 80%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 55%,
+    transparent 80%
+  );
 }
 
 .toilet-boss:hover .hover-image {
@@ -156,6 +181,69 @@
 }
 
 .toilet-boss:hover + .toilet-bossTextBox {
+    display: block;
+    opacity: 0.95;
+}
+
+/* CRYSTAL BALL */
+
+.toilet-crystalTextBox {
+    display: none;
+
+    font-size: 16px;
+
+    position: absolute;
+    top: 295px;
+    left: 192px;
+
+    width: auto;
+
+    padding: 1px 6px;
+
+    border: 1px solid var(--neon-blue);
+    border-radius: 20px;
+
+    background: rgba(10, 12, 18, 0.92);
+
+    color: #d2c1af;
+
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.15);
+
+    box-shadow: 0 0 12px rgba(77, 163, 255, 0.35);
+
+    backdrop-filter: blur(2px);
+
+    z-index: 2;
+}
+
+.toilet-crystal {
+    position: absolute;
+    top: 306px;
+    left: 0px;
+
+    width: 455px;
+    height: 470px;
+
+	z-index: 2;
+
+		mask-image: radial-gradient(
+    ellipse ,
+    black 100%,
+    transparent 80%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 55%,
+    transparent 80%
+  );
+}
+
+.toilet-crystal:hover .hover-image {
+    display: block;
+}
+
+.toilet-crystal:hover + .toilet-crystalTextBox {
     display: block;
     opacity: 0.95;
 }

@@ -65,7 +65,7 @@ function AppContent() {
 							<Route path="/quests" element={<Barman />} />
 							<Route path="/player" element={<Player />} />
 							<Route path="/city" element={<Outside />} />
-							<Route path="/boxer" element={<Boxer />} />
+							<Route path="/crystal-ball" element={<Boxer />} />
 							<Route path="/stable" element={<Stable />} />
 							<Route path="/city-guard" element={<CityGuard />} />
 							<Route path="/wicked-tavern" element={<Wicked />} />

@@ -3,18 +3,34 @@ import "../css/ToiletView.css";
 import premiumHover from "../assets/scenes/hover/premium_hover.png";
 import leaveToiletHover from "../assets/scenes/hover/outside_hover.png";
 import bossHover from "../assets/scenes/hover/boss_hover.png";
+import crystalHover from "../assets/scenes/hover/crystal_ball_hover.png";
+
 
 function Toilet() {
     const navigate = useNavigate();
 
     return (
         <div className="toilet">
+
+            <div className="toilet-crystal">
+                <img
+                    src={crystalHover}
+                    alt="crystal_ball_hover"
+                    width={454}
+                    height={470}
+                    className="hover-image"
+                    onClick={() => navigate("/crystal-ball")}
+                />
+            </div>
+            <p className="toilet-crystalTextBox">Crystal Ball</p>
+
+
             <div className="toilet-premium">
                 <img
                     src={premiumHover}
                     alt="premium_hover"
-                    width={207}
-                    height={313}
+                    width={332}
+                    height={501}
                     className="hover-image"
                     onClick={() => navigate("/premium")}
                 />
@@ -37,8 +53,8 @@ function Toilet() {
                 <img
                     src={bossHover}
                     alt="boss_hover"
-                    width={200}
-                    height={312}
+                    width={592}
+                    height={446}
                     className="hover-image"
                     onClick={() => navigate("/boss")}
                 />

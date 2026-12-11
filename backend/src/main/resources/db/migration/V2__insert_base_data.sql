@@ -16,33 +16,51 @@ INSERT INTO base_item_entity (name,
 VALUES ('Iron Visor of the Watch', 'EQUIPMENT', 'HEAD', 0, 0, 7, 10, 5, 40, 'item-helmet-1.png', 'Smells faintly of cold steel and campfires.'),
        ('Crimson Crusader Greathelm', 'EQUIPMENT', 'HEAD', 0, 4, 0, 14, 0, 40, 'item-helmet-2.png', ''),
        ('Gilded Winged Helm', 'EQUIPMENT', 'HEAD', 0, 2, 10, 9, 10, 52, 'item-helmet-3.png', ''),
+       ('Steel Bascinet', 'EQUIPMENT', 'HEAD', 0, 3, 3, 8, 0, 35, 'item-helmet-4.png', ''),
+       ('Templar''s Heavy Sallet', 'EQUIPMENT', 'HEAD', 0, 7, 3, 12, 5, 45, 'item-helmet-5.png', ''),
 
        -- ######################### SZYJA #########################
        ('Amulet of the Sanctum', 'EQUIPMENT', 'NECK', 5, 5, 5, 8, 0, 35, 'item-necklace-1.png', 'Engraved with "Vault 509" on the back.'),
        ('Oathkeeper''s Pendant', 'EQUIPMENT', 'NECK', 12, 0, 0, 0, 20, 40, 'item-necklace-2.png', 'Best not to wear this in rival territory.'),
+       ('Relic of the High Cleric', 'EQUIPMENT', 'NECK', 8, 2, 0, 5, 0, 43, 'item-necklace-3.png', ''),
+       ('Aegis Medallion', 'EQUIPMENT', 'NECK', 2, 5, 2, 8, 0, 39, 'item-necklace-4.png', ''),
 
        -- ######################### GORA CIALA #########################
        ('Silverguard Breastplate', 'EQUIPMENT', 'UPPER_BODY', 2, 0, 7, 17, 8, 48, 'item-armor-1.png', ''),
        ('Sunforged Scale Mail', 'EQUIPMENT', 'UPPER_BODY', 0, 4, 5, 20, 0, 45, 'item-armor-2.png', ''),
        ('Obsidian Shadowplate', 'EQUIPMENT', 'UPPER_BODY', 0, 0, 0, 25, 3, 44, 'item-armor-3.png', ''),
+       ('Bastion Full Plate', 'EQUIPMENT', 'UPPER_BODY', 0, 7, 0, 23, 0, 48, 'item-armor-4.png', ''),
+       ('Vanguard Brigandine', 'EQUIPMENT', 'UPPER_BODY', 3, 0, 15, 14, 5, 47, 'item-armor-5.png', ''),
 
        -- ######################### DOL CIALA #########################
-       ('Battered Buckler', 'EQUIPMENT', 'LOWER_BODY', 0, 5, 0, 17, 1, 38, 'item-shield-1.png', ''),
+       ('Battered Buckler', 'EQUIPMENT', 'LOWER_BODY', 0, 5, 0, 18, 1, 38, 'item-shield-1.png', ''),
        ('Tower Shield of Valor', 'EQUIPMENT', 'LOWER_BODY', 4, 1, 7, 14, 0, 45, 'item-shield-2.png', ''),
+       ('Bulwark Kite Shield', 'EQUIPMENT', 'LOWER_BODY', 0, 5, 0, 20, 0, 50, 'item-shield-3.png', ''),
+       ('Duelist''s Heater Shield', 'EQUIPMENT', 'LOWER_BODY', 0, 2, 10, 16, 1, 42, 'item-shield-4.png', ''),
+       ('Sovereign Crest Shield', 'EQUIPMENT', 'LOWER_BODY', 1, 1, 1, 16, 5, 47, 'item-shield-5.png', ''),
 
        -- ######################### STOPY #########################
        ('High Paladin Greaves', 'EQUIPMENT', 'FEET', 0, 3, 0, 14, 0, 44, 'item-boots-1.png', 'Adds a commanding presence to your stature.'),
        ('Mire-Strider Sabatons', 'EQUIPMENT', 'FEET', 5, 0, 15, 9, 3, 43, 'item-boots-2.png', ''),
        ('Worn Squire Boots', 'EQUIPMENT', 'FEET', 0, 5, 5, 11, 5, 32, 'item-boots-3.png', 'Should hold together for another ten winters.'),
+       ('Ironclad Sollerets', 'EQUIPMENT', 'FEET', 0, 3, 0, 17, 0, 42, 'item-boots-4.png', ''),
+       ('Windrunner Boots', 'EQUIPMENT', 'FEET', 0, 0, 27, 7, 10, 35, 'item-boots-5.png', ''),
 
        -- ######################### NADGARSTEK #########################
        ('Sunstone Signet Ring', 'EQUIPMENT', 'WRIST', 9, 4, 0, 3, 0, 40, 'item-ring-1.png', ''),
        ('Chronomancer''s Band', 'EQUIPMENT', 'WRIST', 13, 0, 0, 0, 8, 40, 'item-ring-2.png', ''),
+       ('Ring of the Radiant Crown', 'EQUIPMENT', 'WRIST', 11, 0, 0, 3, 17, 45, 'item-ring-3.png', ''),
+       ('Warden''s Iron Ring', 'EQUIPMENT', 'WRIST', 3, 6, 2, 0, 0, 37, 'item-ring-4.png', ''),
+       ('Archon''s Seal Ring', 'EQUIPMENT', 'WRIST', 16, 2, 0, 0, 5, 46, 'item-ring-5.png', ''),
 
        -- ######################### EMBLEM #########################
        ('Emberblade', 'EQUIPMENT', 'EMBLEM', 10, 10, 8, 0, 0, 45, 'item-sword.png', 'Barely holds a spark, yet looks impressive.'),
        ('Crimson Cleaver', 'EQUIPMENT', 'EMBLEM', 2, 15, 0, 0, 5, 50, 'item-axe.png', 'Bears the mark of a northern warlord.'),
        ('Apprentice''s Maul', 'EQUIPMENT', 'EMBLEM', 6, 12, 1, 1, 5, 40, 'item-hammer.png', 'Confiscated from a careless novice.'),
+       ('Sentinel''s Pike', 'EQUIPMENT', 'EMBLEM', 0, 13, 3, 0, 8, 37, 'item-spear.png', ''),
+       ('Swiftblade Gladius', 'EQUIPMENT', 'EMBLEM', 3, 8, 15, 0, 12, 35, 'item-short-sword.png', ''),
+       ('Sanctified Morning Star', 'EQUIPMENT', 'EMBLEM', 14, 9, 0, 0, 10, 50, 'item-mace.png', ''),
+
         -- ######################### NUMERKI DO SZATNI #########################
        ('Mystery chest 1', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-chest-1.png', 'Armorer will help you open it.'),
        ('Mystery chest 2', 'ITEM_TOKEN', 'NONE', 0, 0, 0, 0, 1, 0, 'item-chest-1.png', 'Armorer will help you open it.'),
@@ -71,9 +89,9 @@ INSERT INTO base_item_entity (name,
 )
 -- ######################### 1 STRONA #########################
 VALUES  ('Draught of Swiftness',       'DRINK', 'NONE', 0, 0, 30, 0, 0, 120, 1200, 'STAT_BONUS', 0, 'item-drink-1.png', FALSE, 'Chilled dark herbal infusion that sharpens your reflexes.'),
-        ('Ironbark Brew',              'DRINK', 'NONE', 0, 30, 0, 0, 0, 170, 1500, 'STAT_BONUS', 0, 'item-drink-2.png', FALSE, 'A hearty golden ale brewed for seasoned frontline defenders.'),
+        ('Ironbark Brew',              'DRINK', 'NONE', 0, 30, 0, 0, 0, 170, 1500, 'STAT_BONUS', 0, 'item-drink-2.png', FALSE, 'A hearty golden ale brewed for seasoned defenders.'),
         ('Crimson Elixir of Insight',  'DRINK', 'NONE', 0, 0, 0, 35, 0, 160, 1800, 'STAT_BONUS', 0, 'item-drink-3.png', FALSE, 'Potent blood-cherry tonic favored by order scholars.'),
-        ('Vial of Pure Might',         'DRINK', 'NONE', 35, 0, 0, 0, 0, 140, 900,  'STAT_BONUS', 0, 'item-drink-4.png', FALSE, 'Clear, fiery distillate that surges raw power through your veins.'),
+        ('Vial of Pure Might',         'DRINK', 'NONE', 35, 0, 0, 0, 0, 140, 900,  'STAT_BONUS', 0, 'item-drink-4.png', FALSE, 'Fiery distillate that surges raw power through your veins.'),
         ('Quicksilver Shot',           'DRINK', 'NONE', 0, 0, 70, 0, 0, 200, 600,  'STAT_BONUS', 0, 'item-drink-5.png', FALSE, 'A small, volatile draught granting blinding speed.'),
         ('Alchemist''s Spirit',        'DRINK', 'NONE', 0, 0, 0, 0, 40, 150, 1500, 'STAT_BONUS', 0, 'item-drink-6.png', FALSE, 'Ninety-five proof arcane essence—only for true veterans.'),
         ('Nectar of Mild Vigor',       'DRINK', 'NONE', 20, 0, 0, 0, 0, 130, 1200, 'STAT_BONUS', 0, 'item-drink-7.png', FALSE, 'A light, citrus-infused tonic for aspiring squires.'),

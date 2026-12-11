@@ -54,7 +54,7 @@
     height: 100%;
     width: 100%;
 
-    padding: 110px 40px 0 65px;
+    padding: 80px 40px 0 65px;
 
     display: flex;
     flex-direction: column;
@@ -67,7 +67,7 @@
 
     padding: 6px 6px;
 
-    background: rgba(20,20,20,.45);
+    background: rgba(20,20,20,.65);
     border: 1px solid rgba(255,255,255,.08);
     border-radius: 10px;
 
@@ -75,7 +75,7 @@
 }
 
 .drink-card:hover {
-    background: rgba(20,20,20,.75);
+    background: rgba(20,20,20,.85);
     border-color: var(--neon-blue-glow);;
 }
 

@@ -41,7 +41,7 @@ public class BoxerService {
     @Transactional
     public BoxerResultDto playBoxer(CharacterEntity character, int bet) {
         if (bet <= 0) {
-            throw new InvalidInputValueException("Zakład musi być większy od 0!");
+            throw new InvalidInputValueException("Bet has to be higher than 0!");
         }
 
         if (character.getMoney() < bet) {

@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useCharacter } from "../context/CharacterContext";
 import "../css/BoxerView.css";
 import { useAlert } from "../context/AlertContext.tsx";
-import boxerIdle from "../assets/scenes/other/boxer_idle.png";
-import boxerHit from "../assets/scenes/other/boxer_hit.png";
-import boxerIdleHover from "../assets/scenes/other/boxer_idle_hover.png";
+import boxerHover from "../assets/scenes/other/boxer_hover.png";
+// import boxerIdle from "../assets/scenes/other/boxer_idle.png";
+// import boxerHit from "../assets/scenes/other/boxer_hit.png";
+// import boxerIdleHover from "../assets/scenes/other/boxer_idle_hover.png";
 
 interface BoxerResultDto {
     result: number;
@@ -88,13 +89,13 @@ function Boxer() {
         }
     }
 
-    let boxerImage = boxerIdle;
-
-    if (playing) {
-        boxerImage = boxerHit;
-    } else if (hovered) {
-        boxerImage = boxerIdleHover;
-    }
+    // let boxerImage = boxerIdle;
+    //
+    // if (playing) {
+    //     boxerImage = boxerHit;
+    // } else if (hovered) {
+    //     boxerImage = boxerIdleHover;
+    // }
 
     return (
         <div className="outsideBoxer">
@@ -116,17 +117,17 @@ function Boxer() {
                 />
             </div>
 
-            <div className="boxer-hit-button">
-                <img
-                    src={playing ? boxerHit : boxerImage}
-                    alt="boxer_idle"
-                    width={447}
-                    height={708}
-                    className="boxer-hit-button-img"
-                    onClick={playBoxer}
-                    onMouseEnter={() => setHovered(true)}
-                    onMouseLeave={() => setHovered(false)}
-                />
+            <div className="boxer-hit-button"
+                 onMouseEnter={() => setHovered(true)}
+                 onMouseLeave={() => setHovered(false)}
+            >
+                {(hovered || playing) && (
+                    <img
+                        src={boxerHover}
+                        alt="boxer"
+                        className="boxer-hit-button-img"
+                        onClick={playBoxer}
+                    />)}
             </div>
 
             {finalResult && !playing && (
@@ -134,7 +135,7 @@ function Boxer() {
                     Prize: {finalResult.winAmount}💰
                     {finalResult.lucky && (
                         <div className="lucky-hit">
-                            LUCKY PUNCH!
+                            🍀FORTUNE'S FAVOR!🍀
                         </div>
                     )}
                 </div>

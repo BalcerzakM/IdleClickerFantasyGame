@@ -72,7 +72,7 @@ function Premium() {
 
             if (!res.ok) {
                 const error = await res.json();
-                showError(error.message || " Failed to purchase souls.");
+                showError(error.message || " Failed to purchase crystals.");
                 return;
             }
 
@@ -133,12 +133,12 @@ function Premium() {
                         <div key={offer.packageCode} className="premium-card">
                             <img
                                 src={packageImages[offer.packageCode]}
-                                alt="souls package"
+                                alt="crystals package"
                                 className="premium-package-img"
                             />
 
                             <div className="premium-crystals">
-                                {offer.cristals} souls
+                                {offer.cristals} crystals
                             </div>
 
                             <div className="premium-price">
@@ -159,7 +159,7 @@ function Premium() {
                             <p>Watch ad to recieve </p>
 
                             <div className="premium-ad-crystals">
-                                3 souls
+                                3 crystals
                             </div>
                         </div>
 

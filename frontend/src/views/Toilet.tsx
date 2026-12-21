@@ -35,7 +35,7 @@ function Toilet() {
                     onClick={() => navigate("/premium")}
                 />
             </div>
-            <p className="toilet-premiumTextBox">Soul merchant</p>
+            <p className="toilet-premiumTextBox">Souls merchant</p>
 
             <div className="toilet-leaveToilet">
                 <img

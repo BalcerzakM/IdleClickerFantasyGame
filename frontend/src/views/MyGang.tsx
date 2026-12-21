@@ -57,7 +57,7 @@ const MyGang = () => {
 	const [currentCharName, setCurrentCharName] = useState<string>("");
 	const [depositMoneyAmount, setDepositMoneyAmount] = useState<number>(0);
 	// const [depositCristalAmount, setDepositCristalAmount] = useState<number>(0); // do wpłacania kryształów w przyszłości
-	const [depositing, setDepositing] = useState<"money" | "souls" | null>(
+	const [depositing, setDepositing] = useState<"money" | "crystals" | null>(
 		null,
 	);
 	const [processingRequest, setProcessingRequest] = useState<string | null>(

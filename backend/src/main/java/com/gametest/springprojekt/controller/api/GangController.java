@@ -32,7 +32,7 @@ public class GangController {
 
         gangService.createGang(character, name, description, emblemPath);
 
-        return "Gang został utworzony.";
+        return "Clan created!";
     }
 
     @PostMapping("/{gangName}/addMember")

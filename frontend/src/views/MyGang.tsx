@@ -8,507 +8,505 @@ import StandardCurrencyImg from "../assets/other/currency_standard.png";
 
 // ----- INTERFACES -----
 interface CharacterDto {
-	name: string;
-	characterClass?: string;
-	auraLvl?: number;
+  name: string;
+  characterClass?: string;
+  auraLvl?: number;
 }
 
 interface CharacterInBattleDto {
-	characterName: string;
-	imagePath: string;
-	hp: number;
+  characterName: string;
+  imagePath: string;
+  hp: number;
 }
 
 interface FullGangInfoDto {
-	membersCount: number;
-	members: CharacterDto[];
-	gangName: string;
-	gangDesc: string;
-	gangLeader: string;
-	gangEmblem: string;
-	requests: string[];
-	moneyBank: number;
-	cristalBank: number;
-	gangToAttackName: string | null;
-	votes: number;
+  membersCount: number;
+  members: CharacterDto[];
+  gangName: string;
+  gangDesc: string;
+  gangLeader: string;
+  gangEmblem: string;
+  requests: string[];
+  moneyBank: number;
+  cristalBank: number;
+  gangToAttackName: string | null;
+  votes: number;
 }
 
 export interface GangCombatDto {
-	combatLog: number[];
-	teamAWon: boolean;
-	teamAImageFolder: string;
-	teamBImageFolder: string;
-	teamACharacters: CharacterInBattleDto[]; // 👈 zmienione
-	teamBCharacters: CharacterInBattleDto[]; // 👈 zmienione
-	moneyReward: number;
-	auraReward: number;
-	itemReward: any | null;
+  combatLog: number[];
+  teamAWon: boolean;
+  teamAImageFolder: string;
+  teamBImageFolder: string;
+  teamACharacters: CharacterInBattleDto[]; // 👈 zmienione
+  teamBCharacters: CharacterInBattleDto[]; // 👈 zmienione
+  moneyReward: number;
+  auraReward: number;
+  itemReward: any | null;
 }
 
 const MyGang = () => {
-	const { showError, showInfo } = useAlert();
-	const { character, refreshCharacter } = useCharacter();
-	const navigate = useNavigate();
-	const [searchParams] = useSearchParams();
+  const { showError, showInfo } = useAlert();
+  const { character, refreshCharacter } = useCharacter();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-	// ----- STANY -----
-	const [gangInfo, setGangInfo] = useState<FullGangInfoDto | null>(null);
-	const [loading, setLoading] = useState<boolean>(true);
-	const [currentCharName, setCurrentCharName] = useState<string>("");
-	const [depositMoneyAmount, setDepositMoneyAmount] = useState<number>(0);
-	// const [depositCristalAmount, setDepositCristalAmount] = useState<number>(0); // do wpłacania kryształów w przyszłości
-	const [depositing, setDepositing] = useState<"money" | "souls" | null>(
-		null,
-	);
-	const [processingRequest, setProcessingRequest] = useState<string | null>(
-		null,
-	);
-	const [removingMember, setRemovingMember] = useState<string | null>(null);
-	const [newMemberName, setNewMemberName] = useState("");
-	const [voteProcessing, setVoteProcessing] = useState(false);
+  // ----- STANY -----
+  const [gangInfo, setGangInfo] = useState<FullGangInfoDto | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [currentCharName, setCurrentCharName] = useState<string>("");
+  const [depositMoneyAmount, setDepositMoneyAmount] = useState<number>(0);
+  // const [depositCristalAmount, setDepositCristalAmount] = useState<number>(0); // do wpłacania kryształów w przyszłości
+  const [depositing, setDepositing] = useState<"money" | "souls" | null>(null);
+  const [processingRequest, setProcessingRequest] = useState<string | null>(
+    null,
+  );
+  const [removingMember, setRemovingMember] = useState<string | null>(null);
+  const [newMemberName, setNewMemberName] = useState("");
+  const [voteProcessing, setVoteProcessing] = useState(false);
 
-	const [gangCombat, setGangCombat] = useState<GangCombatDto | null>(null);
-	const [watchingCombat, setWatchingCombat] = useState(false);
+  const [gangCombat, setGangCombat] = useState<GangCombatDto | null>(null);
+  const [watchingCombat, setWatchingCombat] = useState(false);
 
-	const gangName = searchParams.get("name") || gangInfo?.gangName || "";
+  const gangName = searchParams.get("name") || gangInfo?.gangName || "";
 
-	// ----- POBIERANIE NAZWY POSTACI -----
-	useEffect(() => {
-		const fetchCharName = async () => {
-			try {
-				const res = await fetch("http://localhost:8080/api/character", {
-					credentials: "include",
-				});
-				if (res.ok) {
-					const data = await res.json();
-					setCurrentCharName(data.name);
-				}
-			} catch {
-				// cicho
-			}
-		};
-		fetchCharName();
-	}, [character]);
+  // ----- POBIERANIE NAZWY POSTACI -----
+  useEffect(() => {
+    const fetchCharName = async () => {
+      try {
+        const res = await fetch("http://localhost:8080/api/character", {
+          credentials: "include",
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setCurrentCharName(data.name);
+        }
+      } catch {
+        // cicho
+      }
+    };
+    fetchCharName();
+  }, [character]);
 
-	// ----- POBIERANIE PEŁNYCH DANYCH GANGU -----
-	const fetchGangInfo = useCallback(async () => {
-		if (!gangName) {
-			setLoading(false);
-			return;
-		}
+  // ----- POBIERANIE PEŁNYCH DANYCH GANGU -----
+  const fetchGangInfo = useCallback(async () => {
+    if (!gangName) {
+      setLoading(false);
+      return;
+    }
 
-		setLoading(true);
-		try {
-			const res = await fetch(
-				`http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/info`,
-				{ credentials: "include" },
-			);
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/info`,
+        { credentials: "include" },
+      );
 
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || "Failed to load guild info.");
-			}
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to load guild info.");
+      }
 
-			const data: FullGangInfoDto = await res.json();
-			setGangInfo(data);
-		} catch (err: any) {
-			showError(err.message);
-		} finally {
-			setLoading(false);
-		}
-	}, [gangName, showError]);
+      const data: FullGangInfoDto = await res.json();
+      setGangInfo(data);
+    } catch (err: any) {
+      showError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [gangName, showError]);
 
-	useEffect(() => {
-		fetchGangInfo();
-	}, [fetchGangInfo]);
+  useEffect(() => {
+    fetchGangInfo();
+  }, [fetchGangInfo]);
 
-	const isLeader = currentCharName === gangInfo?.gangLeader;
+  const isLeader = currentCharName === gangInfo?.gangLeader;
 
-	// ----- WPŁATA PIENIĘDZY -----
-	const handleDepositMoney = async () => {
-		if (depositMoneyAmount <= 0) {
-			showError("Amount must be greater than 0");
-			return;
-		}
-		try {
-			setDepositing("money");
-			const res = await fetch(
-				`http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/depositMoney?amount=${depositMoneyAmount}`,
-				{ method: "PUT", credentials: "include" },
-			);
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || "Deposit failed");
-			}
-			setDepositMoneyAmount(0);
-			refreshCharacter();
-			fetchGangInfo();
-			showInfo("Money deposited!");
-		} catch (err: any) {
-			showError(err.message);
-		} finally {
-			setDepositing(null);
-		}
-	};
+  // ----- WPŁATA PIENIĘDZY -----
+  const handleDepositMoney = async () => {
+    if (depositMoneyAmount <= 0) {
+      showError("Amount must be greater than 0");
+      return;
+    }
+    try {
+      setDepositing("money");
+      const res = await fetch(
+        `http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/depositMoney?amount=${depositMoneyAmount}`,
+        { method: "PUT", credentials: "include" },
+      );
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Deposit failed");
+      }
+      setDepositMoneyAmount(0);
+      refreshCharacter();
+      fetchGangInfo();
+      showInfo("Money deposited!");
+    } catch (err: any) {
+      showError(err.message);
+    } finally {
+      setDepositing(null);
+    }
+  };
 
-	//pobranie powtórki bitwy gangów
-	const fetchGangCombat = useCallback(async () => {
-		if (!gangName) return;
-		try {
-			const res = await fetch("http://localhost:8080/api/gang/watch", {
-				credentials: "include",
-			});
-			if (res.ok) {
-				const data: GangCombatDto = await res.json();
-				setGangCombat(data);
-			} else {
-				// Jeśli nie ma żadnej walki (404), ustawiamy null
-				setGangCombat(null);
-			}
-		} catch {
-			setGangCombat(null);
-		}
-	}, [gangName]);
+  //pobranie powtórki bitwy gangów
+  const fetchGangCombat = useCallback(async () => {
+    if (!gangName) return;
+    try {
+      const res = await fetch("http://localhost:8080/api/gang/watch", {
+        credentials: "include",
+      });
+      if (res.ok) {
+        const data: GangCombatDto = await res.json();
+        setGangCombat(data);
+      } else {
+        // Jeśli nie ma żadnej walki (404), ustawiamy null
+        setGangCombat(null);
+      }
+    } catch {
+      setGangCombat(null);
+    }
+  }, [gangName]);
 
-	useEffect(() => {
-		fetchGangCombat();
-	}, [fetchGangCombat]);
+  useEffect(() => {
+    fetchGangCombat();
+  }, [fetchGangCombat]);
 
-	// ----- WPŁATA KRYSZTAŁÓW -----
-	// const handleDepositCristals = async () => {
-	// 	if (depositCristalAmount <= 0) {
-	// 		showError("Podaj ilość większą od 0");
-	// 		return;
-	// 	}
-	// 	try {
-	// 		setDepositing("cristals");
-	// 		const res = await fetch(
-	// 			`http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/depositCristals?amount=${depositCristalAmount}`,
-	// 			{ method: "PUT", credentials: "include" },
-	// 		);
-	// 		if (!res.ok) {
-	// 			const error = await res.json();
-	// 			throw new Error(error.message || "Błąd wpłaty");
-	// 		}
-	// 		setDepositCristalAmount(0);
-	// 		refreshCharacter();
-	// 		fetchGangInfo();
-	// 		showInfo("Wpłacono kryształy!");
-	// 	} catch (err: any) {
-	// 		showError(err.message);
-	// 	} finally {
-	// 		setDepositing(null);
-	// 	}
-	// };
+  // ----- WPŁATA KRYSZTAŁÓW -----
+  // const handleDepositCristals = async () => {
+  // 	if (depositCristalAmount <= 0) {
+  // 		showError("Podaj ilość większą od 0");
+  // 		return;
+  // 	}
+  // 	try {
+  // 		setDepositing("cristals");
+  // 		const res = await fetch(
+  // 			`http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/depositCristals?amount=${depositCristalAmount}`,
+  // 			{ method: "PUT", credentials: "include" },
+  // 		);
+  // 		if (!res.ok) {
+  // 			const error = await res.json();
+  // 			throw new Error(error.message || "Błąd wpłaty");
+  // 		}
+  // 		setDepositCristalAmount(0);
+  // 		refreshCharacter();
+  // 		fetchGangInfo();
+  // 		showInfo("Wpłacono kryształy!");
+  // 	} catch (err: any) {
+  // 		showError(err.message);
+  // 	} finally {
+  // 		setDepositing(null);
+  // 	}
+  // };
 
-	// ----- AKCEPTACJA PROŚBY -----
-	const handleAcceptRequest = async (charName: string) => {
-		try {
-			setProcessingRequest(charName);
-			const res = await fetch(
-				`http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/acceptRequest?characterName=${encodeURIComponent(charName)}`,
-				{ method: "POST", credentials: "include" },
-			);
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || " Failed to accept.");
-			}
-			fetchGangInfo();
-		} catch (err: any) {
-			showError(err.message);
-		} finally {
-			setProcessingRequest(null);
-		}
-	};
+  // ----- AKCEPTACJA PROŚBY -----
+  const handleAcceptRequest = async (charName: string) => {
+    try {
+      setProcessingRequest(charName);
+      const res = await fetch(
+        `http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/acceptRequest?characterName=${encodeURIComponent(charName)}`,
+        { method: "POST", credentials: "include" },
+      );
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || " Failed to accept.");
+      }
+      fetchGangInfo();
+    } catch (err: any) {
+      showError(err.message);
+    } finally {
+      setProcessingRequest(null);
+    }
+  };
 
-	// ----- ODRZUCENIE PROŚBY -----
-	const handleRejectRequest = async (charName: string) => {
-		try {
-			setProcessingRequest(charName);
-			const res = await fetch(
-				`http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/rejectRequest?characterName=${encodeURIComponent(charName)}`,
-				{ method: "POST", credentials: "include" },
-			);
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || " Failed to reject.");
-			}
-			fetchGangInfo();
-		} catch (err: any) {
-			showError(err.message);
-		} finally {
-			setProcessingRequest(null);
-		}
-	};
+  // ----- ODRZUCENIE PROŚBY -----
+  const handleRejectRequest = async (charName: string) => {
+    try {
+      setProcessingRequest(charName);
+      const res = await fetch(
+        `http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/rejectRequest?characterName=${encodeURIComponent(charName)}`,
+        { method: "POST", credentials: "include" },
+      );
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || " Failed to reject.");
+      }
+      fetchGangInfo();
+    } catch (err: any) {
+      showError(err.message);
+    } finally {
+      setProcessingRequest(null);
+    }
+  };
 
-	// ----- USUWANIE CZŁONKA -----
-	const handleRemoveMember = async (charName: string) => {
-		if (!window.confirm(`Remove ${charName} from the gang?`)) return;
-		try {
-			setRemovingMember(charName);
-			const res = await fetch(
-				`http://localhost:8080/api/gang/removeMember?characterName=${encodeURIComponent(charName)}`,
-				{ method: "DELETE", credentials: "include" },
-			);
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || " Failed to remove.");
-			}
-			fetchGangInfo();
-		} catch (err: any) {
-			showError(err.message);
-		} finally {
-			setRemovingMember(null);
-		}
-	};
+  // ----- USUWANIE CZŁONKA -----
+  const handleRemoveMember = async (charName: string) => {
+    if (!window.confirm(`Remove ${charName} from the gang?`)) return;
+    try {
+      setRemovingMember(charName);
+      const res = await fetch(
+        `http://localhost:8080/api/gang/removeMember?characterName=${encodeURIComponent(charName)}`,
+        { method: "DELETE", credentials: "include" },
+      );
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || " Failed to remove.");
+      }
+      fetchGangInfo();
+    } catch (err: any) {
+      showError(err.message);
+    } finally {
+      setRemovingMember(null);
+    }
+  };
 
-	// ----- OPUSZCZENIE GANGU -----
-	const handleQuitGang = async () => {
-		if (!window.confirm("Czy na pewno chcesz opuścić gang?")) return;
-		try {
-			const res = await fetch("http://localhost:8080/api/gang/quitGang", {
-				method: "DELETE",
-				credentials: "include",
-			});
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || " Failed to leave.");
-			}
-			refreshCharacter();
-			navigate("/gang-list");
-		} catch (err: any) {
-			showError(err.message);
-		}
-	};
+  // ----- OPUSZCZENIE GANGU -----
+  const handleQuitGang = async () => {
+    if (!window.confirm("Czy na pewno chcesz opuścić gang?")) return;
+    try {
+      const res = await fetch("http://localhost:8080/api/gang/quitGang", {
+        method: "DELETE",
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || " Failed to leave.");
+      }
+      refreshCharacter();
+      navigate("/clans");
+    } catch (err: any) {
+      showError(err.message);
+    }
+  };
 
-	// ----- DODAWANIE CZŁONKA (LIDER) -----
-	const handleAddMember = async () => {
-		if (!newMemberName.trim()) return;
-		try {
-			const res = await fetch(
-				`http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/addMember?characterName=${encodeURIComponent(newMemberName.trim())}`,
-				{ method: "POST", credentials: "include" },
-			);
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || " Failed to add.");
-			}
-			setNewMemberName("");
-			fetchGangInfo();
-		} catch (err: any) {
-			showError(err.message);
-		}
-	};
+  // ----- DODAWANIE CZŁONKA (LIDER) -----
+  const handleAddMember = async () => {
+    if (!newMemberName.trim()) return;
+    try {
+      const res = await fetch(
+        `http://localhost:8080/api/gang/${encodeURIComponent(gangName)}/addMember?characterName=${encodeURIComponent(newMemberName.trim())}`,
+        { method: "POST", credentials: "include" },
+      );
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || " Failed to add.");
+      }
+      setNewMemberName("");
+      fetchGangInfo();
+    } catch (err: any) {
+      showError(err.message);
+    }
+  };
 
-	// ----- ODDANIE GŁOSU -----
-	const handleVote = async () => {
-		try {
-			setVoteProcessing(true);
-			const res = await fetch("http://localhost:8080/api/gang/vote", {
-				method: "PATCH",
-				credentials: "include",
-			});
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || " Failed to vote.");
-			}
-			fetchGangInfo();
-		} catch (err: any) {
-			showError(err.message);
-		} finally {
-			setVoteProcessing(false);
-		}
-	};
+  // ----- ODDANIE GŁOSU -----
+  const handleVote = async () => {
+    try {
+      setVoteProcessing(true);
+      const res = await fetch("http://localhost:8080/api/gang/vote", {
+        method: "PATCH",
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || " Failed to vote.");
+      }
+      fetchGangInfo();
+    } catch (err: any) {
+      showError(err.message);
+    } finally {
+      setVoteProcessing(false);
+    }
+  };
 
-	// ----- ROZPOCZĘCIE BITWY -----
-	const handleStartBattle = async () => {
-		try {
-			const res = await fetch("http://localhost:8080/api/gang/startBattle", {
-				method: "POST",
-				credentials: "include",
-			});
-			if (!res.ok) {
-				const error = await res.json();
-				throw new Error(error.message || "Failed to start combat");
-			}
-			showInfo("Combat started!");
-			// Ewentualnie: nawiguj do widoku bitwy
-			fetchGangInfo();
-		} catch (err: any) {
-			showError(err.message);
-		}
-	};
+  // ----- ROZPOCZĘCIE BITWY -----
+  const handleStartBattle = async () => {
+    try {
+      const res = await fetch("http://localhost:8080/api/gang/startBattle", {
+        method: "POST",
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to start combat");
+      }
+      showInfo("Combat started!");
+      // Ewentualnie: nawiguj do widoku bitwy
+      fetchGangInfo();
+    } catch (err: any) {
+      showError(err.message);
+    }
+  };
 
-	// Obliczanie wymaganej liczby głosów (połowa zaokrąglona w górę)
-	const requiredVotes = gangInfo ? Math.ceil(gangInfo.membersCount / 2) : 0;
-	const voteReached = gangInfo ? gangInfo.votes >= requiredVotes : false;
+  // Obliczanie wymaganej liczby głosów (połowa zaokrąglona w górę)
+  const requiredVotes = gangInfo ? Math.ceil(gangInfo.membersCount / 2) : 0;
+  const voteReached = gangInfo ? gangInfo.votes >= requiredVotes : false;
 
-	// ----- RENDER -----
-	if (loading) {
-		return (
-			<div className="gang-container">
-				<div className="gang-loading-overlay">Loading guild info...</div>
-			</div>
-		);
-	}
+  // ----- RENDER -----
+  if (loading) {
+    return (
+      <div className="gang-container">
+        <div className="gang-loading-overlay">Loading guild info...</div>
+      </div>
+    );
+  }
 
-	if (!gangName || !gangInfo) {
-		return (
-			<div className="gang-container">
-				<div className="gang-header-section">
-					<h2 className="gang-title">⚔️ MY GUILD ⚔️</h2>
-				</div>
-				<div className="gang-empty">
-					<p>You are not in any guild yet.</p>
-					<button
-						className="gang-my-gang-btn"
-						onClick={() => navigate("/gang-list")}
-					>
-						BROWSE GUILDS
-					</button>
-				</div>
-			</div>
-		);
-	}
+  if (!gangName || !gangInfo) {
+    return (
+      <div className="gang-container">
+        <div className="gang-header-section">
+          <h2 className="gang-title">⚔️ MY GUILD ⚔️</h2>
+        </div>
+        <div className="gang-empty">
+          <p>You are not in any guild yet.</p>
+          <button
+            className="gang-my-gang-btn"
+            onClick={() => navigate("/clans")}
+          >
+            BROWSE GUILDS
+          </button>
+        </div>
+      </div>
+    );
+  }
 
-	if (watchingCombat && gangCombat) {
-		return (
-			<GangArena
-				combatData={gangCombat}
-				onClose={() => {
-					setWatchingCombat(false);
-					refreshCharacter();
-					fetchGangInfo();
-				}}
-			/>
-		);
-	}
+  if (watchingCombat && gangCombat) {
+    return (
+      <GangArena
+        combatData={gangCombat}
+        onClose={() => {
+          setWatchingCombat(false);
+          refreshCharacter();
+          fetchGangInfo();
+        }}
+      />
+    );
+  }
 
-	return (
-		<div className="gang-container gang-container--my">
-			{/* ----- NAGŁÓWEK GANGU ----- */}
-			<div className="gang-my-header">
-				<div className="gang-my-emblem">
-					{gangInfo.gangEmblem ? (
-						<img
-							src={`/gang_emblems/${gangInfo.gangEmblem}.png`}
-							alt={`Emblemat + ${gangInfo.gangEmblem}`}
-							className="gang-my-emblem-img"
-						/>
-					) : (
-						<div className="gang-my-emblem-placeholder">🛡️</div>
-					)}
-				</div>
-				<div className="gang-my-info">
-					<h2 className="gang-my-name">{gangInfo.gangName}</h2>
-					<p className="gang-my-desc">{gangInfo.gangDesc}</p>
-					<p className="gang-my-leader">
-						👑 Leader: <strong>{gangInfo.gangLeader}</strong>
-					</p>
-					<p className="gang-my-count">
-						👥 Members: <strong>{gangInfo.membersCount}</strong>
-					</p>
-				</div>
-				<button className="gang-quit-btn" onClick={handleQuitGang}>
-					🚪 LEAVE GUILD
-				</button>
-			</div>
+  return (
+    <div className="gang-container gang-container--my">
+      {/* ----- NAGŁÓWEK GANGU ----- */}
+      <div className="gang-my-header">
+        <div className="gang-my-emblem">
+          {gangInfo.gangEmblem ? (
+            <img
+              src={`/gang_emblems/${gangInfo.gangEmblem}.png`}
+              alt={`Emblemat + ${gangInfo.gangEmblem}`}
+              className="gang-my-emblem-img"
+            />
+          ) : (
+            <div className="gang-my-emblem-placeholder">🛡️</div>
+          )}
+        </div>
+        <div className="gang-my-info">
+          <h2 className="gang-my-name">{gangInfo.gangName}</h2>
+          <p className="gang-my-desc">{gangInfo.gangDesc}</p>
+          <p className="gang-my-leader">
+            👑 Leader: <strong>{gangInfo.gangLeader}</strong>
+          </p>
+          <p className="gang-my-count">
+            👥 Members: <strong>{gangInfo.membersCount}</strong>
+          </p>
+        </div>
+        <button className="gang-quit-btn" onClick={handleQuitGang}>
+          🚪 LEAVE GUILD
+        </button>
+      </div>
 
-			{/* ----- GŁÓWNA SEKCJA ----- */}
-			<div className="gang-my-content">
-				{/* ----- LEWA KOLUMNA: CZŁONKOWIE ----- */}
-				<div className="gang-my-section gang-my-members">
-					<h3 className="gang-section-title">👥 GUILD MEMBERS</h3>
-					<div className="gang-members-list">
-						{gangInfo.members.map((member) => (
-							<div
-								key={member.name}
-								className={`gang-member-row ${member.name === gangInfo.gangLeader ? "gang-member-row--leader" : ""}`}
-							>
-								<span className="gang-member-name">
-									{member.name === gangInfo.gangLeader && "👑 "}
-									{member.name}
-								</span>
-								{member.characterClass && (
-									<span className="gang-member-class">
-										{member.characterClass}
-									</span>
-								)}
-								{member.auraLvl !== undefined && (
-									<span className="gang-member-aura">✨ {member.auraLvl}</span>
-								)}
-								{isLeader && member.name !== gangInfo.gangLeader && (
-									<button
-										className="gang-remove-member-btn"
-										onClick={() => handleRemoveMember(member.name)}
-										disabled={removingMember === member.name}
-									>
-										{removingMember === member.name ? "..." : "❌"}
-									</button>
-								)}
-							</div>
-						))}
-					</div>
+      {/* ----- GŁÓWNA SEKCJA ----- */}
+      <div className="gang-my-content">
+        {/* ----- LEWA KOLUMNA: CZŁONKOWIE ----- */}
+        <div className="gang-my-section gang-my-members">
+          <h3 className="gang-section-title">👥 GUILD MEMBERS</h3>
+          <div className="gang-members-list">
+            {gangInfo.members.map((member) => (
+              <div
+                key={member.name}
+                className={`gang-member-row ${member.name === gangInfo.gangLeader ? "gang-member-row--leader" : ""}`}
+              >
+                <span className="gang-member-name">
+                  {member.name === gangInfo.gangLeader && "👑 "}
+                  {member.name}
+                </span>
+                {member.characterClass && (
+                  <span className="gang-member-class">
+                    {member.characterClass}
+                  </span>
+                )}
+                {member.auraLvl !== undefined && (
+                  <span className="gang-member-aura">✨ {member.auraLvl}</span>
+                )}
+                {isLeader && member.name !== gangInfo.gangLeader && (
+                  <button
+                    className="gang-remove-member-btn"
+                    onClick={() => handleRemoveMember(member.name)}
+                    disabled={removingMember === member.name}
+                  >
+                    {removingMember === member.name ? "..." : "❌"}
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
 
-					{/* Szybkie dodawanie członka (tylko lider) */}
-					{isLeader && (
-						<div className="gang-add-member">
-							<input
-								type="text"
-								placeholder="Character name..."
-								value={newMemberName}
-								onChange={(e) => setNewMemberName(e.target.value)}
-								className="gang-input"
-							/>
-							<button
-								className="gang-action-btn gang-action-btn--join"
-								onClick={handleAddMember}
-							>
-								ADD
-							</button>
-						</div>
-					)}
-				</div>
+          {/* Szybkie dodawanie członka (tylko lider) */}
+          {isLeader && (
+            <div className="gang-add-member">
+              <input
+                type="text"
+                placeholder="Character name..."
+                value={newMemberName}
+                onChange={(e) => setNewMemberName(e.target.value)}
+                className="gang-input"
+              />
+              <button
+                className="gang-action-btn gang-action-btn--join"
+                onClick={handleAddMember}
+              >
+                ADD
+              </button>
+            </div>
+          )}
+        </div>
 
-				{/* ----- PRAWA KOLUMNA: SKARBCE + PROŚBY + GŁOSOWANIE ----- */}
-				<div className="gang-my-right">
-					{/* ----- SKARBIEC ----- */}
-					<div className="gang-my-section gang-my-treasury">
-						<h3 className="gang-section-title">💰 TREASURY</h3>
-						<div className="gang-treasury-row">
-							<div className="gang-treasury-item">
-								<span className="gang-treasury-label">💵 MONEY</span>
-								<span className="gang-treasury-value">
-									<span className="gang-cost1">
-										{gangInfo.moneyBank.toLocaleString()}{" "}
-										<img
-											src={StandardCurrencyImg}
-											alt="Standard currency"
-											className="currencyImg-icon"
-										/>
-									</span>
-								</span>
-								<div className="gang-deposit">
-									<input
-										type="number"
-										min="1"
-										value={depositMoneyAmount}
-										onChange={(e) =>
-											setDepositMoneyAmount(Number(e.target.value))
-										}
-										className="gang-input gang-input--small"
-										placeholder="Amount"
-									/>
-									<button
-										className="gang-action-btn gang-action-btn--deposit"
-										onClick={handleDepositMoney}
-										disabled={depositing === "money"}
-									>
-										{depositing === "money" ? "..." : "DONATE"}
-									</button>
-								</div>
-							</div>
-							{/* <div className="gang-treasury-item">
+        {/* ----- PRAWA KOLUMNA: SKARBCE + PROŚBY + GŁOSOWANIE ----- */}
+        <div className="gang-my-right">
+          {/* ----- SKARBIEC ----- */}
+          <div className="gang-my-section gang-my-treasury">
+            <h3 className="gang-section-title">💰 TREASURY</h3>
+            <div className="gang-treasury-row">
+              <div className="gang-treasury-item">
+                <span className="gang-treasury-label">💵 MONEY</span>
+                <span className="gang-treasury-value">
+                  <span className="gang-cost1">
+                    {gangInfo.moneyBank.toLocaleString()}{" "}
+                    <img
+                      src={StandardCurrencyImg}
+                      alt="Standard currency"
+                      className="currencyImg-icon"
+                    />
+                  </span>
+                </span>
+                <div className="gang-deposit">
+                  <input
+                    type="number"
+                    min="1"
+                    value={depositMoneyAmount}
+                    onChange={(e) =>
+                      setDepositMoneyAmount(Number(e.target.value))
+                    }
+                    className="gang-input gang-input--small"
+                    placeholder="Amount"
+                  />
+                  <button
+                    className="gang-action-btn gang-action-btn--deposit"
+                    onClick={handleDepositMoney}
+                    disabled={depositing === "money"}
+                  >
+                    {depositing === "money" ? "..." : "DONATE"}
+                  </button>
+                </div>
+              </div>
+              {/* <div className="gang-treasury-item">
 								<span className="gang-treasury-label">💎 KRYSZTAŁY</span>
 								<span className="gang-treasury-value">
 									{gangInfo.cristalBank.toLocaleString()} szt.
@@ -533,141 +531,141 @@ const MyGang = () => {
 									</button>
 								</div>
 							</div> */}
-						</div>
-					</div>
+            </div>
+          </div>
 
-					{/* ----- PROŚBY O DOŁĄCZENIE ----- */}
-					<div className="gang-my-section gang-my-requests">
-						<h3 className="gang-section-title">📩 JOIN REQUESTS</h3>
-						{gangInfo.requests.length === 0 ? (
-							<p className="gang-no-requests">No pending requests</p>
-						) : (
-							<div className="gang-requests-list">
-								{gangInfo.requests.map((reqName) => (
-									<div key={reqName} className="gang-request-row">
-										<span className="gang-request-name">{reqName}</span>
-										{isLeader && (
-											<div className="gang-request-actions">
-												<button
-													className="gang-action-btn gang-action-btn--accept"
-													onClick={() => handleAcceptRequest(reqName)}
-													disabled={processingRequest === reqName}
-												>
-													{processingRequest === reqName ? "..." : "✅"}
-												</button>
-												<button
-													className="gang-action-btn gang-action-btn--reject"
-													onClick={() => handleRejectRequest(reqName)}
-													disabled={processingRequest === reqName}
-												>
-													{processingRequest === reqName ? "..." : "❌"}
-												</button>
-											</div>
-										)}
-									</div>
-								))}
-							</div>
-						)}
-					</div>
+          {/* ----- PROŚBY O DOŁĄCZENIE ----- */}
+          <div className="gang-my-section gang-my-requests">
+            <h3 className="gang-section-title">📩 JOIN REQUESTS</h3>
+            {gangInfo.requests.length === 0 ? (
+              <p className="gang-no-requests">No pending requests</p>
+            ) : (
+              <div className="gang-requests-list">
+                {gangInfo.requests.map((reqName) => (
+                  <div key={reqName} className="gang-request-row">
+                    <span className="gang-request-name">{reqName}</span>
+                    {isLeader && (
+                      <div className="gang-request-actions">
+                        <button
+                          className="gang-action-btn gang-action-btn--accept"
+                          onClick={() => handleAcceptRequest(reqName)}
+                          disabled={processingRequest === reqName}
+                        >
+                          {processingRequest === reqName ? "..." : "✅"}
+                        </button>
+                        <button
+                          className="gang-action-btn gang-action-btn--reject"
+                          onClick={() => handleRejectRequest(reqName)}
+                          disabled={processingRequest === reqName}
+                        >
+                          {processingRequest === reqName ? "..." : "❌"}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
-					{/* ----- GŁOSOWANIE O WALKĘ ----- */}
-					<div className="gang-my-section gang-my-voting">
-						<h3 className="gang-section-title">⚔️ FIGHT VOTE</h3>
+          {/* ----- GŁOSOWANIE O WALKĘ ----- */}
+          <div className="gang-my-section gang-my-voting">
+            <h3 className="gang-section-title">⚔️ FIGHT VOTE</h3>
 
-						{/* Jeśli trwa aktywne głosowanie */}
-						{gangInfo.gangToAttackName ? (
-							<div className="gang-vote-active">
-								<p className="gang-vote-target">
-									🎯 Target: <strong>{gangInfo.gangToAttackName}</strong>
-								</p>
-								<div className="gang-vote-counter">
-									<span className="gang-vote-count">
-										🗳️ Votes: {gangInfo.votes} / {requiredVotes}
-									</span>
-									<div className="gang-vote-bar">
-										<div
-											className="gang-vote-bar-fill"
-											style={{
-												width: `${Math.min(
-													(gangInfo.votes / requiredVotes) * 100,
-													100,
-												)}%`,
-											}}
-										></div>
-									</div>
-								</div>
+            {/* Jeśli trwa aktywne głosowanie */}
+            {gangInfo.gangToAttackName ? (
+              <div className="gang-vote-active">
+                <p className="gang-vote-target">
+                  🎯 Target: <strong>{gangInfo.gangToAttackName}</strong>
+                </p>
+                <div className="gang-vote-counter">
+                  <span className="gang-vote-count">
+                    🗳️ Votes: {gangInfo.votes} / {requiredVotes}
+                  </span>
+                  <div className="gang-vote-bar">
+                    <div
+                      className="gang-vote-bar-fill"
+                      style={{
+                        width: `${Math.min(
+                          (gangInfo.votes / requiredVotes) * 100,
+                          100,
+                        )}%`,
+                      }}
+                    ></div>
+                  </div>
+                </div>
 
-								{voteReached ? (
-									<div className="gang-vote-actions">
-										<span className="gang-vote-success">
-											✅ Requiered votes reached!
-										</span>
-										{isLeader && (
-											<button
-												className="gang-action-btn gang-action-btn--attack"
-												onClick={handleStartBattle}
-											>
-												⚔️ ATTACK (price:{" "}
-												<span className="gang-cost">
-													300
-													<img
-														src={StandardCurrencyImg}
-														alt="Standard currency"
-														className="currencyImg-icon"
-													/>{" "}
-													)
-												</span>
-											</button>
-										)}
-									</div>
-								) : (
-									<div className="gang-vote-actions">
-										<button
-											className="gang-action-btn gang-action-btn--join"
-											onClick={handleVote}
-											disabled={voteProcessing}
-										>
-											{voteProcessing ? "..." : "🗳️ VOTE"}
-										</button>
-									</div>
-								)}
-							</div>
-						) : (
-							<div className="gang-no-vote">
-								<p className="gang-no-requests">No active vote.</p>
-							</div>
-						)}
-					</div>
-					<div className="gang-my-section gang-my-last-war">
-						<h3 className="gang-section-title">⚔️ LAST GUILD COMBAT</h3>
-						{gangCombat ? (
-							<div className="gang-last-war-info">
-								<p>Replay of the last combat is available!</p>
-								<button
-									className="gang-action-btn gang-action-btn--watch"
-									onClick={() => setWatchingCombat(true)}
-								>
-									🎥 WATCH COMBAT
-								</button>
-							</div>
-						) : (
-							<p className="gang-no-requests">No recorded combats</p>
-						)}
-					</div>
-				</div>
-			</div>
+                {voteReached ? (
+                  <div className="gang-vote-actions">
+                    <span className="gang-vote-success">
+                      ✅ Requiered votes reached!
+                    </span>
+                    {isLeader && (
+                      <button
+                        className="gang-action-btn gang-action-btn--attack"
+                        onClick={handleStartBattle}
+                      >
+                        ⚔️ ATTACK (price:{" "}
+                        <span className="gang-cost">
+                          300
+                          <img
+                            src={StandardCurrencyImg}
+                            alt="Standard currency"
+                            className="currencyImg-icon"
+                          />{" "}
+                          )
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="gang-vote-actions">
+                    <button
+                      className="gang-action-btn gang-action-btn--join"
+                      onClick={handleVote}
+                      disabled={voteProcessing}
+                    >
+                      {voteProcessing ? "..." : "🗳️ VOTE"}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="gang-no-vote">
+                <p className="gang-no-requests">No active vote.</p>
+              </div>
+            )}
+          </div>
+          <div className="gang-my-section gang-my-last-war">
+            <h3 className="gang-section-title">⚔️ LAST GUILD COMBAT</h3>
+            {gangCombat ? (
+              <div className="gang-last-war-info">
+                <p>Replay of the last combat is available!</p>
+                <button
+                  className="gang-action-btn gang-action-btn--watch"
+                  onClick={() => setWatchingCombat(true)}
+                >
+                  🎥 WATCH COMBAT
+                </button>
+              </div>
+            ) : (
+              <p className="gang-no-requests">No recorded combats</p>
+            )}
+          </div>
+        </div>
+      </div>
 
-			{/* ----- PRZYCISK POWROTU ----- */}
-			<div className="gang-my-back">
-				<button
-					className="gang-pagination-btn"
-					onClick={() => navigate("/gang-list")}
-				>
-					◀ RETURN TO THE LIST
-				</button>
-			</div>
-		</div>
-	);
+      {/* ----- PRZYCISK POWROTU ----- */}
+      <div className="gang-my-back">
+        <button
+          className="gang-pagination-btn"
+          onClick={() => navigate("/clans")}
+        >
+          ◀ RETURN TO THE LIST
+        </button>
+      </div>
+    </div>
+  );
 };
 
 export default MyGang;

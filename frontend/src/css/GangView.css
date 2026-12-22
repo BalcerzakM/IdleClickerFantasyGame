@@ -65,7 +65,7 @@
 }
 
 .gang-subtitle {
-  color: var( #ffc477);
+  color:#ffc477;
   font-size: 15px;
   font-style: italic;
   margin: 0;
@@ -106,7 +106,7 @@
 }
 
 .gang-no-gang-hint {
-  color: var( #ffc477);
+  color:#ffc477;
   font-size: 14px;
   font-style: italic;
 }

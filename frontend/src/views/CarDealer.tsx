@@ -135,7 +135,7 @@ const VehicleShop = () => {
                 </div>
 
                 <div className="price-display">
-                    Price: <strong>{totalPrice} souls</strong>
+                    Price: <strong>{totalPrice} crystals</strong>
                 </div>
 
                 <button 

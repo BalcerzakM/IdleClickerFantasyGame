@@ -147,7 +147,7 @@ function Arena({ combatData, onClose }: ArenaProps) {
 		<div className="arena-container">
 			<div className="combat-container">
 				<div className="character-box">
-					<h3>Ty</h3>
+					<h3>You</h3>
 					<img
 						src={`/avatars/${character?.avatarPicture}`}
 						alt="Player"

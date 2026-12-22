@@ -13,7 +13,7 @@ function Parking() {
 					src={CarDealer}
 					alt="carDealer-hover"
 					className="hover-image"
-					onClick={() => navigate("/car-dealer")}
+					onClick={() => navigate("/mount")}
 				/>
 			</div>
             <p className="parking-carDealerTextBox">Stableman</p>

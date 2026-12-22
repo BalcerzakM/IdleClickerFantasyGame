@@ -11,7 +11,7 @@ import Stable from "./views/Parking";
 import CityGuard from "./views/Security";
 import Wicked from "./views/Toilet";
 import Premium from "./views/Premium";
-import CarDealer from "./views/CarDealer";
+import Mount from "./views/CarDealer";
 import RankingView from "./views/RankingView";
 import Boss from "./views/Boss";
 import DrinkShop from "./views/DrinkShop";
@@ -70,7 +70,7 @@ function AppContent() {
 							<Route path="/city-guard" element={<CityGuard />} />
 							<Route path="/wicked-tavern" element={<Wicked />} />
 							<Route path="/premium" element={<Premium />} />
-							<Route path="/stable" element={<CarDealer />} />
+							<Route path="/mount" element={<Mount />} />
 							<Route path="/ranking" element={<RankingView />} />
 							<Route path="/boss" element={<Boss />} />
 							<Route path="/tavernkeeper" element={<DrinkShop />} />

@@ -316,7 +316,7 @@ public class GangService {
         gang.setGangToAttack(gangName);
         gang.setVotes(1);
         gangRepository.save(gang);
-        return "Stworzono głosowanie";
+        return "Vote created!";
     }
 
     @Transactional

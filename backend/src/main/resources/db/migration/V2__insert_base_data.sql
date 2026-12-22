@@ -257,9 +257,9 @@ INSERT INTO character_class_entity (class_name,
                                     base_agility,
                                     base_luck,
                                     base_money)
-VALUES ('Nerd', 40, 5, 5, 7, 33, 300),
-       ('Erasmus', 45, 13, 7, 10, 5, 250),
-       ('Dres', 50, 8, 12, 10, 1, 200);
+VALUES ('Crusader', 45, 5, 12, 15, 10, 250),
+       ('Vanguard', 50, 7, 8, 5, 5, 250),
+       ('Cleric', 40, 15, 5, 10, 15, 250);
 
 -- ######################### POJAZDY #########################
 INSERT INTO base_vehicle_entity (name,

@@ -266,12 +266,12 @@ INSERT INTO base_vehicle_entity (name,
                                  image_path,
                                  price,
                                  time_reduction_percent)
-VALUES ('Rower składak', 'bicycle.png', 5, 10),
-       ('Hulajnoga ksiajomi', 'scooter.png', 10, 15),
-       ('Sejczento', 'sejczento.png', 20, 25),
-       ('Olep asra', 'olep_asra.png', 50, 50),
-       ('Bwm f67', 'bwm_f67.png', 100, 60),
-       ('Traktor USRUS', 'tractor.png', 200, 90);
+VALUES ('Pig', 'pig.png', 5, 10),
+       ('Donkey', 'donkey.png', 10, 15),
+       ('Pony', 'pony.png', 20, 25),
+       ('Horse', 'horse.png', 50, 50),
+       ('Stallion', 'better_horse.png', 100, 60),
+       ('Unicorn', 'unicorn.png', 200, 90);
 
 -- ######################### ADMIN #########################
 INSERT INTO user_entity(email, username, password, role)

@@ -49,20 +49,18 @@ const fistVariants: Variants = {
 };
 
 const rizzVariants: Variants = {
-	idle: { x: 0, y: 0, opacity: 0, scaleX: 1, scale: 1, rotate: 0 },
+	idle: { x: 0, opacity: 0, scaleX: 1, scale: 1, rotate: 0 },
 	playerAttack: {
-		x: [0, 180, 280],
-		y: [0, -40, 0],
-		rotate: [0, 15, -10, 0],
+		x: [0, 280, 280],
+		rotate: [0, 10, -10, 0],
 		scale: [0.5, 1.8, 3],
 		opacity: [0, 1, 0],
 		scaleX: [-1, -1, -1],
 		transition: { duration: 0.9, ease: "easeOut" },
 	},
 	enemyAttack: {
-		x: [0, -180, -280],
-		y: [0, -40, 0],
-		rotate: [0, -15, 10, 0],
+		x: [0, -280, -280],
+		rotate: [0, -10, 10, 0],
 		scale: [0.5, 1.8, 3],
 		opacity: [0, 1, 0],
 		scaleX: [1, 1, 1],

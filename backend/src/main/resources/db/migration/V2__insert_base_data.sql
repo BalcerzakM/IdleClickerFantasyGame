@@ -257,21 +257,21 @@ INSERT INTO character_class_entity (class_name,
                                     base_agility,
                                     base_luck,
                                     base_money)
-VALUES ('Nerd', 40, 5, 5, 7, 33, 300),
-       ('Erasmus', 45, 13, 7, 10, 5, 250),
-       ('Dres', 50, 8, 12, 10, 1, 200);
+VALUES ('Crusader', 45, 5, 12, 15, 10, 250),
+       ('Vanguard', 50, 7, 8, 5, 5, 250),
+       ('Cleric', 40, 15, 5, 10, 15, 250);
 
 -- ######################### POJAZDY #########################
 INSERT INTO base_vehicle_entity (name,
                                  image_path,
                                  price,
                                  time_reduction_percent)
-VALUES ('Rower składak', 'bicycle.png', 5, 10),
-       ('Hulajnoga ksiajomi', 'scooter.png', 10, 15),
-       ('Sejczento', 'sejczento.png', 20, 25),
-       ('Olep asra', 'olep_asra.png', 50, 50),
-       ('Bwm f67', 'bwm_f67.png', 100, 60),
-       ('Traktor USRUS', 'tractor.png', 200, 90);
+VALUES ('Pig', 'pig.png', 5, 10),
+       ('Donkey', 'donkey.png', 10, 15),
+       ('Pony', 'pony.png', 20, 25),
+       ('Horse', 'horse.png', 50, 50),
+       ('Stallion', 'better_horse.png', 100, 60),
+       ('Unicorn', 'unicorn.png', 200, 90);
 
 -- ######################### ADMIN #########################
 INSERT INTO user_entity(email, username, password, role)

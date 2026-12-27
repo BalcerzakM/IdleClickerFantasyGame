@@ -1,7 +1,7 @@
 @font-face {
-    font-family: "SpecialElite";
-    src: url("/fonts/SpecialElite-Regular.ttf") format("truetype");
-    font-weight: normal;
+    font-family: "CinzelDecorative";
+    src: url("/fonts/CinzelDecorative-Bold.ttf") format("truetype");
+    font-weight: 700;
     font-style: normal;
 }
 
@@ -15,45 +15,29 @@
     box-shadow:
             inset 0 0 40px rgba(0, 0, 0, 0.6),
             inset 0 0 80px rgba(122, 29, 45, 0.08);
+    color: #e2c07f;
 }
 
 .boss-card {
     position: absolute;
-
     width: 735px;
     height: 400px;
-
     padding: 20px;
-    left: 304px;
-    top: 202px;
-}
-
-.boss-card-img {
-    position: absolute;
-    inset: 0;
-
-    width: 735px;
-    height: 400px;
-
-    object-fit: contain;
-    z-index: 1;
-    pointer-events: none;
+    left: 366px;
+    top: 282px;
 }
 
 .boss-card-content {
     position: relative;
     z-index: 2;
-
     width: 100%;
     height: 100%;
-
     display: grid;
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: 240px 490px;
     gap: 24px;
-
-    padding: 48px 58px;
-    font-family: "SpecialElite", monospace;
-    color: black;
+    font-family: "CinzelDecorative", serif;
+    color: #d89b52;
+    text-shadow: 0 0 4px rgba(216, 155, 82, 0.45);
 }
 
 .boss-opponent {
@@ -61,84 +45,95 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    transform: rotate(2.4deg);
 }
 
 .boss-opponent-img {
     width: 160px;
     height: 190px;
-
     object-fit: contain;
-
     border-radius: 10px;
     filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.7));
-
-    rotate: -10deg;
 }
 
 .boss-opponent-name {
-    margin-left: 42px;
-
-    font-size: 36px;
+    margin: 10px 0 0;
+    font-size: 30px;
     line-height: 1;
-
-    color: black;
-    text-shadow: none;
-    font-weight: bold;
+    color: #d89b52;
+    text-shadow: 0 0 4px rgba(216, 155, 82, 0.45);
+    font-weight: 700;
+    text-align: center;
 }
 
 .boss-opponent-name span {
     font-style: italic;
+    color: #f0cf88;
 }
 
 .boss-info {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    text-shadow: none;
+    margin-top: 105px;
+    margin-left: 104px;
+    color: #d89b52;
+    text-shadow: 0 0 4px rgba(216, 155, 82, 0.45);
 }
 
 .boss-info h2 {
     margin: 0 0 10px;
-
     font-size: 24px;
-    line-height: 1;
-
-    color: black;
+    line-height: 1.05;
+    color: #d89b52;
+    text-shadow: 0 0 4px rgba(216, 155, 82, 0.45);
+    font-weight: 700;
 }
 
 .boss-description {
     margin: 0 0 8px;
-
     font-size: 17px;
     line-height: 1.4;
+    color: #f0cf88;
+    text-shadow: 0 0 4px rgba(216, 155, 82, 0.45);
 }
 
 .boss-type {
     margin: 0 0 30px;
-
     font-size: 18px;
-    font-weight: bold;
+    font-weight: 700;
+    color: #d89b52;
+    text-shadow: 0 0 4px rgba(216, 155, 82, 0.45);
 }
 
 .boss-type span {
-    color: var(--neon-gold);
-    text-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
-    font-family: "Teko", sans-serif;
+    color: #78baff;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+    font-family: "CinzelDecorative", serif;
+    font-weight: 700;
 }
 
 .boss-fight-btn {
     background: linear-gradient(180deg, #18121a 0%, #0f0c12 100%);
-    border: 1px solid var(--neon-gold, #d89b52);
-    color: var(--neon-gold, #d89b52);
+    border: 1px solid #d89b52;
+    font-family: "CinzelDecorative", serif;
+    color: #d89b52;
+    text-shadow: 0 0 4px rgba(216, 155, 82, 0.45);
+
     padding: 10px 0;
     font-size: 18px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
     border-radius: 6px;
-    text-shadow: 0 0 4px rgba(216, 155, 82, 0.7);
+
     transition: all 0.25s;
     text-transform: uppercase;
     letter-spacing: 1px;
+    position: absolute;
+    left: 45%;
+    transform: translateX(-50%);
+    top: 420px;
+    width: 200px;
 }
 
 .boss-fight-btn:hover {
@@ -146,23 +141,26 @@
     color: #ffd29c;
     border-color: #ffc285;
     box-shadow: 0 0 12px rgba(255, 154, 60, 0.3);
-    transform: translateY(-1px);
+    transform: translateX(-50%) translateY(-1px);
+}
+
+.boss-fight-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+    box-shadow: none;
+    transform: translateX(-50%);
 }
 
 .boss-loading {
     width: 80%;
     height: 100%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #0b0b0f;
-    color: var(--neon-gold);
-
-    font-family: "Teko", sans-serif;
+    color: #e2c07f;
+    font-family: "CinzelDecorative", serif;
     font-size: 42px;
-
     border: 2px solid #1f1a24;
 }
 
@@ -170,12 +168,24 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
     text-align: center;
-
     font-size: 32px;
-    font-family: "SpecialElite", monospace;
-    font-weight: bold;
+    font-family: "CinzelDecorative", serif;
+    font-weight: 700;
+    color: #e2c07f;
+}
 
-    color: #3f2f22;
+.boss-card-empty .boss-info {
+    margin: 0;
+    align-items: center;
+}
+
+.boss-card-empty .boss-info h2 {
+    color: #e9c97f;
+    font-size: 28px;
+}
+
+.boss-card-empty .boss-description {
+    color: #e0be79;
+    font-size: 18px;
 }

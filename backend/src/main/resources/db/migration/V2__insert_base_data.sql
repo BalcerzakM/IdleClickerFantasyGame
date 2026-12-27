@@ -150,10 +150,16 @@ VALUES ('Bandit', 1, 8, 5, 40, 4, 'opponent_bandit.png'),
 
 
        -- ######################### BOSSY #########################
-       ('Andrzej Miękkowski', 50, 0, 5, 500, 5, 'boss_andrzej.png'),
-       ('Borys Piotrenko', 0, 80, 10, 1000, 30, 'boss_piotrenko.png'),
-       ('Maciej Kabanos', 300, 0, 400, 3500, 100, 'boss_kabanos.png'),
-       ('Janusz Szutkowski', 0, 800, 200, 10000, 1200, 'boss_szutkowski.png');
+       ('Bandit King', 50, 0, 30, 500, 5, 'boss_bandit_king.png'),
+       ('Orc Warlord', 0, 80, 20, 1000, 30, 'boss_orc_warlord.png'),
+       ('Bog Matriarch', 300, 0, 50, 3500, 80, 'boss_bog_matriarch.png'),
+       ('Corrupt Magnate', 0, 800, 150, 8000, 400, 'boss_corrupt_magnate.png'),
+       ('Grand Necromancer', 1500, 0, 100, 12000, 1300, 'boss_grand_necromancer.png'),
+       ('Fallen Paladin', 0, 2400, 800, 20000, 1000, 'boss_fallen_paladin.png'),
+       ('Desert Pharaoh', 4000, 0, 200, 27000, 4000, 'boss_desert_pharaoh.png'),
+       ('Stone Colossus', 0, 5500, 100, 40000, 1000, 'boss_stone_colossus.png'),
+       ('Demon Lord', 9000, 0, 1000, 36000, 3000, 'boss_demon_lord.png'),
+       ('Ancient Dragon', 0, 12000, 2000, 60000, 7000, 'boss_ancient_dragon.png');
 
 -- ######################### QUESTY #########################
 INSERT INTO quest_entity (title,
@@ -236,18 +242,47 @@ VALUES
     ('Runed Legionnaire', 'An undead knight is summoning spectral banners from his cursed armor. Purge his dark magic.', 'HARD', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Undead knight'), 'quest13.png'),
 
     -- ######################### BOSS QUESTY #########################
-       ('Członek samorządu',
-        'Studenci wydziału pracują nad pewnym niebezpiecznym dla rządu projektem. Trzeba go jakoś przekabacić, by im go uwalił i pozbyć się ich z uczelni. Dasz radę to zrobić?',
-        'BOSS', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Andrzej Miękkowski'), ''),
-       ('Psychol z polibudy',
-        'Zwany także niekiedy "Bestią z Pieprzniczek", czyli miejscowości z której pochodzi. Absolutny szaleniec i zwyrol, ktoś musi się nim zająć. Zrobisz to?',
-        'BOSS', 'STRENGTH_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Borys Piotrenko'), ''),
-       ('Król parkietu',
-        'Ten świr praktycznie non-stop jest w klubie, więc musi mieć sporą wiedzę jakie osoby się tu pojawiają. Jedyny sposób na zdobycie tych informacji to wzięcie go w obroty na parkiecie. Jesteś gotowy?',
-        'BOSS', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Maciej Kabanos'), ''),
-       ('Szef Mafii Czopkowskiej',
-        'Poszukiwany przez Interpol, CIA i wiele innych służb. Skrajnie niebezpieczny, nawet nie chcesz wiedzieć jakich zbrodni się dopuścił. Dostaliśmy cynk, że może przebywać gdzieś w tym klubie. Dasz radę?',
-        'BOSS', 'STRENGTH_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Janusz Szutkowski'), '');
+    ('Hostile Takeover',
+     'This self-proclaimed king is taxing the exact same roads I am. Go have a little chat and remind him who actually owns this territory. Think you can handle him?',
+     'BOSS', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Bandit King'), ''),
+
+    ('Clearing the Toll',
+     'An overgrown brute is blocking my finest smuggling route through the hills. Diplomacy failed, so I need someone to break his jaw and scatter his clan. Make it quick.',
+     'BOSS', 'STRENGTH_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Orc Warlord'), ''),
+
+    ('Potion Monopoly',
+     'That old witch is selling cheap brews from the swamp and ruining my local prices. Outsmart her, break her little racket, and make sure she never brews again. Are you up for it?',
+     'BOSS', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Bog Matriarch'), ''),
+
+    ('Hostile Audit',
+     'A greedy noble started digging into my private ledgers and asking too many questions. Pay him a quiet visit and shut him up permanently. Consider it a service to the city.',
+     'BOSS', 'STRENGTH_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Corrupt Magnate'), ''),
+
+    ('Forbidden Archives',
+     'This dusty mage is hoarding priceless relics and raising dead men in my favorite crypt. Beat him at his own arcane game so I can... safely secure those books. Ready?',
+     'BOSS', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Grand Necromancer'), ''),
+
+    ('Loose Ends',
+     'An old colleague of mine developed a sudden crisis of conscience and turned bitter. I need you to put him down before he starts telling fairy tales. No hesitation.',
+     'BOSS', 'STRENGTH_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Fallen Paladin'), ''),
+
+    ('Tomb Raider',
+     'A cursed king is sitting on a mountain of gold that would look much better in my vault. Break his spell, claim the ruins, and leave the accounting to me. Deal?',
+     'BOSS', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Desert Pharaoh'), ''),
+
+    ('Heavy Security',
+     'A walking pile of rock is standing right in front of the richest vault I have ever found. Smash it into gravel and open the way for my crew. Show me what you have got.',
+     'BOSS', 'STRENGTH_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Stone Colossus'), ''),
+
+    ('Broken Contract',
+     'I made a deal with this horned bastard years ago, and now he wants to collect early. Outmatch his dark magic and tear up the parchment. Do not keep me waiting.',
+     'BOSS', 'RIZZ_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Demon Lord'), ''),
+
+    ('The Ultimate Hoard',
+     'Think of all the gold rotting away beneath that overgrown lizard. Slay the beast, clear the cave, and I promise we will both be very rich. Last job, I swear.',
+     'BOSS', 'STRENGTH_FIGHT', (SELECT id FROM opponent_entity WHERE name = 'Ancient Dragon'), '');
+
+
 
 -- ######################### KLASY POSTACI #########################
 INSERT INTO character_class_entity (class_name,

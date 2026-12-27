@@ -1,5 +1,4 @@
 import "../css/BossView.css";
-import questCard from "../assets/scenes/other/special_quest_card.png";
 import { useCallback, useEffect, useState } from "react";
 import Arena from "../components/Arena";
 import { useAlert } from "../context/AlertContext";
@@ -164,13 +163,6 @@ function Boss() {
 	return (
 		<div className="boss">
 			<div className="boss-card">
-				<img
-					src={questCard}
-					alt="boss_card"
-					width={735}
-					height={400}
-					className="boss-card-img"
-				/>
 				{noBoss && (
 					<div className="boss-card-content boss-card-empty">
 						<div className="boss-info">
@@ -201,20 +193,20 @@ function Boss() {
 							<p className="boss-type">
 								Combat type: <span>{questTypeLabels[bossQuest.questType].toUpperCase()}</span>
 							</p>
-							<button
-								className="boss-fight-btn"
-								onClick={handleStartBossCombat}
-								disabled={startingCombat || hasActiveDuty || !!activeQuest}
-							>
-								{hasActiveDuty
-									? "ACTIVE DUTY (CITY GUARD)"
-									: activeQuest
-										? "ACTIVE QUEST (TAVERN)"
-										: startingCombat
-											? "Start..."
-											: "ACCEPT QUEST"}
-							</button>
 						</div>
+						<button
+							className="boss-fight-btn"
+							onClick={handleStartBossCombat}
+							disabled={startingCombat || hasActiveDuty || !!activeQuest}
+						>
+							{hasActiveDuty
+								? "ACTIVE DUTY (CITY GUARD)"
+								: activeQuest
+									? "ACTIVE QUEST (TAVERN)"
+									: startingCombat
+										? "Start..."
+										: "ACCEPT QUEST"}
+						</button>
 					</div>
 				)}
 			</div>

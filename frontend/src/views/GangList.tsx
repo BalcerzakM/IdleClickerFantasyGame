@@ -88,7 +88,7 @@ const GangList = () => {
 			if (!response.ok) {
 				const errorData = await response.json();
 				throw new Error(
-					errorData.message || "Failed to load guilds list",
+					errorData.message || "Failed to load clans list",
 				);
 			}
 
@@ -175,15 +175,15 @@ const GangList = () => {
 		const trimmedDesc = newGangDesc.trim();
 
 		if (!trimmedName) {
-			showError("Guild name cannot be empty.");
+			showError("Clan name cannot be empty.");
 			return;
 		}
 		if (trimmedName.length < 3) {
-			showError("Guild name must be at least 3 characters long.");
+			showError("Clan name must be at least 3 characters long.");
 			return;
 		}
 		if (!trimmedDesc) {
-			showError("Guild description cannot be empty.");
+			showError("Clan description cannot be empty.");
 			return;
 		}
 
@@ -206,11 +206,11 @@ const GangList = () => {
 
 			if (!res.ok) {
 				const error = await res.json();
-				throw new Error(error.message || " Failed to create a guild.");
+				throw new Error(error.message || " Failed to create a clan.");
 			}
 
 			const message = await res.text();
-			showInfo(message || "Guild created!");
+			showInfo(message || "Clan created!");
 
 			// Zamknij modal i wyczyść formularz
 			setShowCreateModal(false);
@@ -248,14 +248,14 @@ const GangList = () => {
 	return (
 		<div className="gang-container">
 			{loading && (
-				<div className="gang-loading-overlay">Loading the guilds...</div>
+				<div className="gang-loading-overlay">Loading the clans...</div>
 			)}
 
 			{/* ----- NAGŁÓWEK ----- */}
 			<div className="gang-header-section">
-				<h2 className="gang-title">⚔️ BROTHERHOODS & GUILDS ⚔️</h2>
+				<h2 className="gang-title">⚔️ CLANS & BROTHERHOODS ⚔️</h2>
 				<p className="gang-subtitle">
-					JOIN THE GUILD AND RULE THE WORLD TOGETHER!
+					JOIN THE CLAN AND RULE THE WORLD TOGETHER!
 				</p>
 			</div>
 
@@ -271,15 +271,15 @@ const GangList = () => {
 						}
 					}}
 				>
-					{myGangName ? `🏠 MY GUILD: ${myGangName}` : "🏠 MY GUILD"}
+					{myGangName ? `🏠 MY CLAN: ${myGangName}` : "🏠 MY CLAN"}
 				</button>
 				{!myGangName && (
 					<>
 						<span className="gang-no-gang-hint">
-							You are not in any guild yet.
+							You are not in any clan yet.
 						</span>
 						<button className="gang-my-gang-btn" onClick={openCreateModal}>
-							✨ CREATE YOUR OWN GUILD
+							✨ CREATE YOUR OWN CLAN
 						</button>
 					</>
 				)}
@@ -288,7 +288,7 @@ const GangList = () => {
 			{/* ----- TABELA GANGÓW ----- */}
 			{gangs.length === 0 && !loading ? (
 				<div className="gang-empty">
-					<p>No guilds to display.</p>
+					<p>No clans to display.</p>
 				</div>
 			) : (
 				<>
@@ -381,7 +381,7 @@ const GangList = () => {
 					{/* ----- PAGINACJA ----- */}
 					<div className="gang-pagination">
 						<div className="gang-pagination-info">
-							Showing {gangs.length} of {totalElements} guilds &nbsp; (page{" "}
+							Showing {gangs.length} of {totalElements} clans &nbsp; (page{" "}
 							{page + 1} of {totalPages})
 						</div>
 						<div className="gang-pagination-controls">
@@ -413,7 +413,7 @@ const GangList = () => {
 					<div className="gang-modal" onClick={(e) => e.stopPropagation()}>
 						{/* Nagłówek modala */}
 						<div className="gang-modal-header">
-							<h3>✨ Create your own guild</h3>
+							<h3>✨ Create your own clan</h3>
 							<button
 								className="gang-modal-close"
 								onClick={() => setShowCreateModal(false)}
@@ -427,12 +427,12 @@ const GangList = () => {
 							<div className="gang-modal-body">
 								{/* Nazwa gangu */}
 								<div className="gang-modal-field">
-									<label htmlFor="gang-name-input">Guild name</label>
+									<label htmlFor="gang-name-input">Clan name</label>
 									<input
 										id="gang-name-input"
 										type="text"
 										className="gang-modal-input"
-										placeholder="Enter guild name..."
+										placeholder="Enter clan name..."
 										value={newGangName}
 										onChange={(e) => setNewGangName(e.target.value)}
 										maxLength={30}
@@ -445,11 +445,11 @@ const GangList = () => {
 
 								{/* Opis gangu */}
 								<div className="gang-modal-field">
-									<label htmlFor="gang-desc-input">Guild description</label>
+									<label htmlFor="gang-desc-input">Clan description</label>
 									<textarea
 										id="gang-desc-input"
 										className="gang-modal-textarea"
-										placeholder="Describe your guild..."
+										placeholder="Describe your clan..."
 										value={newGangDesc}
 										onChange={(e) => setNewGangDesc(e.target.value)}
 										maxLength={200}
@@ -507,7 +507,7 @@ const GangList = () => {
 										"Creating..."
 									) : (
 										<>
-											Create guild (price:{" "}
+											Create clan (price:{" "}
 											<span className="gang-cost-create">
 												3
 												<img

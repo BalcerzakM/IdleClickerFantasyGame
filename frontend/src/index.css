@@ -860,6 +860,7 @@ body::before {
   font-size: 35px;
   line-height: 40px;
   font-weight: normal;
+  padding-bottom: 20px;
 }
 
 .help-text-wrapper hr {
@@ -883,8 +884,8 @@ body::before {
   position: relative;
   color: #7a1d2d;
 
-  top: 0px;
-  left: 340px;
+  top: 20px;
+  left: 330px;
 
   border: none;
   background: none;
@@ -892,6 +893,8 @@ body::before {
   cursor: pointer;
 
   font-size: 40px;
+
+  z-index: 10;
 }
 
 .help-close:hover {

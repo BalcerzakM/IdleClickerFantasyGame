@@ -1,7 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { helpTexts } from "../assets/helpTexts";
 import { useHelp } from "../context/HelpContext";
-import LogoImg from "../assets/other/logo.png";
 import {useState} from "react";
 
 export default function HelpModal() {
@@ -26,17 +25,11 @@ export default function HelpModal() {
 		<div className={`help-overlay ${isClosing ? "help-closing" : ""}`} onClick={handleClose}>
 			<div className="help-modal" onClick={(e) => e.stopPropagation()}>
                 <div className="help-content">
-                    <img
-                        src={LogoImg}
-                        alt="Logo"
-                        className="help-logo"
-                    />
                     <button className="help-close" onClick={handleClose}>
                         ✖
                     </button>
                     <div className="help-text-wrapper">
                         <h2>{help?.title ?? "Guide"}</h2>
-                        <hr/>
 
                         <p style={{ whiteSpace: "pre-line" }}>
                             {help?.text ?? "No guide for this view."}

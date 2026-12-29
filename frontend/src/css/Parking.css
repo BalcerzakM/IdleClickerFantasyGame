@@ -12,16 +12,25 @@
 
 .parking-carDealer {
     position: absolute;
-    top: 29.3%;
-    right: 2.4%;
-    width: 16.7%;
-    height: 40%;
+    top: 273px;
+    left: 1065px;
+    width: 270px;
+    height: 507px;    
+
+    mask-image: radial-gradient(
+    ellipse ,
+    black 100%,
+    transparent 80%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 55%,
+    transparent 80%
+  );
 }
 
-.parking-carDealer .hover-image {
-    width: 100%;
-    height: auto;
-}
+
 
 .parking-carDealer:hover .hover-image {
     display: block;
@@ -33,10 +42,9 @@
 	font-size: 16px;
 
 	position: absolute;
-	top: 27%;
-	right: 4%;
+	top: 250px;
+    left: 1168px;
 
-	width: 10.5%;
 
 	padding: 1px 6px;
 

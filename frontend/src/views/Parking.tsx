@@ -12,6 +12,8 @@ function Parking() {
 				<img
 					src={CarDealer}
 					alt="carDealer-hover"
+					width={266}
+					height={504}
 					className="hover-image"
 					onClick={() => navigate("/mount")}
 				/>

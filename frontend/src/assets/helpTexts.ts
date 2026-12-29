@@ -1,160 +1,165 @@
 export const helpTexts: Record<string, { title: string; text: string }> = {
-	"/": {
-		title: "Klub",
-		text:
-            `Witaj w klubie Śruba! 
-            W grze przemieszczasz się klikając na elementy które poruszają się po najechaniu na nie kursorem, albo klikając wybraną lokację w nawigacji po lewej (nie wszystkie miejsca są w nawigacji!).
-            W każdym miejscu w grze możesz kliknąć w lewym dolnym rogu ikonkę ℹ️, która otworzy ci okno z podpowiedziami do tego, gdzie obecnie jesteś. To okno możesz zamknąć klikając ❌.
-            Na początek najlepiej porozglądaj się co gdzie jest klikając ruchome elementy w klubie i sprawdzając ℹ️ w różnych miejscach.
-            Właśnie znajdujesz się w głównym pomieszczeniu klubu. Znajdziesz tu:
-            • Szatniarza, u którego możesz kupić i sprzedać przedmioty oraz wymienić Numerki,
-            • Barmana, u którego rozpoczniesz i wykonasz questy za które zyskasz Monety i Aurę,
-            • Napoje obok Barmana, gdzie kupisz sobie coś do picia,
-            • wejście do Toalety,
-            • wyjście na Palarnię.
-		`,
-	},
-
-    "/shop": {
-        title: "Szatnia",
+    "/": {
+        title: "Tavern",
         text:
-            `Tutaj możesz kupić i wyekwipować swoje przedmioty. W oknie sklepu, które znajduje się po prawej stronie, po najecheniu kursorem na jeden z czterech przedmiotów pokażą się jego statystyki oraz statystyki aktualnie założonego w tym slocie przedmiotu. 
-            Wybrany przedmiot kupisz klikając "Kup". Jego miejsce w sklepie uzupełni nowa oferta. Za 1 Kryształ możesz odświeżyć ofertę sklepową klikając przycisk u góry okna sklepu. Oferta resetuje się też codziennie około godz. 6:00. 
-            Przedmiot można sprzedać przeciągając go z plecaka na okno sklepu. W podobny sposób można wymieniać numerki do szatni - po przeciągnięciu numerku na okno sklepu otrzymasz przedmiot.
-            Przedmiot można wyekwipować przeciągając go z plecaka na postać lub slot nad plecakiem.
+            `Welcome to Paladin's Call! 
+            In the game, you move around by clicking on elements that animate when you hover over them, or by selecting a location from the navigation bar on the left (not every location is in the navigation!).
+            Anywhere in the game, you can click the ℹ️ icon in the bottom-left corner to open a window with hints for where you currently are. You can close this window by clicking ❌ in the top-right corner of this notebook.
+            To get started, look around by clicking the interactive elements in the tavern and checking ℹ️ in different locations.
+            You are currently in the city's tavern. Here you'll find:
+            - the Quests board, where you can start and complete quests to earn Coins and Aura,
+            - the Tavern Keeper, where you can buy something to drink,
+            - the exit to the City.
+		`,
+    },
+
+    "/armory": {
+        title: "Armory",
+        text:
+            `Here you can buy and equip your items. In the shop window on the right, hovering over one of the four items will show its stats as well as the stats of the item currently equipped in that slot. 
+            You can buy the selected item by clicking "Buy". Its spot in the shop will be replaced with a new offer. For 1 Crystal, you can refresh the shop offer by clicking the button at the top of the shop window. The offer also resets daily around 6:00 AM. 
+            You can sell an item by dragging it from your backpack onto the shop window. You can open the mystery chests the same way - dragging a chest onto the shop window will grant you an item.
+            You can equip an item by dragging it from your backpack onto your character or into the slot above the backpack.
+            All the info about the item statistics you can find by checking ℹ️ in the Character screen (click on your avatar).
             `,
     },
 
-    "/barman": {
-        title: "Barman",
+    "/quests": {
+        title: "Quests",
         text:
-            `U Barmana możesz przyjmować i wykonywać questy. Questy dzielą się na dwa główny typy:
-            • Walka na Rizz - polega na testowaniu swojej charyzmy, walczysz z przeciwnikiem na Rizz, a Zwinność daje bonus do ataku dla postaci u której ma wyższą wartość,
-            • Walka na Siłę - fizyczna walka która oparta jest na  Sile, a Zwinność zwiększa szansę na unik.
-            Po wybraniu questa musisz odczekać czas, który rośnie wraz twoją Aurą. W tym czasie możesz zająć się czymś innym. Pojazdy skracają czas czekania. Po zakończeniu odliczania można rozpocząć automatyczną walkę z przeciwnikiem. Po wygranej walce otrzymasz Monety i Aurę. Możesz też otrzymać Numerek do szatni, który wymienisz w Szatni na przedmiot.
+            `At the Quests board, you can accept and complete quests. Quests are divided into two main types:
+            - Magic Fight - tests your magical skills; you fight your opponent using Magic, and Agility grants an attack bonus to whichever character has the higher value,
+            - Strength Fight - a physical fight based on Strength, while Agility increases your chance to dodge.
+            After selecting a quest, you have to wait out a timer that scales with your Aura. During this time, you can do other things. Mounts reduce the waiting time. Once the countdown finishes, you can start the automatic fight against your opponent. Winning the fight rewards you with Coins and Aura.
+            You may also receive a Mystery Chest, which you can open in the Armory to receive an item.
             `,
     },
 
     "/player": {
-        title: "Postać",
+        title: "Character",
         text:
-            `Tutaj możesz zarządzać swoim ekwipunkiem, statystykami i pojazdami.
-            Po lewej stronie pokazane są twój plecak, wyposażone przez ciebie przedmioty. Najeżdżając na nie pokażą ci się ich statystyki. Przedmiot możesz założyć przeciągając go z plecaka na postać lub sloty wyżej. Niżej pokazane są aktywne efekty, które możesz dostać po użyciu napoju kupionego na Barze.
-            Po prawej stronie pokazane są twoje statystyki, które możesz dodatkowo zwiększać za pomocą Kryształów (1 Kryształ = 1 pkt. statystyki). Każda statystyka odpowiada za coś innego:
-            • Rizz, inaczej charyzma, odpowiada za siłę twojego ataku w walce typu Rizz Fight,
-            • Siła odpowiada za siłę ataku w walce typu Strength Fight oraz daje niewielki bonus do wyniku na Boxerze,
-            • Zwinność w walce na Rizz daje bonus do ataku dla postaci z większą jej wartością (większa różnica w Zwinności to większy bonus), natomiast w walce na Siłę zwiększa szansę na unik,
-            • Wytrzymałość to liczba punktów życia postaci,
-            • Szczęście zwiększa szansę trafienie krytyczne (podwojenie obrażeń) oraz daje większą szansę na "Lucky Punch" w Boxerze.
-            Niżej pokazany pokazany jest aktualnie posiadany Pojazd wraz z terminem jego wynajmu. Pojazdy możesz wynajmować na Parkingu.
+            `Here you can manage your equipment, stats, and vehicles.
+            On the left side, you can see your backpack and equipped items. Hovering over them will display their stats. You can equip an item by dragging it from your backpack onto your character or the slots above. Below that, you'll see active effects gained from drinks bought at the Bar.
+            On the right side, you'll see your stats, which you can upgrade using Crystals (1 Crystal = 1 stat point). Each stat does something different:
+            - Magic determines your attack power in a Magic Fight,
+            - Strength determines your attack power in a Strength Fight,
+            - Agility gives an attack bonus in a Magic Fight to the character with the higher value (the bigger the difference, the bigger the bonus), while in a Strength Fight it increases your dodge chance,
+            - Endurance is your character's health points,
+            - Luck increases your critical hit chance (double damage) and gives a higher chance for a "Fortune's Favor" on the Crystal Ball.
+            Below that, your currently owned Mount is displayed along with its rental expiration date. You can rent mount at the Stable.
             `,
     },
 
-	"/outside": {
-		title: "Palarnia",
-		text:
-            `Aktualnie znajdujesz się przed wejściem do klubu. Znajdziesz tutaj:
-            • wejście z powrotem do klubu,
-            • minigrę Boxer, w której możesz pomnożyć swoje pieniądze (nawet przez zero!),
-            • przejście na Parking,
-            • Ochroniarza, u którego w wolnym czasie możesz dorobić sobie na bramkach,
-            • Ranking, na którym możesz sprawdzić postęp innych graczy i zawalczyć z nimi,
-            • Gang, po kliknięciu którego pokaże ci się lista Gangów.
-            `,
-	},
-
-	"/boxer": {
-		title: "Boxer",
+    "/city": {
+        title: "City",
         text:
-            `Boxer to minigra w której możesz powiększyć lub pomniejszyć swoją fortunę. Po kliknięciu na migający wyświetlacz poniżej możesz wpisać kwotę za którą chcesz zagrać. Następnie wykonaj cios klikając gruchę po prawej stronie. Po chwili na głównym wyświetlaczu zostanie pokazany wynik twojego ciosu.
-            W zależności od niego kwota będzie pomnożona przez odpowiedni mnożnik - niski wynik może pomniejszyć lub nawet wyzerować kwotę, a wyższy może ją powiększyć (nawet kilkukrotnie).
-            Na wynik wpływ mają też niektóre statystyki: Szczęście zwiększa szansę na "Lucky Punch", który daje gwarantowany dobry wynik, a Siła daje niewielki bonus do wyniku.
+            `You are currently in the City. Here you'll find:
+            - the Tavern, where you start quests and buy drinks,
+            - the Wicked Tavern, where you can try your luck with Crystal Ball, do special quest for The Boss or buy crystals,
+            - the Armory, where you can buy or sell equipment and open Mystery Chests,
+            - the Stable where you can acquire a Mount,
+            - the City Guard, where you can earn some extra cash guarding the city in your free time,
+            - the Ranking, where you can check other players' progress and fight them,
+            - the Clans, which opens the list of Clans.
             `,
-	},
+    },
 
-	"/parking": {
-		title: "Parking",
-		text:
-            `Aktualnie znajdujesz się na parkingu przy klubie. Tutaj możesz:
-            • kupić wybrany pojazd u Dealera Kluczyków,
-            • wrócić na Palarnię.
+    "/crystal-ball": {
+        title: "Crystal Ball",
+        text:
+            `Crystal Ball is a minigame where you can grow or shrink your fortune. Clicking the blinking number on the wizard's hand lets you enter the amount you want to bet. Then click the Crystal Ball and after a moment, the ball will show your score.
+            Depending on the score, your bet will be multiplied accordingly - a low score can reduce or even zero out your bet, while a higher score can multiply it (even several times over).
+            Some stats also affect the result: Luck increases your chance for a "Lucky Punch", which guarantees a great score, and Magic gives a small bonus to the score.
             `,
-	},
+    },
 
-	"/security": {
-		title: "Ochrona",
-		text:
-            `U Ochroniarza możesz sobie dorobić sobie w ochronie klubu będąc AFK. Wybierz za pomocą suwaka na ile godzin chcesz wziąć zmianę na bramkach. Po kliknięciu "Zacznij zmianę" rozpocznie się twoja zmiana.
-		    W tym czasie nie możesz wykonywać żadnych questów, ani walczyć. Zmianę można przerwać przed czasem, ale nie otrzymasz wtedy wynagrodzenia. Gdy czas minie, będziesz mógł tutaj odebrać zarobione pieniądze.
+    "/stable": {
+        title: "Stable",
+        text:
+            `You are currently in the Stable, where you can:
+            - rent a Mount from the Stableman,
+            - go back to the City.
+            `,
+    },
+
+    "/city-guard": {
+        title: "City Guard",
+        text:
+            `At the City Guard, you can earn some extra cash working as a guard while AFK. Use the slider to choose how many hours you want to work. After clicking "Begin the shift", your shift will start.
+		    During this time, you cannot do any quests or fight. You can cancel your shift early, but you won't receive any pay. Once the time is up, you'll be able to collect your earnings here.
 	        `,
-	},
+    },
 
-    "/toilet": {
-        title: "Toaleta",
+    "/wicked-tavern": {
+        title: "Wicked Tavern",
         text:
-            `Aktualnie znajdujesz się w klubowej toalecie. Możesz tutaj:
-            • uzyskać u Podejrzanego Typa walutę premium, czyli Kryształ,
-            • podjąć się walki z bossem w zadaniu specjalnym u Agenta,
-            • wrócić do głównego pomieszczenia klubu.
+            `You are currently in the wicked tavern. Here you can:
+            - get the premium currency, Crystals, from the Souls Merchant,
+            - take on a boss fight in a special assignment from The Boss,
+            - return to the City.
             `,
     },
 
     "/premium": {
-        title: "Sklep Premium",
+        title: "Premium Shop",
         text:
-            `Tutaj możesz uzyskać walutę premium klubu Śruba - Kryształ. Kryształy pozwalają na:
-            • skracanie czasu trwania questów poprzez wynajem pojazdów,
-            • odświeżanie oferty sklepu,
-            • kupowanie specjalnych napojów,
-            • zwiększanie statystyk w panelu postaci.
+            `Here you can get Paladin's Call premium currency - Crystals. Crystals allow you to:
+            - reduce quest durations by renting Mounts,
+            - refresh the armory offer,
+            - buy special drinks,
+            - increase your stats in the character panel.
             `,
     },
 
-    "/car-dealer": {
-        title: "Dealer Kluczyków",
+    "/mount": {
+        title: "Stableman",
         text:
-            `Tutaj możesz wynająć wybrany pojazd na określony czas. Każdy pojazd oferuje inne skrócenie czasu oczekiwania na ukończenie questa u Barmana. Wynajmować można za kryształy i na okres 1-7 dni, który wybiera się za pomocą suwaka. 
-            Wynajem można anulować w panelu Postaci (kliknij na swój awatar).
+            `Here you can rent a selected mount for a set period of time. Each mount offers a different reduction to the waiting time for completing quests at the Quest board in the Tavern. Rentals cost Crystals and can be set for 1-7 days using the slider. 
+            You can cancel a rental in the Character panel (click on your avatar).
             `,
     },
 
-	"/ranking": {
-		title: "Ranking",
+    "/ranking": {
+        title: "Ranking",
         text:
-            `Tutaj możesz przeglądać ranking wszystkich graczy, informacje o nich oraz walczyć z wybranym graczem. W prawym górnym rogu możesz wyszukać gracza po nazwie postaci.
-            Po kliknięciu na gracza pokażą się jego statystyki, awatar oraz założone przedmioty. Pod jego ekwipunkiem znajduje się przycisk "Zaatakuj", za pomocą którego możesz zawalczyć z danym graczem by otrzymać nagrody zależne od jego poziomu Aury.
+            `Here you can browse the ranking of all players, view their info, and fight a selected player. In the top-right corner, you can search for a player by their character name.
+            Clicking on a player will display their stats, avatar, and equipped items. Below their equipment is an "Attack" button, which lets you fight that player to earn rewards based on their Aura level.
             `,
-	},
+    },
 
     "/boss": {
-        title: "Zadania Specjalne",
+        title: "The Boss",
         text:
-            `Tutaj możesz podjąć walkę z kolejnym dostępnym bossem. Bossy w przeciwieństwie do przeciwników u Barmana nie skalują się z twoją Aurą, ale za to są silniejsze. Każdego bossa możesz pokonać tylko raz i po wygraniu z jednym dostępny jest kolejny. Wygrane bossami dają lepsze nagrody w postaci większej ilości Monet, Aury oraz gwarantowany Numerek do szatni.
+            `Here you can fight the next available boss. Unlike the opponents at the Quest board, bosses do not scale with your Aura, but they are stronger. You can only defeat each boss once, and beating one unlocks the next. Defeating bosses grants better rewards: more Coins, Aura, and a guaranteed Mystery Chest.
             `,
     },
 
-    "/drink-shop": {
-        title: "Bar",
+    "/tavernkeeper": {
+        title: "Tavern Keeper",
         text:
-            `Tutaj możesz nabyć serwowane w Śrubie trunki. Po prawej stronie, tak jak w Szatni, masz dostępną ofertę napojów wraz z bonusami które dają. Po kupieniu, napój pojawi się w twoim Plecaku. Możesz go wtedy użyć przeciągając go na ekwipunek lub awatar by otrzymać jego efekt na określony czas.
-            Stronę karty napojów zmienisz klikając przycisk "ODWRÓĆ KARTĘ" na jej dole. Oferta napojów jest stała (bonusy skalują się z twoją Aurą).
-            W jednym momencie możesz mieć maksymalnie 4 aktywne efekty oraz tylko jeden efekt tego samego napoju.
+            `Here you can buy drinks that give you bonus effects. On the right side, just like in the Armory, you'll see the available drinks along with the bonuses they provide. Once purchased, a drink will appear in your Backpack. You can then use it by dragging it onto your equipment or avatar to receive its effect for a set duration.
+            You can switch pages on the drink menu by clicking the "TURN OVER" button at the bottom. The drink offer is fixed (bonuses scale with your Aura).
+            You can have a maximum of 4 active effects at the same time, and only one effect from the same drink.
             `,
     },
 
-    "/gang-list": {
-        title: "Lista Gangów",
+    "/clans": {
+        title: "Clans List",
         text:
-            `nwm wymysl cos maciek`,
+            `Here you can browse the list of Clans. You can join a Clan by clicking the "Join" button next to the Clan name. Then you have to wait for the leader to approve your request.
+            Click the "My Clan" button to check your clan's details and manage your clan, or "Create your own Clan" to create it.
+            Creating a Clan requires 3 crystals. 
+            When you are already in a Clan you can start fight vote by clicking "Attack" on the target Clan.
+            `,
     },
 
     "/my-gang": {
-        title: "Gang",
+        title: "My Clan",
         text:
-            `nwm wymysl cos maciek v2`,
+            `Here you can check details about you Clan, such as members, their aura levels, join requests and treasury.
+            As a leader you can add players by accepting requests or directly by typing their name below the member list.
+            By clicking "Attack" in the Clan list screen you can start fight vote against another Clan. When the vote threshold is reached leader can commence attack for 300 coins from the treasury.
+            The fight can be watched in the "Last Clan Combat".
+            `,
     },
-
-
-
-
 };

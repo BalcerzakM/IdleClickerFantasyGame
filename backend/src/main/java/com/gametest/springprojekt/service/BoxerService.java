@@ -52,7 +52,7 @@ public class BoxerService {
 
         Map<String, Integer> stats = character.getEquipmentStatsSum();
 
-        BoxerResultDto result = calculateResult(stats.get("luck"), bet, stats.get("strength"));
+        BoxerResultDto result = calculateResult(stats.get("luck"), bet, stats.get("rizz"));
 
         int winAmount = result.getWinAmount();
         character.setMoney(character.getMoney() + winAmount);
@@ -61,16 +61,16 @@ public class BoxerService {
     }
 
 
-    private BoxerResultDto calculateResult(int luck, int bet, int strength) {
+    private BoxerResultDto calculateResult(int luck, int bet, int rizz) {
         int score;
         boolean isLucky = isLuckyStrike(luck);
-        int strengthBonus = (int) Math.sqrt(strength/2.0);
+        int rizzBonus = (int) Math.sqrt(rizz/2.0);
 
         if (isLucky) {
-            score = luckyStrike(strengthBonus);
+            score = luckyStrike(rizzBonus);
         }
         else {
-            score = normalStrike(strengthBonus);
+            score = normalStrike(rizzBonus);
         }
 
         score = Math.min(score, 999);
@@ -82,28 +82,28 @@ public class BoxerService {
         return new BoxerResultDto(score, winAmount, bet, isLucky);
     }
 
-    private int normalStrike(int strengthBonus) {
+    private int normalStrike(int rizzBonus) {
         double roll = random.nextDouble();
 
         if (roll < 0.25) {
-            return random.nextInt(200) + strengthBonus;
+            return random.nextInt(200) + rizzBonus;
         } else if (roll < 0.50) {
-            return 200 + random.nextInt(200) + strengthBonus;
+            return 200 + random.nextInt(200) + rizzBonus;
         } else if (roll < 0.75) {
-            return 400 + random.nextInt(200) + strengthBonus;
+            return 400 + random.nextInt(200) + rizzBonus;
         } else if (roll < 0.90) {
-            return 600 + random.nextInt(150) + strengthBonus;
+            return 600 + random.nextInt(150) + rizzBonus;
         } else if (roll < 0.97) {
-            return 750 + random.nextInt(150) + strengthBonus;
+            return 750 + random.nextInt(150) + rizzBonus;
         } else if (roll < 0.99) {
-            return 900 + random.nextInt(70) + strengthBonus;
+            return 900 + random.nextInt(70) + rizzBonus;
         } else {
-            return 970 + random.nextInt(30) + strengthBonus;
+            return 970 + random.nextInt(30) + rizzBonus;
         }
     }
 
-    private int luckyStrike(int strengthBonus) {
-        return 750 + random.nextInt(250) +  strengthBonus;
+    private int luckyStrike(int rizzBonus) {
+        return 750 + random.nextInt(250) +  rizzBonus;
     }
 
     private double getPayoutMultiplier(int score) {

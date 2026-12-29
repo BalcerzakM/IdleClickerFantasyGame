@@ -104,7 +104,7 @@ const MyGang = () => {
 
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || "Failed to load guild info.");
+        throw new Error(error.message || "Failed to load clan info.");
       }
 
       const data: FullGangInfoDto = await res.json();
@@ -262,7 +262,7 @@ const MyGang = () => {
 
   // ----- OPUSZCZENIE GANGU -----
   const handleQuitGang = async () => {
-    if (!window.confirm("Czy na pewno chcesz opuścić gang?")) return;
+    if (!window.confirm("Are you sure you want to leave the Clan?")) return;
     try {
       const res = await fetch("http://localhost:8080/api/gang/quitGang", {
         method: "DELETE",
@@ -345,7 +345,7 @@ const MyGang = () => {
   if (loading) {
     return (
       <div className="gang-container">
-        <div className="gang-loading-overlay">Loading guild info...</div>
+        <div className="gang-loading-overlay">Loading clan info...</div>
       </div>
     );
   }
@@ -354,15 +354,15 @@ const MyGang = () => {
     return (
       <div className="gang-container">
         <div className="gang-header-section">
-          <h2 className="gang-title">⚔️ MY GUILD ⚔️</h2>
+          <h2 className="gang-title">⚔️ MY CLAN ⚔️</h2>
         </div>
         <div className="gang-empty">
-          <p>You are not in any guild yet.</p>
+          <p>You are not in any clan yet.</p>
           <button
             className="gang-my-gang-btn"
             onClick={() => navigate("/clans")}
           >
-            BROWSE GUILDS
+            BROWSE CLANS
           </button>
         </div>
       </div>
@@ -408,7 +408,7 @@ const MyGang = () => {
           </p>
         </div>
         <button className="gang-quit-btn" onClick={handleQuitGang}>
-          🚪 LEAVE GUILD
+          🚪 LEAVE CLAN
         </button>
       </div>
 
@@ -416,7 +416,7 @@ const MyGang = () => {
       <div className="gang-my-content">
         {/* ----- LEWA KOLUMNA: CZŁONKOWIE ----- */}
         <div className="gang-my-section gang-my-members">
-          <h3 className="gang-section-title">👥 GUILD MEMBERS</h3>
+          <h3 className="gang-section-title">👥 CLAN MEMBERS</h3>
           <div className="gang-members-list">
             {gangInfo.members.map((member) => (
               <div
@@ -637,7 +637,7 @@ const MyGang = () => {
             )}
           </div>
           <div className="gang-my-section gang-my-last-war">
-            <h3 className="gang-section-title">⚔️ LAST GUILD COMBAT</h3>
+            <h3 className="gang-section-title">⚔️ LAST CLAN COMBAT</h3>
             {gangCombat ? (
               <div className="gang-last-war-info">
                 <p>Replay of the last combat is available!</p>

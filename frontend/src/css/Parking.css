@@ -76,8 +76,8 @@
     font-size: 16px;
 
     position: absolute;
-    top: 720px;
-    left: 580px;
+    top: 700px;
+    left: 600px;
 
     width: auto;
 
@@ -102,7 +102,7 @@
 .parking-leaveParking {
     position: absolute;
     top: 643px;
-    left: 220px;
+    left: 320px;
 
     width: 725px;
     height: 204px;

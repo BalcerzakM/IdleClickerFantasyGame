@@ -464,7 +464,7 @@ const RankingView = () => {
 
           <div className="ranking-pagination">
             <div className="pagination-info">
-              Pokazuje {ranking.length} z {totalElements} postaci &nbsp; (strona{" "}
+              Showing {ranking.length} of {totalElements} characters &nbsp; (page{" "}
               {page + 1} z {totalPages})
             </div>
 
@@ -474,7 +474,7 @@ const RankingView = () => {
                 onClick={goToPreviousPage}
                 disabled={page === 0}
               >
-                ◀ Poprzednia
+                ◀ Previous
               </button>
 
               <button
@@ -482,7 +482,7 @@ const RankingView = () => {
                 onClick={goToNextPage}
                 disabled={page + 1 >= totalPages}
               >
-                Następna ▶
+                Next ▶
               </button>
             </div>
           </div>

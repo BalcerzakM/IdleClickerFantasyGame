@@ -1,3 +1,9 @@
+@font-face {
+    font-family: "CinzelDecorative";
+    src: url("/fonts/CinzelDecorative-Bold.ttf") format("truetype");
+    font-style: normal;
+}
+
 .game-alert-overlay {
     position: fixed;
     inset: 0;
@@ -15,7 +21,7 @@
     background: linear-gradient(180deg, #16131a 0%, #0b0b0f 100%);
     border: 1px solid var(--border-color, #1e1a22);
     border-radius: 10px;
-    font-family: "Teko", sans-serif;
+    font-family: "CinzelDecorative", serif;
     font-size: 35px;
     text-align: center;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
@@ -67,6 +73,7 @@
     transition: all 0.2s;
     margin-top: auto;
     width: 50px;
+    font-family: "CinzelDecorative", serif;
 }
 
 .game-alert p {

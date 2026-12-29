@@ -195,8 +195,8 @@ body::before {
   font-size: 16px;
 
   position: absolute;
-  top: 740px;
-  left: 250px;
+  top: 700px;
+  left: 600px;
 
   width: 82px;
 
@@ -222,7 +222,7 @@ body::before {
 .clubMain-outside {
   position: absolute;
   top: 643px;
-  left: 0px;
+  left: 320px;
 
   width: 725px;
   height: 204px;
